@@ -27,4 +27,8 @@ Route::get('test', function () {
 
 Auth::routes();
 
+// Job routes
+Route::get('/jobs', [App\Http\Controllers\JobController::class, 'index'])->name('jobs.index');
+Route::get('/jobs/{id}', [App\Http\Controllers\JobController::class, 'show'])->name('jobs.show');
+
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
