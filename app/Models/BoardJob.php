@@ -28,3 +28,29 @@ class BoardJob extends Model
 
 }
 
+/**
+ * 
+ * - Define Prisma schema based on Laravel models
+
+- Set up database migrations
+
+- Install authentication dependencies
+
+- Create auth module
+
+- Create auth DTOs
+
+- Implement JWT strategy
+
+- Create auth service and controller
+
+- Implement API endpoints
+
+- Set up real-time messaging (WebSockets)
+
+- Update frontend to work with new backend
+
+- Test the application </task_progress>
+
+ */
+

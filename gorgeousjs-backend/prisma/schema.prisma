@@ -1,0 +1,104 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model User {
+  id          Int      @id @default(autoincrement())
+  name        String
+  email       String   @unique
+  password    String
+  role        Int      // 1: recruiter/hr, 2: candidate
+  summary     String?
+  skills      String?  // JSON array
+  phone_number String?
+  address     String?
+  education   String?
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+  recruiter_of Int?
+
+  // Relations
+  profile     Profile?
+  submissions Submission[]
+  posted_jobs BoardJob[]
+  
+  @@map("users")
+}
+
+model Company {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String?
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+  
+  // Relations
+  jobs        BoardJob[]
+  
+  @@map("companies")
+}
+
+model BoardJob {
+  id             Int      @id @default(autoincrement())
+  title          String
+  description    String
+  location       String
+  type           String
+  responsibilities String
+  requirements   String
+  salary         Float?
+  created_at     DateTime @default(now())
+  updated_at     DateTime @updatedAt
+  
+  // Relations
+  user_id        Int
+  company_id     Int
+  
+  user           User     @relation(fields: [user_id], references: [id])
+  company        Company  @relation(fields: [company_id], references: [id])
+  skills         Skill[]
+  submissions    Submission[]
+  
+  @@map("board_jobs")
+}
+
+model Skill {
+  id      Int @id @default(autoincrement())
+  name    String
+  
+  // Relations
+  board_jobs BoardJob[]
+  
+  @@map("skills")
+}
+
+model Submission {
+  id        Int     @id @default(autoincrement())
+  user_id   Int
+  board_job_id Int
+  status    String  @default("pending")
+  created_at DateTime @default(now())
+  
+  // Relations
+  user      User      @relation(fields: [user_id], references: [id])
+  board_job BoardJob @relation(fields: [board_job_id], references: [id])
+  
+  @@map("submissions")
+}
+
+model Profile {
+  id      Int  @id @default(autoincrement())
+  user_id Int  @unique
+  
+  // Relations
+  user    User @relation(fields: [user_id], references: [id])
+  
+  @@map("profiles")
+}
