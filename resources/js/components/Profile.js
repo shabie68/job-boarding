@@ -93,7 +93,7 @@ function Profile(props) {
         }, 3000)
 
 
-        if(!document.querySelector('.bj-close').classList.contains('d-none')) {
+        if(!document.querySelector('.bj-close')?.classList.contains('d-none')) {
           props.closeMenu()
         }
         

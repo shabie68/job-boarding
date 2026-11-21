@@ -45,10 +45,7 @@ class BoardJobController extends Controller
 
     public function show(Request $request) : JsonResponse {
 
-        $jobs = null;
-        
         $submissions = Submission::where("user_id", auth()->user()->id);
-                                
         $companyIds = $submissions->pluck("company_id");
         $companies = Company::find($companyIds);
 
@@ -59,41 +56,45 @@ class BoardJobController extends Controller
             ]);
         }
 
-        if(auth()->user()->role == 1) {
-            $submissions = auth()->user()->company 
-                            ? Submission::where('company_id', auth()->user()->company->id)->get()
-                            : collect(); // empty collection if no company 
-        }else {
-            $submissions = Submission::where('user_id', auth()->user()->id)
-                                    ->get();
+        // Get submissions in a single query based on role
+        $userSubmissions = collect();
+        if(auth()->user()->role == 1 && auth()->user()->company) {
+            $userSubmissions = Submission::with(['user'])
+                ->where('company_id', auth()->user()->company->id)
+                ->get();
+        } else {
+            $userSubmissions = Submission::with(['boardJob'])
+                ->where('user_id', auth()->user()->id)
+                ->get();
         }
 
-        if(!$request->has('title')) {
-            $jobs = BoardJob::with('company')->paginate(5);
-            
-            return response()->json([
-                "jobs" => $jobs,
-                "role" => auth()->user()->role,
-                "name" => auth()->user()->name,
-                "company_id" => auth()->user()->company ? auth()->user()->company->id : -1,
-                "users" => \App\Models\User::all(),
-                "authenticatedUser" => auth()->user()->id,
-                "companies" => $companies,
-                "submissions" => $submissions,
-            ]);
-        }
-        
-        $jobs = BoardJob::with('company')
-                        ->where('title', 'like', '%' . $request->title . '%')
-                        ->paginate(5);
+        // Base query for jobs with eager loading
+        $jobsQuery = BoardJob::with(['company', 'skills', 'submissions'])
+            ->latest();
 
-        
+        // Apply title filter if provided
+        if($request->has('title')) {
+            $jobsQuery->where('title', 'like', '%' . $request->title . '%');
+        }
+
+        // Paginate results
+        $jobs = $jobsQuery->paginate(5);
+
+        // Get all users in a single query
+        $users = User::with(['company'])
+            ->select(['id', 'name', 'email', 'role', 'company_id'])
+            ->get();
+
+        // Return optimized response
         return response()->json([
             "jobs" => $jobs,
+            "role" => auth()->user()->role,
             "name" => auth()->user()->name,
-            "users" => \App\Models\User::all(),
+            "company_id" => auth()->user()->company ? auth()->user()->company->id : -1,
+            "users" => $users,
             "authenticatedUser" => auth()->user()->id,
-            'role' => auth()->user()->role
+            "companies" => $companies,
+            "submissions" => $userSubmissions,
         ]);
     }  
 

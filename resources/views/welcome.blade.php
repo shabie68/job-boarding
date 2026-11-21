@@ -842,9 +842,9 @@
                     
                 }
 
-                document.querySelector('#bj-next-btn').addEventListener('click', next)
+                document.querySelector('#bj-next-btn')?.addEventListener('click', next)
 
-                document.querySelector('#bj-prev-btn').addEventListener('click', prev)
+                document.querySelector('#bj-prev-btn')?.addEventListener('click', prev)
 
                 const animateElements = (entries, observer) => {
                     entries.forEach((entry) => {
@@ -894,7 +894,7 @@
                                 </div>
                             `
 
-                            document.querySelector('.gorgeous-companies-container').append(element)
+                            document.querySelector('.gorgeous-companies-container')?.append(element)
                         })
                         
 

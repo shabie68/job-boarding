@@ -35,7 +35,7 @@ function Company(props) {
 			getCompanies()	
 		}
 
-		if(!document.querySelector('.bj-close').classList.contains('d-none')) {
+		if(!document.querySelector('.bj-close')?.classList.contains('d-none')) {
 	        props.closeMenu()
 	    }
 

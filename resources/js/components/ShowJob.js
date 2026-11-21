@@ -241,7 +241,7 @@ function ShowJob(props) {
         getJobs()
       }
 
-      setSuccess(location.state?.addJob)
+      setSuccess(location?.state?.addJob)
       setTimeout(() => {
         setSuccess(false)
       }, 3000)
@@ -250,7 +250,7 @@ function ShowJob(props) {
         setCandidates((prevCandidates) => [...prevCandidates, {user_id: userId, name: senderName}])
       }
 
-      if(!document.querySelector('.bj-close').classList.contains('d-none')) {
+      if(!document.querySelector('.bj-close')?.classList.contains('d-none')) {
           props.closeMenu()
       }
 

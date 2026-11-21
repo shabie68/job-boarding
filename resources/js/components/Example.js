@@ -47,9 +47,9 @@ function Example() {
     };
 
     const addBackgroundGradient = () => {
-        if(document.querySelector('body'))
-        if(document.body.classList.contains('bj-gradient')){
-            document.body.classList.remove('bj-gradient')
+        const body = document.querySelector('body');
+        if(body && body.classList.contains('bj-gradient')){
+            body.classList.remove('bj-gradient')
         }
     }
 
