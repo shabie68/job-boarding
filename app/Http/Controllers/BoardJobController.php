@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\BoardJob;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Submission;
+use App\Models\User;
 use App\Models\Company;
 use App\Notifications\ApplicationSubmitted;
 use Illuminate\Http\JsonResponse;
@@ -69,20 +70,25 @@ class BoardJobController extends Controller
         }
 
         // Base query for jobs with eager loading
-        $jobsQuery = BoardJob::with(['company', 'skills', 'submissions'])
-            ->latest();
+        $jobsQuery = BoardJob::with(['company', 'submissions']);
 
-        // Apply title filter if provided
-        if($request->has('title')) {
-            $jobsQuery->where('title', 'like', '%' . $request->title . '%');
-        }
+        // Advanced filters (keyword, job type, remote, experience, location, salary, company).
+        // Shared with /api/jobs/search so both endpoints behave identically; "title" is
+        // still accepted as the keyword for backwards compatibility.
+        $jobsQuery->advancedFilter($request->only([
+            'search', 'title', 'job_type', 'is_remote', 'experience',
+            'location', 'min_salary', 'max_salary', 'company_id',
+        ]));
+
+        // Sorting – defaults to newest first (same as the previous latest())
+        $jobsQuery->advancedSort($request->get('sort_by'), $request->get('sort_order'));
 
         // Paginate results
         $jobs = $jobsQuery->paginate(5);
 
         // Get all users in a single query
         $users = User::with(['company'])
-            ->select(['id', 'name', 'email', 'role', 'company_id'])
+            ->select(['id', 'name', 'email', 'role'])
             ->get();
 
         // Return optimized response

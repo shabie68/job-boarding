@@ -9191,8 +9191,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _components_Login__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./components/Login */ "./resources/js/components/Login.js");
 /* harmony import */ var _components_Register__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./components/Register */ "./resources/js/components/Register.js");
 /* harmony import */ var _components_ShowJobFixed__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./components/ShowJobFixed */ "./resources/js/components/ShowJobFixed.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+/* harmony import */ var _components_JobSearch__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./components/JobSearch */ "./resources/js/components/JobSearch.jsx");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
 __webpack_require__(/*! ./bootstrap */ "./resources/js/bootstrap.js");
+
 
 
 
@@ -9204,13 +9206,16 @@ __webpack_require__(/*! ./bootstrap */ "./resources/js/bootstrap.js");
 var container = document.getElementById('app');
 if (container) {
   var currentPath = window.location.pathname;
-  var componentToRender = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_components_Example__WEBPACK_IMPORTED_MODULE_3__["default"], {});
+  var componentToRender = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_components_Example__WEBPACK_IMPORTED_MODULE_3__["default"], {});
   if (currentPath.includes('/login')) {
-    componentToRender = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_components_Login__WEBPACK_IMPORTED_MODULE_4__["default"], {});
+    componentToRender = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_components_Login__WEBPACK_IMPORTED_MODULE_4__["default"], {});
   } else if (currentPath.includes('/register')) {
-    componentToRender = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_components_Register__WEBPACK_IMPORTED_MODULE_5__["default"], {});
+    componentToRender = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_components_Register__WEBPACK_IMPORTED_MODULE_5__["default"], {});
   } else if (currentPath.includes('/job')) {
-    componentToRender = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_components_ShowJobFixed__WEBPACK_IMPORTED_MODULE_6__["default"], {});
+    componentToRender = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_components_ShowJobFixed__WEBPACK_IMPORTED_MODULE_6__["default"], {});
+  } else if (currentPath.includes('/search')) {
+    // /search, /search-new, ... – the React page owns the whole layout
+    componentToRender = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_components_JobSearch__WEBPACK_IMPORTED_MODULE_7__["default"], {});
   }
   var root = (0,react_dom_client__WEBPACK_IMPORTED_MODULE_2__.createRoot)(container);
   root.render(componentToRender);
@@ -10660,96 +10665,768 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _services_apiClient__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../services/apiClient */ "./resources/js/services/apiClient.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _iterableToArray(iter) { if (typeof Symbol !== "undefined" && iter[Symbol.iterator] != null || iter["@@iterator"] != null) return Array.from(iter); }
+function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) return _arrayLikeToArray(arr); }
 function _slicedToArray(arr, i) { return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray(arr, i) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
 function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i]; return arr2; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(arr) { if (Array.isArray(arr)) return arr; }
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 
 
 
+
+var API_ROOT = 'http://127.0.0.1:8000/api';
+
+/** Cards per page. Filtering happens in the browser, so pagination is client-side too. */
+var COMPANIES_PER_PAGE = 9;
+
+/** Parallel paginator requests. The companies endpoint returns one company per page,
+ *  so assembling the full list costs one request per registered company. */
+var FETCH_CHUNK = 8;
+
+/** Values offered by the Add Company form, mapped to readable labels. */
+var INDUSTRY_LABELS = {
+  electronics: 'Electronics',
+  ecommerce: 'Ecommerce',
+  education: 'Education',
+  marketing: 'Marketing',
+  'real-state': 'Real Estate',
+  entertainment: 'Entertainment',
+  logistics: 'Transportation and Logistics',
+  energy: 'Energy',
+  finance: 'Finance',
+  'health-care': 'Health Care',
+  technology: 'Technology',
+  'food-store': 'Food Store'
+};
+var EMPTY_FILTERS = {
+  search: '',
+  industry: '',
+  location: ''
+};
+
+/**
+ * Page styles, scoped with the `cmp-` prefix so nothing else in the app is affected.
+ * Colours follow the app palette (teal #238a85, charcoal #4f4a47, off-white #fbfff6).
+ */
+var PAGE_CSS = "\n.cmp-page {\n    color: #263238;\n    padding-bottom: 48px;\n}\n\n.cmp-alert {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 12px;\n    background: #e2f5f0;\n    border: 1px solid #b9e2da;\n    border-radius: 10px;\n    color: #174f4b;\n    padding: 12px 16px;\n    margin-bottom: 20px;\n    font-size: 14px;\n}\n.cmp-alert-close {\n    display: inline-flex;\n    background: none;\n    border: 0;\n    padding: 4px;\n    color: #174f4b;\n    cursor: pointer;\n    border-radius: 6px;\n}\n.cmp-alert-close:hover {\n    background: rgba(23, 79, 75, 0.08);\n}\n\n.cmp-heading {\n    text-align: center;\n    margin: 8px auto 30px;\n    max-width: 720px;\n}\n.cmp-heading h1 {\n    font-size: 30px;\n    font-weight: 700;\n    color: #2f3e3c;\n    margin: 0 0 12px;\n}\n.cmp-heading p {\n    color: #68716f;\n    font-size: 15px;\n    line-height: 1.65;\n    margin: 0;\n}\n\n.cmp-callout {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    flex-wrap: wrap;\n    gap: 12px;\n    background: #e8f5f1;\n    border: 1px solid #cfe6e3;\n    border-radius: 12px;\n    padding: 14px 18px;\n    margin-bottom: 26px;\n    font-size: 14px;\n    color: #174f4b;\n}\n.cmp-callout strong {\n    font-size: 14px;\n}\n\n.cmp-search {\n    background: #fff;\n    border: 1px solid #e3e9e6;\n    border-radius: 12px;\n    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);\n    padding: 20px;\n    margin-bottom: 30px;\n}\n.cmp-search-row {\n    display: grid;\n    grid-template-columns: 2fr 1fr 1fr auto;\n    gap: 12px;\n    align-items: center;\n}\n.cmp-input-wrap {\n    position: relative;\n}\n.cmp-input-wrap > svg {\n    position: absolute;\n    left: 12px;\n    top: 50%;\n    transform: translateY(-50%);\n    color: #8a9492;\n    pointer-events: none;\n}\n.cmp-search input,\n.cmp-search select {\n    width: 100%;\n    height: 44px;\n    padding: 0 12px;\n    border: 1px solid #d9e0df;\n    border-radius: 7px;\n    background: #fff;\n    color: #263238;\n    font-size: 14px;\n    outline: none;\n    transition: border-color 0.2s, box-shadow 0.2s;\n}\n.cmp-search input.cmp-has-icon {\n    padding-left: 38px;\n}\n.cmp-search input::placeholder {\n    color: #9aa4a2;\n}\n.cmp-search input:focus,\n.cmp-search select:focus {\n    border-color: #238a85;\n    box-shadow: 0 0 0 3px rgba(35, 138, 133, 0.12);\n}\n\n.cmp-btn {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    gap: 8px;\n    min-height: 44px;\n    padding: 10px 20px;\n    border: 1px solid transparent;\n    border-radius: 7px;\n    font-size: 14px;\n    font-weight: 600;\n    line-height: 1.3;\n    cursor: pointer;\n    text-decoration: none;\n    white-space: nowrap;\n    transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;\n}\n.cmp-btn:focus-visible,\n.cmp-page-btn:focus-visible,\n.cmp-card:focus-visible,\n.cmp-alert-close:focus-visible {\n    outline: 2px solid #238a85;\n    outline-offset: 2px;\n}\n.cmp-btn-primary {\n    background: #238a85;\n    color: #fff;\n}\n.cmp-btn-primary:hover {\n    background: #1b7874;\n    color: #fff;\n}\n.cmp-btn-outline {\n    background: #fff;\n    color: #238a85;\n    border-color: #238a85;\n}\n.cmp-btn-outline:hover {\n    background: #e2f5f0;\n    color: #1b7874;\n}\n.cmp-btn:disabled {\n    opacity: 0.45;\n    cursor: not-allowed;\n}\n.cmp-clear {\n    background: none;\n    border: 0;\n    padding: 0;\n    color: #238a85;\n    font-size: 14px;\n    cursor: pointer;\n    text-decoration: underline;\n    text-underline-offset: 3px;\n}\n.cmp-clear:hover {\n    color: #1b7874;\n}\n\n.cmp-results {\n    scroll-margin-top: 90px;\n}\n.cmp-section-header {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    flex-wrap: wrap;\n    gap: 10px;\n    margin-bottom: 18px;\n}\n.cmp-section-header h2 {\n    font-size: 22px;\n    font-weight: 700;\n    color: #2f3e3c;\n    margin: 0;\n}\n.cmp-result-count {\n    color: #78817f;\n    font-size: 14px;\n}\n\n.cmp-grid {\n    display: grid;\n    grid-template-columns: repeat(3, minmax(0, 1fr));\n    gap: 22px;\n}\n.cmp-card {\n    display: flex;\n    flex-direction: column;\n    min-width: 0;\n    background: #fff;\n    border: 1px solid #e3e9e6;\n    border-radius: 12px;\n    padding: 22px;\n    cursor: pointer;\n    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;\n}\n.cmp-card:hover,\n.cmp-card:focus-visible {\n    transform: translateY(-4px);\n    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);\n    border-color: #cfe6e3;\n}\n.cmp-card-static {\n    cursor: default;\n}\n.cmp-card-static:hover {\n    transform: none;\n    box-shadow: none;\n    border-color: #e3e9e6;\n}\n.cmp-card-top {\n    display: flex;\n    align-items: center;\n    gap: 14px;\n    margin-bottom: 16px;\n    min-width: 0;\n}\n.cmp-logo {\n    width: 60px;\n    height: 60px;\n    flex-shrink: 0;\n    border-radius: 10px;\n    background: #e8f5f1;\n    color: #238a85;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    font-size: 26px;\n    font-weight: 700;\n    overflow: hidden;\n}\n.cmp-logo img {\n    width: 100%;\n    height: 100%;\n    object-fit: contain;\n    background: #fff;\n}\n.cmp-card-title {\n    min-width: 0;\n}\n.cmp-name {\n    font-size: 18px;\n    font-weight: 700;\n    color: #2f3e3c;\n    margin: 0 0 3px;\n    overflow-wrap: anywhere;\n}\n.cmp-industry {\n    color: #78817f;\n    font-size: 13px;\n    margin: 0;\n}\n.cmp-rating {\n    display: inline-flex;\n    align-items: center;\n    gap: 4px;\n    margin-top: 6px;\n    font-size: 12px;\n    font-weight: 600;\n    color: #65716f;\n}\n.cmp-rating svg {\n    color: #e6a817;\n}\n.cmp-rating-count {\n    font-weight: 400;\n    color: #8a9492;\n}\n.cmp-desc {\n    display: -webkit-box;\n    -webkit-line-clamp: 3;\n    -webkit-box-orient: vertical;\n    overflow: hidden;\n    min-height: calc(1.65em * 3);\n    margin: 0 0 16px;\n    font-size: 14px;\n    line-height: 1.65;\n    color: #68716f;\n    overflow-wrap: anywhere;\n}\n.cmp-facts {\n    display: flex;\n    flex-direction: column;\n    gap: 10px;\n    border-top: 1px solid #edf0ef;\n    padding-top: 14px;\n    font-size: 13px;\n    color: #65716f;\n}\n.cmp-fact {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 10px;\n}\n.cmp-fact-label {\n    display: inline-flex;\n    align-items: center;\n    gap: 6px;\n    white-space: nowrap;\n}\n.cmp-fact-label svg {\n    color: #8a9492;\n}\n.cmp-fact-value {\n    min-width: 0;\n    font-weight: 600;\n    color: #2f3e3c;\n    text-align: right;\n    overflow-wrap: anywhere;\n}\n.cmp-fact-value.is-accent {\n    color: #238a85;\n}\n.cmp-fact a {\n    min-width: 0;\n    color: #238a85;\n    font-weight: 600;\n    text-align: right;\n    overflow-wrap: anywhere;\n}\n.cmp-fact a:hover {\n    text-decoration: underline;\n}\n.cmp-card-btn {\n    margin-top: auto;\n    padding-top: 18px;\n}\n.cmp-card-btn .cmp-btn {\n    width: 100%;\n}\n\n.cmp-empty,\n.cmp-error {\n    text-align: center;\n    background: #fff;\n    border: 1px dashed #d9e0df;\n    border-radius: 12px;\n    padding: 56px 20px;\n    color: #78817f;\n}\n.cmp-empty h3,\n.cmp-error h3 {\n    font-size: 18px;\n    font-weight: 700;\n    color: #2f3e3c;\n    margin: 14px 0 8px;\n}\n.cmp-empty p,\n.cmp-error p {\n    font-size: 14px;\n    margin: 0 0 18px;\n}\n.cmp-empty-icon {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    width: 56px;\n    height: 56px;\n    border-radius: 50%;\n    background: #e8f5f1;\n    color: #238a85;\n}\n\n.cmp-skel-line {\n    display: block;\n    height: 12px;\n    border-radius: 6px;\n    background: linear-gradient(90deg, #eef2f0 25%, #f7f9f8 50%, #eef2f0 75%);\n    background-size: 200% 100%;\n    animation: cmp-shimmer 1.4s ease-in-out infinite;\n}\n.cmp-skel-logo {\n    width: 60px;\n    height: 60px;\n    border-radius: 10px;\n    flex-shrink: 0;\n}\n.cmp-skel-inline {\n    width: 72px;\n    height: 14px;\n}\n.cmp-skel-gap {\n    margin-top: 8px;\n}\n@keyframes cmp-shimmer {\n    0% { background-position: 200% 0; }\n    100% { background-position: -200% 0; }\n}\n\n.cmp-pagination {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    flex-wrap: wrap;\n    gap: 8px;\n    margin-top: 36px;\n}\n.cmp-page-btn {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    min-width: 38px;\n    height: 38px;\n    padding: 0 10px;\n    border: 1px solid #d9e0df;\n    border-radius: 7px;\n    background: #fff;\n    color: #263238;\n    font-size: 14px;\n    cursor: pointer;\n    transition: border-color 0.2s, color 0.2s, background-color 0.2s;\n}\n.cmp-page-btn:hover:not(:disabled):not(.is-current) {\n    border-color: #238a85;\n    color: #238a85;\n}\n.cmp-page-btn.is-current {\n    background: #238a85;\n    border-color: #238a85;\n    color: #fff;\n    cursor: default;\n}\n.cmp-page-btn:disabled {\n    opacity: 0.45;\n    cursor: not-allowed;\n}\n.cmp-page-gap {\n    color: #78817f;\n    padding: 0 2px;\n}\n.cmp-page-summary {\n    flex-basis: 100%;\n    text-align: center;\n    color: #78817f;\n    font-size: 13px;\n    margin-top: 6px;\n}\n\n@media (max-width: 1099px) {\n    .cmp-grid {\n        grid-template-columns: repeat(2, minmax(0, 1fr));\n    }\n}\n@media (max-width: 899px) {\n    .cmp-search-row {\n        grid-template-columns: 1fr 1fr;\n    }\n    .cmp-search-submit {\n        grid-column: 1 / -1;\n    }\n    .cmp-search-submit .cmp-btn {\n        width: 100%;\n    }\n}\n@media (max-width: 599px) {\n    .cmp-search {\n        padding: 16px;\n    }\n    .cmp-search-row {\n        grid-template-columns: 1fr;\n    }\n    .cmp-heading h1 {\n        font-size: 24px;\n    }\n    .cmp-grid {\n        grid-template-columns: 1fr;\n        gap: 16px;\n    }\n    .cmp-card {\n        padding: 18px;\n    }\n}\n@media (prefers-reduced-motion: reduce) {\n    .cmp-skel-line {\n        animation: none;\n    }\n    .cmp-card,\n    .cmp-card:hover,\n    .cmp-card:focus-visible {\n        transform: none;\n        transition: none;\n    }\n}\n";
+
+/* ---------------------------------------------------------------- helpers */
+
+function industryLabel(value) {
+  if (!value) return '';
+  var key = String(value).toLowerCase();
+  if (INDUSTRY_LABELS[key]) return INDUSTRY_LABELS[key];
+  return key.replace(/[-_]+/g, ' ').replace(/\b\w/g, function (ch) {
+    return ch.toUpperCase();
+  });
+}
+
+/** Quill stores rich text; the cards only need a plain-text summary. */
+function htmlToText(html) {
+  if (!html) return '';
+  var spaced = String(html).replace(/<br\s*\/?>/gi, ' ').replace(/<\/(p|div|li|h[1-6]|ul|ol|blockquote|pre)>/gi, ' ').replace(/<[^>]*>/g, '');
+  var decoder = document.createElement('textarea');
+  decoder.innerHTML = spaced;
+  return decoder.value.replace(/\s+/g, ' ').trim();
+}
+
+/** `locations` is free text; "Lahore, Pakistan" becomes two selectable locations. */
+function splitLocations(value) {
+  return String(value !== null && value !== void 0 ? value : '').split(',').map(function (part) {
+    return part.trim();
+  }).filter(Boolean);
+}
+function websiteHref(url) {
+  if (!url) return null;
+  return /^https?:\/\//i.test(url) ? url : "https://".concat(url);
+}
+function websiteLabel(url) {
+  return String(url !== null && url !== void 0 ? url : '').replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+}
+
+/** `feedback` is an array of { rating, comment, name } reviews. */
+function ratingSummary(feedback) {
+  var ratings = (Array.isArray(feedback) ? feedback : []).map(function (review) {
+    return Number(review === null || review === void 0 ? void 0 : review.rating);
+  }).filter(function (n) {
+    return n >= 1 && n <= 5;
+  });
+  if (!ratings.length) return null;
+  var average = ratings.reduce(function (sum, n) {
+    return sum + n;
+  }, 0) / ratings.length;
+  return {
+    average: Math.round(average * 10) / 10,
+    count: ratings.length
+  };
+}
+
+/** Page numbers to render: first, last, current +/- 1, with gaps collapsed to an ellipsis. */
+function pageWindow(current, last) {
+  var pages = [];
+  for (var p = 1; p <= last; p++) {
+    if (p === 1 || p === last || Math.abs(p - current) <= 1) pages.push(p);
+  }
+  var items = [];
+  var previous = 0;
+  pages.forEach(function (p) {
+    if (p - previous > 1) items.push("gap-".concat(p));
+    items.push(p);
+    previous = p;
+  });
+  return items;
+}
+
+/**
+ * Reads every page of a Laravel paginator. `pick` extracts the paginator object from a
+ * response body; returns the concatenated `data` rows plus the first response body.
+ */
+function fetchAllPages(_x, _x2, _x3) {
+  return _fetchAllPages.apply(this, arguments);
+}
+/* ------------------------------------------------------------------ icons */
+function _fetchAllPages() {
+  _fetchAllPages = _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee(url, params, pick) {
+    var _pick$data, _pick, _pick$last_page, _pick2;
+    var first, items, lastPage, start, end, batch, p, responses;
+    return _regeneratorRuntime().wrap(function _callee$(_context) {
+      while (1) switch (_context.prev = _context.next) {
+        case 0:
+          _context.next = 2;
+          return _services_apiClient__WEBPACK_IMPORTED_MODULE_1__["default"].get(url, {
+            params: _objectSpread(_objectSpread({}, params), {}, {
+              page: 1
+            })
+          });
+        case 2:
+          first = _context.sent;
+          items = _toConsumableArray((_pick$data = (_pick = pick(first.data)) === null || _pick === void 0 ? void 0 : _pick.data) !== null && _pick$data !== void 0 ? _pick$data : []);
+          lastPage = (_pick$last_page = (_pick2 = pick(first.data)) === null || _pick2 === void 0 ? void 0 : _pick2.last_page) !== null && _pick$last_page !== void 0 ? _pick$last_page : 1;
+          start = 2;
+        case 6:
+          if (!(start <= lastPage)) {
+            _context.next = 17;
+            break;
+          }
+          end = Math.min(start + FETCH_CHUNK - 1, lastPage);
+          batch = [];
+          for (p = start; p <= end; p++) {
+            batch.push(_services_apiClient__WEBPACK_IMPORTED_MODULE_1__["default"].get(url, {
+              params: _objectSpread(_objectSpread({}, params), {}, {
+                page: p
+              })
+            }));
+          }
+          _context.next = 12;
+          return Promise.all(batch);
+        case 12:
+          responses = _context.sent;
+          responses.forEach(function (response) {
+            var _pick$data2, _pick3;
+            return items.push.apply(items, _toConsumableArray((_pick$data2 = (_pick3 = pick(response.data)) === null || _pick3 === void 0 ? void 0 : _pick3.data) !== null && _pick$data2 !== void 0 ? _pick$data2 : []));
+          });
+        case 14:
+          start += FETCH_CHUNK;
+          _context.next = 6;
+          break;
+        case 17:
+          return _context.abrupt("return", {
+            items: items,
+            body: first.data
+          });
+        case 18:
+        case "end":
+          return _context.stop();
+      }
+    }, _callee);
+  }));
+  return _fetchAllPages.apply(this, arguments);
+}
+var Icon = function Icon(_ref) {
+  var children = _ref.children,
+    _ref$size = _ref.size,
+    size = _ref$size === void 0 ? 16 : _ref$size,
+    _ref$filled = _ref.filled,
+    filled = _ref$filled === void 0 ? false : _ref$filled;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("svg", {
+    width: size,
+    height: size,
+    viewBox: "0 0 24 24",
+    fill: filled ? 'currentColor' : 'none',
+    stroke: filled ? 'none' : 'currentColor',
+    strokeWidth: "2",
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    "aria-hidden": "true",
+    children: children
+  });
+};
+var SearchIcon = function SearchIcon() {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(Icon, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("circle", {
+      cx: "11",
+      cy: "11",
+      r: "7"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "m20 20-3.5-3.5"
+    })]
+  });
+};
+var MapPinIcon = function MapPinIcon() {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(Icon, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("circle", {
+      cx: "12",
+      cy: "10",
+      r: "2.5"
+    })]
+  });
+};
+var UsersIcon = function UsersIcon() {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(Icon, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("circle", {
+      cx: "9",
+      cy: "7",
+      r: "4"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M22 21v-2a4 4 0 0 0-3-3.9"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M16 3.1a4 4 0 0 1 0 7.8"
+    })]
+  });
+};
+var BriefcaseIcon = function BriefcaseIcon() {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(Icon, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("rect", {
+      x: "2",
+      y: "7",
+      width: "20",
+      height: "14",
+      rx: "2"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"
+    })]
+  });
+};
+var GlobeIcon = function GlobeIcon() {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(Icon, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("circle", {
+      cx: "12",
+      cy: "12",
+      r: "10"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M2 12h20"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M12 2a15.3 15.3 0 0 1 0 20a15.3 15.3 0 0 1 0-20z"
+    })]
+  });
+};
+var StarIcon = function StarIcon() {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(Icon, {
+    size: 13,
+    filled: true,
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"
+    })
+  });
+};
+var ChevronLeftIcon = function ChevronLeftIcon() {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(Icon, {
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "m15 18-6-6 6-6"
+    })
+  });
+};
+var ChevronRightIcon = function ChevronRightIcon() {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(Icon, {
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "m9 18 6-6-6-6"
+    })
+  });
+};
+var BuildingIcon = function BuildingIcon() {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(Icon, {
+    size: 26,
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("rect", {
+      x: "4",
+      y: "2",
+      width: "16",
+      height: "20",
+      rx: "2"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M9 22v-4h6v4"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M8 6h.01M16 6h.01M12 6h.01M8 10h.01M16 10h.01M12 10h.01M8 14h.01M16 14h.01M12 14h.01"
+    })]
+  });
+};
+var DismissIcon = function DismissIcon() {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(Icon, {
+    size: 14,
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M18 6 6 18M6 6l12 12"
+    })
+  });
+};
+
+/* ------------------------------------------------------ sub-components */
+
+/**
+ * One company. `openings` is the number of active job posts (undefined until the
+ * jobs request resolves); `openingsState` decides between skeleton, value or hidden row.
+ */
+function CompanyCard(_ref2) {
+  var company = _ref2.company,
+    summary = _ref2.summary,
+    openings = _ref2.openings,
+    openingsState = _ref2.openingsState,
+    onOpen = _ref2.onOpen;
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState2 = _slicedToArray(_useState, 2),
+    logoFailed = _useState2[0],
+    setLogoFailed = _useState2[1];
+  var rating = ratingSummary(company.feedback);
+  var website = websiteHref(company.website);
+  var showOpenings = openingsState !== 'error';
+  var hasOpenings = Number(openings) > 0;
+  var open = function open() {
+    return onOpen(company);
+  };
+
+  // Only react to keys pressed on the card itself, not on the website link inside it.
+  var onKeyDown = function onKeyDown(event) {
+    if (event.target !== event.currentTarget) return;
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      open();
+    }
+  };
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("article", {
+    className: "cmp-card",
+    role: "button",
+    tabIndex: 0,
+    "aria-label": "View ".concat(company.title),
+    onClick: open,
+    onKeyDown: onKeyDown,
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+      className: "cmp-card-top",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+        className: "cmp-logo",
+        "aria-hidden": "true",
+        children: company.logo && !logoFailed ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("img", {
+          src: "/uploads/images/".concat(company.logo),
+          alt: "",
+          onError: function onError() {
+            return setLogoFailed(true);
+          }
+        }) : (company.title || '?').charAt(0).toUpperCase()
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        className: "cmp-card-title",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h3", {
+          className: "cmp-name",
+          children: company.title
+        }), company.industry && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+          className: "cmp-industry",
+          children: industryLabel(company.industry)
+        }), rating && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("span", {
+          className: "cmp-rating",
+          title: "".concat(rating.average, " out of 5"),
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(StarIcon, {}), rating.average.toFixed(1), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("span", {
+            className: "cmp-rating-count",
+            children: ["(", rating.count, " ", rating.count === 1 ? 'review' : 'reviews', ")"]
+          })]
+        })]
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+      className: "cmp-desc",
+      children: summary || 'This company has not added a description yet.'
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+      className: "cmp-facts",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        className: "cmp-fact",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("span", {
+          className: "cmp-fact-label",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(MapPinIcon, {}), " Location"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+          className: "cmp-fact-value",
+          children: company.locations || 'Not specified'
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        className: "cmp-fact",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("span", {
+          className: "cmp-fact-label",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(UsersIcon, {}), " Employees"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+          className: "cmp-fact-value",
+          children: company.total_employees != null && company.total_employees !== '' ? company.total_employees : 'Not specified'
+        })]
+      }), showOpenings && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        className: "cmp-fact",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("span", {
+          className: "cmp-fact-label",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(BriefcaseIcon, {}), " Open roles"]
+        }), openingsState === 'ready' ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+          className: "cmp-fact-value ".concat(hasOpenings ? 'is-accent' : ''),
+          children: hasOpenings ? "".concat(openings, " ").concat(Number(openings) === 1 ? 'opening' : 'openings') : 'None right now'
+        }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+          className: "cmp-skel-line cmp-skel-inline",
+          "aria-label": "Loading open roles"
+        })]
+      }), website && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        className: "cmp-fact",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("span", {
+          className: "cmp-fact-label",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(GlobeIcon, {}), " Website"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("a", {
+          href: website,
+          target: "_blank",
+          rel: "noopener noreferrer",
+          onClick: function onClick(event) {
+            return event.stopPropagation();
+          },
+          onKeyDown: function onKeyDown(event) {
+            return event.stopPropagation();
+          },
+          children: websiteLabel(company.website)
+        })]
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+      className: "cmp-card-btn",
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("button", {
+        type: "button",
+        className: "cmp-btn cmp-btn-outline",
+        onClick: function onClick(event) {
+          event.stopPropagation();
+          open();
+        },
+        children: ["View Company Profile ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(ChevronRightIcon, {})]
+      })
+    })]
+  });
+}
+function SkeletonCard() {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+    className: "cmp-card cmp-card-static",
+    "aria-hidden": "true",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+      className: "cmp-card-top",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+        className: "cmp-skel-line cmp-skel-logo"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        className: "cmp-card-title",
+        style: {
+          flex: 1
+        },
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "cmp-skel-line",
+          style: {
+            width: '60%'
+          }
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "cmp-skel-line cmp-skel-gap",
+          style: {
+            width: '40%'
+          }
+        })]
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+      className: "cmp-skel-line",
+      style: {
+        marginBottom: 8
+      }
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+      className: "cmp-skel-line",
+      style: {
+        width: '80%',
+        marginBottom: 18
+      }
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+      className: "cmp-skel-line",
+      style: {
+        width: '70%',
+        marginBottom: 10
+      }
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+      className: "cmp-skel-line",
+      style: {
+        width: '55%'
+      }
+    })]
+  });
+}
+function Pagination(_ref3) {
+  var current = _ref3.current,
+    last = _ref3.last,
+    total = _ref3.total,
+    onChange = _ref3.onChange;
+  if (last <= 1) return null;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("nav", {
+    className: "cmp-pagination",
+    "aria-label": "Company pages",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+      type: "button",
+      className: "cmp-page-btn",
+      onClick: function onClick() {
+        return onChange(current - 1);
+      },
+      disabled: current === 1,
+      "aria-label": "Previous page",
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(ChevronLeftIcon, {})
+    }), pageWindow(current, last).map(function (item) {
+      return typeof item === 'number' ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+        type: "button",
+        className: "cmp-page-btn ".concat(item === current ? 'is-current' : ''),
+        "aria-current": item === current ? 'page' : undefined,
+        onClick: function onClick() {
+          return onChange(item);
+        },
+        children: item
+      }, item) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+        className: "cmp-page-gap",
+        "aria-hidden": "true",
+        children: "\u2026"
+      }, item);
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+      type: "button",
+      className: "cmp-page-btn",
+      onClick: function onClick() {
+        return onChange(current + 1);
+      },
+      disabled: current === last,
+      "aria-label": "Next page",
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(ChevronRightIcon, {})
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("span", {
+      className: "cmp-page-summary",
+      children: ["Page ", current, " of ", last, " \xB7 ", total, " ", total === 1 ? 'company' : 'companies']
+    })]
+  });
+}
+
+/* --------------------------------------------------------------- page */
 
 function Company(props) {
+  var _location$state;
   var location = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_3__.useLocation)();
   var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_3__.useNavigate)();
-  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
-    _useState2 = _slicedToArray(_useState, 2),
-    companies = _useState2[0],
-    setCompanies = _useState2[1];
-  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+  var resultsRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState4 = _slicedToArray(_useState3, 2),
-    hasCompany = _useState4[0],
-    setHasCompany = _useState4[1];
-  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    companies = _useState4[0],
+    setCompanies = _useState4[1];
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('loading'),
     _useState6 = _slicedToArray(_useState5, 2),
-    nextPage = _useState6[0],
-    setNextPage = _useState6[1];
-  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
+    status = _useState6[0],
+    setStatus = _useState6[1]; // loading | ready | error
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
     _useState8 = _slicedToArray(_useState7, 2),
-    lastPage = _useState8[0],
-    setLastPage = _useState8[1];
-  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
+    reloadKey = _useState8[0],
+    setReloadKey = _useState8[1];
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({}),
     _useState10 = _slicedToArray(_useState9, 2),
-    currentPage = _useState10[0],
-    setCurrentPage = _useState10[1];
-  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
+    openings = _useState10[0],
+    setOpenings = _useState10[1]; // company id -> number of active job posts
+  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('idle'),
     _useState12 = _slicedToArray(_useState11, 2),
-    role = _useState12[0],
-    setRole = _useState12[1];
-  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    openingsState = _useState12[0],
+    setOpeningsState = _useState12[1]; // idle | loading | ready | error
+  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
     _useState14 = _slicedToArray(_useState13, 2),
-    success = _useState14[0],
-    setSuccess = _useState14[1];
+    role = _useState14[0],
+    setRole = _useState14[1];
   var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
     _useState16 = _slicedToArray(_useState15, 2),
     user = _useState16[0],
     setUser = _useState16[1];
-  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
-      comment: '',
-      name: '',
-      rating: 0
-    }),
+  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState18 = _slicedToArray(_useState17, 2),
-    feedback = _useState18[0],
-    setFeedback = _useState18[1];
+    hasCompany = _useState18[0],
+    setHasCompany = _useState18[1];
+  var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(EMPTY_FILTERS),
+    _useState20 = _slicedToArray(_useState19, 2),
+    filters = _useState20[0],
+    setFilters = _useState20[1];
+  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
+    _useState22 = _slicedToArray(_useState21, 2),
+    page = _useState22[0],
+    setPage = _useState22[1];
+  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(Boolean((_location$state = location.state) === null || _location$state === void 0 ? void 0 : _location$state.addCompany)),
+    _useState24 = _slicedToArray(_useState23, 2),
+    success = _useState24[0],
+    setSuccess = _useState24[1];
+
+  // Close the mobile menu if it is open (same behaviour as before).
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
-    var _location$state, _document$querySelect;
-    setSuccess((_location$state = location.state) === null || _location$state === void 0 ? void 0 : _location$state.addCompany);
-    setTimeout(function () {
-      setSuccess(false);
-    }, 3000);
-    if (currentPage) {
-      getCompanies();
-    }
+    var _document$querySelect;
     if (!((_document$querySelect = document.querySelector('.bj-close')) !== null && _document$querySelect !== void 0 && _document$querySelect.classList.contains('d-none'))) {
-      props.closeMenu();
+      var _props$closeMenu;
+      (_props$closeMenu = props.closeMenu) === null || _props$closeMenu === void 0 || _props$closeMenu.call(props);
     }
-  }, [currentPage]);
-  function getCompanies() {
-    // apiClient.get('http://127.0.0.1:8000/api/company/show-companies')
-    // let getJobsUrl = `?page=${currentPage}` : `?title=${encodeURIComponent(jobTitle)}&page=${currentPage}`
-    _services_apiClient__WEBPACK_IMPORTED_MODULE_1__["default"].get("http://127.0.0.1:8000/api/company/show-companies?page=".concat(currentPage)).then(function (response) {
-      setCompanies(response.data.companies.data);
-      setNextPage(response.data.companies.next_page_url);
-      setLastPage(response.data.companies.last_page);
-      setRole(response.data.role);
-      setUser(response.data.user);
-      setHasCompany(response.data.hasCompany);
-    })["catch"](function (error) {});
-  }
-  var next = function next() {
-    setCurrentPage(currentPage + 1);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    if (!success) return undefined;
+    var timer = setTimeout(function () {
+      return setSuccess(false);
+    }, 4000);
+    return function () {
+      return clearTimeout(timer);
+    };
+  }, [success]);
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    var cancelled = false;
+    setStatus('loading');
+    setOpenings({});
+    setOpeningsState('loading');
+    fetchAllPages("".concat(API_ROOT, "/company/show-companies"), {}, function (body) {
+      return body.companies;
+    }).then(function (_ref4) {
+      var _body$role, _body$user;
+      var items = _ref4.items,
+        body = _ref4.body;
+      if (cancelled) return;
+      setCompanies(items);
+      setRole((_body$role = body.role) !== null && _body$role !== void 0 ? _body$role : 0);
+      setUser((_body$user = body.user) !== null && _body$user !== void 0 ? _body$user : null);
+      setHasCompany(Boolean(body.hasCompany));
+      setStatus('ready');
+    })["catch"](function () {
+      if (!cancelled) setStatus('error');
+    });
+    return function () {
+      cancelled = true;
+    };
+  }, [reloadKey]);
+
+  // "Open roles" per company. Best effort: the page works without it.
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    if (status !== 'ready') return undefined;
+    var cancelled = false;
+    setOpeningsState('loading');
+    fetchAllPages("".concat(API_ROOT, "/jobs/search"), {
+      per_page: 200
+    }, function (body) {
+      return body.jobs;
+    }).then(function (_ref5) {
+      var items = _ref5.items;
+      if (cancelled) return;
+      var counts = {};
+      items.forEach(function (job) {
+        if ((job === null || job === void 0 ? void 0 : job.company_id) != null) {
+          var _counts$job$company_i;
+          counts[job.company_id] = ((_counts$job$company_i = counts[job.company_id]) !== null && _counts$job$company_i !== void 0 ? _counts$job$company_i : 0) + 1;
+        }
+      });
+      setOpenings(counts);
+      setOpeningsState('ready');
+    })["catch"](function () {
+      if (!cancelled) setOpeningsState('error');
+    });
+    return function () {
+      cancelled = true;
+    };
+  }, [status, reloadKey]);
+  var summaries = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(function () {
+    return new Map(companies.map(function (company) {
+      return [company.id, htmlToText(company.description)];
+    }));
+  }, [companies]);
+  var industryOptions = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(function () {
+    var options = new Map();
+    companies.forEach(function (company) {
+      if (company.industry && !options.has(company.industry)) {
+        options.set(company.industry, industryLabel(company.industry));
+      }
+    });
+    return _toConsumableArray(options.entries()).sort(function (a, b) {
+      return a[1].localeCompare(b[1]);
+    });
+  }, [companies]);
+  var locationOptions = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(function () {
+    var options = new Set();
+    companies.forEach(function (company) {
+      return splitLocations(company.locations).forEach(function (part) {
+        return options.add(part);
+      });
+    });
+    return _toConsumableArray(options).sort(function (a, b) {
+      return a.localeCompare(b);
+    });
+  }, [companies]);
+
+  // A selected option that no longer exists in the data (e.g. after a reload) is ignored.
+  var activeIndustry = industryOptions.some(function (_ref6) {
+    var _ref7 = _slicedToArray(_ref6, 1),
+      value = _ref7[0];
+    return value === filters.industry;
+  }) ? filters.industry : '';
+  var activeLocation = locationOptions.includes(filters.location) ? filters.location : '';
+  var filtered = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(function () {
+    var query = filters.search.trim().toLowerCase();
+    return companies.filter(function (company) {
+      if (activeIndustry && company.industry !== activeIndustry) return false;
+      if (activeLocation) {
+        var places = splitLocations(company.locations).map(function (part) {
+          return part.toLowerCase();
+        });
+        if (!places.includes(activeLocation.toLowerCase())) return false;
+      }
+      if (query) {
+        var haystack = [company.title, summaries.get(company.id), industryLabel(company.industry), company.locations].filter(Boolean).join(' ').toLowerCase();
+        if (!haystack.includes(query)) return false;
+      }
+      return true;
+    });
+  }, [companies, summaries, filters, activeIndustry, activeLocation]);
+  var lastPage = Math.max(1, Math.ceil(filtered.length / COMPANIES_PER_PAGE));
+  var current = Math.min(page, lastPage);
+  var visible = filtered.slice((current - 1) * COMPANIES_PER_PAGE, current * COMPANIES_PER_PAGE);
+  var hasFilters = Boolean(filters.search || activeIndustry || activeLocation);
+  var canAddCompany = Number(role) === 1 && !hasCompany;
+  var updateFilter = function updateFilter(key, value) {
+    setFilters(function (previous) {
+      return _objectSpread(_objectSpread({}, previous), {}, _defineProperty({}, key, value));
+    });
+    setPage(1);
   };
-  var prev = function prev() {
-    setCurrentPage(currentPage - 1);
+  var clearFilters = function clearFilters() {
+    setFilters(EMPTY_FILTERS);
+    setPage(1);
   };
-  var singleCompany = function singleCompany(company) {
+  var scrollToResults = function scrollToResults() {
+    var _resultsRef$current;
+    (_resultsRef$current = resultsRef.current) === null || _resultsRef$current === void 0 || _resultsRef$current.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+  };
+  var onSearchSubmit = function onSearchSubmit(event) {
+    event.preventDefault();
+    setPage(1);
+    scrollToResults();
+  };
+  var goToPage = function goToPage(next) {
+    setPage(Math.min(Math.max(1, next), lastPage));
+    scrollToResults();
+  };
+
+  // SingleCompany reads the company and the viewer from the router state.
+  var openCompany = function openCompany(company) {
     navigate('show-company/' + company.id, {
       state: {
         company: company,
@@ -10757,435 +11434,199 @@ function Company(props) {
       }
     });
   };
-  function addReview(id) {
-    _services_apiClient__WEBPACK_IMPORTED_MODULE_1__["default"].put('http://127.0.0.1:8000/api/company/add-review/' + id, {
-      feedback: feedback
-    }).then(function (response) {
-      // setFeedback(response.data.company.feedback)
-      setFeedback({
-        comment: '',
-        rating: 0
-      });
-      getCompanies();
-    })["catch"](function (error) {});
-  }
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-    children: [success ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-      className: "text-success text-center",
-      style: {
-        backgroundColor: '#c3ff624d',
-        padding: '8px 0'
-      },
-      children: "Company Created Successfully!"
-    }) : '', /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-      className: "my-4",
+    className: "cmp-page",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("style", {
+      children: PAGE_CSS
+    }), success && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+      className: "cmp-alert",
+      role: "status",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+        children: "Company created successfully!"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+        type: "button",
+        className: "cmp-alert-close",
+        "aria-label": "Dismiss",
+        onClick: function onClick() {
+          return setSuccess(false);
+        },
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(DismissIcon, {})
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("section", {
+      className: "cmp-heading",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h1", {
+        children: "Explore Companies"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+        children: "Browse the companies registered with us, see what they do, and read reviews from people who have worked with them. Reviews are checked by each company before they appear, so keep them fair and accurate."
+      })]
+    }), canAddCompany && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+      className: "cmp-callout",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("span", {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
+          children: "Hiring?"
+        }), " Add your company to start posting jobs and receiving applications."]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_4__.Link, {
+        to: "/add-company",
+        className: "cmp-btn cmp-btn-primary",
+        children: "Add Company"
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("form", {
+      className: "cmp-search",
+      role: "search",
+      onSubmit: onSearchSubmit,
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h3", {
-          className: "text-two",
-          children: "Registered Companies"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
-          children: "A list of registered companies with us. You can find more details about a company by clicking on the desire company logo. Every company has unique culture, core values. You can choose one that align with your interests. Reviews help to understand how company present itself to the world. Reviews can be added but every review is verified by the company so be careful when adding review"
-        }), role == 1 && !hasCompany ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
-            children: "Want to add a new company? Just click the Add Company button"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-            className: "d-flex justify-content-between align-items-center my-4 border-bottom",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h3", {
-              className: "text-two mb-0",
-              children: "Add New Company "
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-              className: "",
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_4__.Link, {
-                to: "/add-company",
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
-                  type: "button",
-                  className: "btn bg-three text-prime mb-4",
-                  children: "Add Company"
-                })
-              })
-            })]
+        className: "cmp-search-row",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+          className: "cmp-input-wrap",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(SearchIcon, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
+            type: "text",
+            className: "cmp-has-icon",
+            placeholder: "Search company name...",
+            "aria-label": "Search companies",
+            value: filters.search,
+            onChange: function onChange(event) {
+              return updateFilter('search', event.target.value);
+            }
           })]
-        }) : '', /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-          className: "",
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-            className: "d-grid my-4 gap-4 bj-grid-col-3 bj-rows-auto",
-            children: companies === null || companies === void 0 ? void 0 : companies.map(function (company) {
-              return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-                className: "bg-one bj-border-radius bj-p-20 bj-border bj-w-fit-content rounded bj-cursor-pointer bj-company-container",
-                onClick: function onClick() {
-                  singleCompany(company);
-                },
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-                  className: "h-100 d-flex gap-4 align-items-center",
-                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-                    className: "w-25",
-                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("img", {
-                      src: 'uploads/images/' + company.logo,
-                      className: "w-100"
-                    })
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-                    className: "w-75",
-                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h3", {
-                      className: "bj-font-cursive",
-                      children: company.title
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-                      className: "",
-                      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
-                        children: company.title
-                      })
-                    })]
-                  })]
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-                  className: "modal fade",
-                  id: "exampleModal-" + company.id,
-                  tabIndex: "-1",
-                  "aria-labelledby": "exampleModalLabel-" + company.id,
-                  "aria-hidden": "true",
-                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-                    className: "modal-dialog",
-                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-                      className: "modal-content",
-                      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-                        className: "modal-header",
-                        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h1", {
-                          className: "modal-title fs-5",
-                          id: "exampleModalLabel-" + company.id,
-                          children: " Add"
-                        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
-                          type: "button",
-                          className: "btn-close",
-                          "data-bs-dismiss": "modal",
-                          "aria-label": "Close"
-                        })]
-                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-                        className: "modal-body",
-                        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-                          className: "text-center",
-                          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h3", {
-                            children: "Review this company"
-                          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-                            style: {
-                              cursor: 'pointer'
-                            },
-                            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
-                              onClick: function onClick() {
-                                setFeedback(_objectSpread(_objectSpread({}, feedback), {}, {
-                                  rating: 1
-                                }));
-                              },
-                              style: {
-                                color: 'blue'
-                              },
-                              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("svg", {
-                                version: "1.0",
-                                id: "Layer_1",
-                                width: "16",
-                                height: "16",
-                                xmlns: "http://www.w3.org/2000/svg",
-                                xmlnsXlink: "http://www.w3.org/1999/xlink",
-                                viewBox: "0 0 64 64",
-                                enableBackground: "new 0 0 64 64",
-                                xmlSpace: "preserve",
-                                fill: "#000000",
-                                stroke: "#000000",
-                                strokeWidth: "1.6",
-                                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("g", {
-                                  id: "SVGRepo_bgCarrier",
-                                  strokeWidth: "0"
-                                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("g", {
-                                  id: "SVGRepo_tracerCarrier",
-                                  strokeLinecap: "round",
-                                  strokeLinejoin: "round"
-                                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("g", {
-                                  id: "SVGRepo_iconCarrier",
-                                  children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("g", {
-                                    children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
-                                      fill: "#394240",
-                                      d: "M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478 M31.998,0 c-0.775,0-1.48,0.448-1.811,1.15l-8.815,18.778L1.698,22.935c-0.741,0.113-1.356,0.632-1.595,1.343 c-0.238,0.71-0.059,1.494,0.465,2.031l14.294,14.657L11.484,61.67c-0.124,0.756,0.195,1.517,0.822,1.957 c0.344,0.243,0.747,0.366,1.151,0.366c0.332,0,0.666-0.084,0.968-0.25l17.572-9.719l17.572,9.719 c0.302,0.166,0.636,0.25,0.968,0.25c0.404,0,0.808-0.123,1.151-0.366c0.627-0.44,0.946-1.201,0.822-1.957l-3.378-20.704 l14.294-14.657c0.523-0.537,0.703-1.321,0.465-2.031c-0.238-0.711-0.854-1.229-1.595-1.343l-19.674-3.006L33.809,1.15 C33.479,0.448,32.773,0,31.998,0L31.998,0z"
-                                    }), " ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
-                                      fill: feedback.rating >= 1 ? '#F9EBB2' : '#fff',
-                                      d: "M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478"
-                                    }), " "]
-                                  }), " "]
-                                })]
-                              })
-                            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
-                              onClick: function onClick() {
-                                setFeedback(_objectSpread(_objectSpread({}, feedback), {}, {
-                                  rating: 2
-                                }));
-                              },
-                              style: {
-                                color: 'blue'
-                              },
-                              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("svg", {
-                                version: "1.0",
-                                id: "Layer_1",
-                                width: "16",
-                                height: "16",
-                                xmlns: "http://www.w3.org/2000/svg",
-                                xmlnsXlink: "http://www.w3.org/1999/xlink",
-                                viewBox: "0 0 64 64",
-                                enableBackground: "new 0 0 64 64",
-                                xmlSpace: "preserve",
-                                fill: "#000000",
-                                stroke: "#000000",
-                                strokeWidth: "1.6",
-                                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("g", {
-                                  id: "SVGRepo_bgCarrier",
-                                  strokeWidth: "0"
-                                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("g", {
-                                  id: "SVGRepo_tracerCarrier",
-                                  strokeLinecap: "round",
-                                  strokeLinejoin: "round"
-                                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("g", {
-                                  id: "SVGRepo_iconCarrier",
-                                  children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("g", {
-                                    children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
-                                      fill: "#394240",
-                                      d: "M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478 M31.998,0 c-0.775,0-1.48,0.448-1.811,1.15l-8.815,18.778L1.698,22.935c-0.741,0.113-1.356,0.632-1.595,1.343 c-0.238,0.71-0.059,1.494,0.465,2.031l14.294,14.657L11.484,61.67c-0.124,0.756,0.195,1.517,0.822,1.957 c0.344,0.243,0.747,0.366,1.151,0.366c0.332,0,0.666-0.084,0.968-0.25l17.572-9.719l17.572,9.719 c0.302,0.166,0.636,0.25,0.968,0.25c0.404,0,0.808-0.123,1.151-0.366c0.627-0.44,0.946-1.201,0.822-1.957l-3.378-20.704 l14.294-14.657c0.523-0.537,0.703-1.321,0.465-2.031c-0.238-0.711-0.854-1.229-1.595-1.343l-19.674-3.006L33.809,1.15 C33.479,0.448,32.773,0,31.998,0L31.998,0z"
-                                    }), " ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
-                                      fill: feedback.rating >= 2 ? '#F9EBB2' : '#fff',
-                                      d: "M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478"
-                                    }), " "]
-                                  }), " "]
-                                })]
-                              })
-                            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
-                              onClick: function onClick() {
-                                setFeedback(_objectSpread(_objectSpread({}, feedback), {}, {
-                                  rating: 3
-                                }));
-                              },
-                              style: {
-                                color: 'blue'
-                              },
-                              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("svg", {
-                                version: "1.0",
-                                id: "Layer_1",
-                                width: "16",
-                                height: "16",
-                                xmlns: "http://www.w3.org/2000/svg",
-                                xmlnsXlink: "http://www.w3.org/1999/xlink",
-                                viewBox: "0 0 64 64",
-                                enableBackground: "new 0 0 64 64",
-                                xmlSpace: "preserve",
-                                fill: "#000000",
-                                stroke: "#000000",
-                                strokeWidth: "1.6",
-                                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("g", {
-                                  id: "SVGRepo_bgCarrier",
-                                  strokeWidth: "0"
-                                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("g", {
-                                  id: "SVGRepo_tracerCarrier",
-                                  strokeLinecap: "round",
-                                  strokeLinejoin: "round"
-                                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("g", {
-                                  id: "SVGRepo_iconCarrier",
-                                  children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("g", {
-                                    children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
-                                      fill: "#394240",
-                                      d: "M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478 M31.998,0 c-0.775,0-1.48,0.448-1.811,1.15l-8.815,18.778L1.698,22.935c-0.741,0.113-1.356,0.632-1.595,1.343 c-0.238,0.71-0.059,1.494,0.465,2.031l14.294,14.657L11.484,61.67c-0.124,0.756,0.195,1.517,0.822,1.957 c0.344,0.243,0.747,0.366,1.151,0.366c0.332,0,0.666-0.084,0.968-0.25l17.572-9.719l17.572,9.719 c0.302,0.166,0.636,0.25,0.968,0.25c0.404,0,0.808-0.123,1.151-0.366c0.627-0.44,0.946-1.201,0.822-1.957l-3.378-20.704 l14.294-14.657c0.523-0.537,0.703-1.321,0.465-2.031c-0.238-0.711-0.854-1.229-1.595-1.343l-19.674-3.006L33.809,1.15 C33.479,0.448,32.773,0,31.998,0L31.998,0z"
-                                    }), " ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
-                                      fill: feedback.rating >= 3 ? '#F9EBB2' : '#fff',
-                                      d: "M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478"
-                                    }), " "]
-                                  }), " "]
-                                })]
-                              })
-                            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
-                              onClick: function onClick() {
-                                setFeedback(_objectSpread(_objectSpread({}, feedback), {}, {
-                                  rating: 4
-                                }));
-                              },
-                              style: {
-                                color: 'blue'
-                              },
-                              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("svg", {
-                                version: "1.0",
-                                id: "Layer_1",
-                                width: "16",
-                                height: "16",
-                                xmlns: "http://www.w3.org/2000/svg",
-                                xmlnsXlink: "http://www.w3.org/1999/xlink",
-                                viewBox: "0 0 64 64",
-                                enableBackground: "new 0 0 64 64",
-                                xmlSpace: "preserve",
-                                fill: "#000000",
-                                stroke: "#000000",
-                                strokeWidth: "1.6",
-                                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("g", {
-                                  id: "SVGRepo_bgCarrier",
-                                  strokeWidth: "0"
-                                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("g", {
-                                  id: "SVGRepo_tracerCarrier",
-                                  strokeLinecap: "round",
-                                  strokeLinejoin: "round"
-                                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("g", {
-                                  id: "SVGRepo_iconCarrier",
-                                  children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("g", {
-                                    children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
-                                      fill: "#394240",
-                                      d: "M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478 M31.998,0 c-0.775,0-1.48,0.448-1.811,1.15l-8.815,18.778L1.698,22.935c-0.741,0.113-1.356,0.632-1.595,1.343 c-0.238,0.71-0.059,1.494,0.465,2.031l14.294,14.657L11.484,61.67c-0.124,0.756,0.195,1.517,0.822,1.957 c0.344,0.243,0.747,0.366,1.151,0.366c0.332,0,0.666-0.084,0.968-0.25l17.572-9.719l17.572,9.719 c0.302,0.166,0.636,0.25,0.968,0.25c0.404,0,0.808-0.123,1.151-0.366c0.627-0.44,0.946-1.201,0.822-1.957l-3.378-20.704 l14.294-14.657c0.523-0.537,0.703-1.321,0.465-2.031c-0.238-0.711-0.854-1.229-1.595-1.343l-19.674-3.006L33.809,1.15 C33.479,0.448,32.773,0,31.998,0L31.998,0z"
-                                    }), " ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
-                                      fill: feedback.rating >= 4 ? '#F9EBB2' : '#fff',
-                                      d: "M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478"
-                                    }), " "]
-                                  }), " "]
-                                })]
-                              })
-                            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
-                              onClick: function onClick() {
-                                setFeedback(_objectSpread(_objectSpread({}, feedback), {}, {
-                                  rating: 5
-                                }));
-                              },
-                              style: {
-                                color: 'blue'
-                              },
-                              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("svg", {
-                                version: "1.0",
-                                id: "Layer_1",
-                                width: "16",
-                                height: "16",
-                                xmlns: "http://www.w3.org/2000/svg",
-                                xmlnsXlink: "http://www.w3.org/1999/xlink",
-                                viewBox: "0 0 64 64",
-                                enableBackground: "new 0 0 64 64",
-                                xmlSpace: "preserve",
-                                fill: "#000000",
-                                stroke: "#000000",
-                                strokeWidth: "1.6",
-                                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("g", {
-                                  id: "SVGRepo_bgCarrier",
-                                  strokeWidth: "0"
-                                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("g", {
-                                  id: "SVGRepo_tracerCarrier",
-                                  strokeLinecap: "round",
-                                  strokeLinejoin: "round"
-                                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("g", {
-                                  id: "SVGRepo_iconCarrier",
-                                  children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("g", {
-                                    children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
-                                      fill: "#394240",
-                                      d: "M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478 M31.998,0 c-0.775,0-1.48,0.448-1.811,1.15l-8.815,18.778L1.698,22.935c-0.741,0.113-1.356,0.632-1.595,1.343 c-0.238,0.71-0.059,1.494,0.465,2.031l14.294,14.657L11.484,61.67c-0.124,0.756,0.195,1.517,0.822,1.957 c0.344,0.243,0.747,0.366,1.151,0.366c0.332,0,0.666-0.084,0.968-0.25l17.572-9.719l17.572,9.719 c0.302,0.166,0.636,0.25,0.968,0.25c0.404,0,0.808-0.123,1.151-0.366c0.627-0.44,0.946-1.201,0.822-1.957l-3.378-20.704 l14.294-14.657c0.523-0.537,0.703-1.321,0.465-2.031c-0.238-0.711-0.854-1.229-1.595-1.343l-19.674-3.006L33.809,1.15 C33.479,0.448,32.773,0,31.998,0L31.998,0z"
-                                    }), " ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
-                                      fill: feedback.rating >= 5 ? '#F9EBB2' : '#fff',
-                                      d: "M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478"
-                                    }), " "]
-                                  }), " "]
-                                })]
-                              })
-                            })]
-                          })]
-                        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-                          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
-                            children: "Feedback"
-                          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("textarea", _defineProperty(_defineProperty(_defineProperty({
-                            type: "text",
-                            name: "title",
-                            className: "form-control",
-                            rows: "3"
-                          }, "className", "form-control"), "onChange", function onChange(e) {
-                            setFeedback(_objectSpread(_objectSpread({}, feedback), {}, {
-                              comment: e.target.value
-                            }));
-                          }), "defaultValue", feedback.comment))]
-                        })]
-                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-                        className: "modal-footer",
-                        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
-                          type: "button",
-                          className: "btn bg-two text-prime",
-                          "data-bs-dismiss": "modal",
-                          children: "Cancel"
-                        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
-                          type: "button",
-                          id: 'company-' + company.id,
-                          className: "btn bg-three text-prime",
-                          onClick: function onClick() {
-                            document.querySelector("#company-".concat(company.id)).setAttribute('data-bs-dismiss', 'modal');
-                            addReview(company.id);
-                          },
-                          children: "Add review"
-                        })]
-                      })]
-                    })
-                  })
-                })]
-              }, "company--" + company.id);
-            })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("select", {
+          "aria-label": "Filter by industry",
+          value: filters.industry,
+          onChange: function onChange(event) {
+            return updateFilter('industry', event.target.value);
+          },
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
+            value: "",
+            children: "All Industries"
+          }), industryOptions.map(function (_ref8) {
+            var _ref9 = _slicedToArray(_ref8, 2),
+              value = _ref9[0],
+              label = _ref9[1];
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
+              value: value,
+              children: label
+            }, value);
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("select", {
+          "aria-label": "Filter by location",
+          value: filters.location,
+          onChange: function onChange(event) {
+            return updateFilter('location', event.target.value);
+          },
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
+            value: "",
+            children: "All Locations"
+          }), locationOptions.map(function (option) {
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
+              value: option,
+              children: option
+            }, option);
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "cmp-search-submit",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("button", {
+            type: "submit",
+            className: "cmp-btn cmp-btn-primary",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(SearchIcon, {}), " Search"]
           })
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-          className: "d-flex gap-2 align-items-center gorgeous-mb-16",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
-            className: "btn bj-btn-prime btn-link",
-            onClick: prev,
-            disabled: currentPage === 1,
-            style: {
-              border: '1px solid lightslategrey'
-            },
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("svg", {
-              xmlns: "http://www.w3.org/2000/svg",
-              width: "16",
-              height: "16",
-              fill: "currentColor",
-              className: "bi bi-chevron-left",
-              viewBox: "0 0 16 16",
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
-                fillRule: "evenodd",
-                d: "M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"
-              })
-            })
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("span", {
-            children: ["Showing page ", currentPage, " of ", lastPage]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
-            className: "btn bj-btn-prime btn-link",
-            onClick: next,
-            disabled: !nextPage,
-            style: {
-              border: '1px solid lightslategrey'
-            },
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("svg", {
-              xmlns: "http://www.w3.org/2000/svg",
-              width: "16",
-              height: "16",
-              fill: "currentColor",
-              className: "bi bi-chevron-right",
-              viewBox: "0 0 16 16",
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
-                fillRule: "evenodd",
-                d: "M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"
-              })
-            })
-          })]
         })]
       })
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("section", {
+      ref: resultsRef,
+      className: "cmp-results",
+      "aria-busy": status === 'loading',
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        className: "cmp-section-header",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h2", {
+          children: "Registered Companies"
+        }), status === 'ready' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("span", {
+          className: "cmp-result-count",
+          "aria-live": "polite",
+          children: [filtered.length, " ", filtered.length === 1 ? 'company' : 'companies', " found", hasFilters && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
+            children: [' · ', /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+              type: "button",
+              className: "cmp-clear",
+              onClick: clearFilters,
+              children: "Clear filters"
+            })]
+          })]
+        })]
+      }), status === 'loading' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+        className: "cmp-grid",
+        "aria-label": "Loading companies",
+        children: Array.from({
+          length: 6
+        }, function (_, index) {
+          return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(SkeletonCard, {}, index);
+        })
+      }), status === 'error' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        className: "cmp-error",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+          className: "cmp-empty-icon",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(BuildingIcon, {})
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h3", {
+          children: "We couldn\u2019t load the companies"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+          children: "Something went wrong while contacting the server. Check your connection and try again."
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+          type: "button",
+          className: "cmp-btn cmp-btn-primary",
+          onClick: function onClick() {
+            return setReloadKey(function (key) {
+              return key + 1;
+            });
+          },
+          children: "Try again"
+        })]
+      }), status === 'ready' && filtered.length === 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        className: "cmp-empty",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+          className: "cmp-empty-icon",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(BuildingIcon, {})
+        }), companies.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h3", {
+            children: "No companies have registered yet"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+            children: "Companies that join Gorgeous will appear here."
+          }), canAddCompany && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_4__.Link, {
+            to: "/add-company",
+            className: "cmp-btn cmp-btn-primary",
+            children: "Add Company"
+          })]
+        }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h3", {
+            children: "No companies match your search"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+            children: "Try a different name, industry or location."
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+            type: "button",
+            className: "cmp-btn cmp-btn-outline",
+            onClick: clearFilters,
+            children: "Clear filters"
+          })]
+        })]
+      }), status === 'ready' && filtered.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "cmp-grid",
+          children: visible.map(function (company) {
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(CompanyCard, {
+              company: company,
+              summary: summaries.get(company.id),
+              openings: openings[company.id],
+              openingsState: openingsState,
+              onOpen: openCompany
+            }, company.id);
+          })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(Pagination, {
+          current: current,
+          last: lastPage,
+          total: filtered.length,
+          onChange: goToPage
+        })]
+      })]
     })]
   });
 }
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Company);
-
-/**
-
-{!JSON.parse(company.feedback)
-										?
-										<button type="button" className="btn bg-two text-prime" data-bs-toggle="modal" data-bs-target={"#exampleModal-"+company.id}>Add Review</button>
-										: 
-										<div>
-										<svg version="1.0" id="Layer_1" width="16" height="16" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" enableBackground="new 0 0 64 64" xmlSpace="preserve" fill="#000000" stroke="#000000" strokeWidth="1.6"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <path fill="#394240" d="M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478 M31.998,0 c-0.775,0-1.48,0.448-1.811,1.15l-8.815,18.778L1.698,22.935c-0.741,0.113-1.356,0.632-1.595,1.343 c-0.238,0.71-0.059,1.494,0.465,2.031l14.294,14.657L11.484,61.67c-0.124,0.756,0.195,1.517,0.822,1.957 c0.344,0.243,0.747,0.366,1.151,0.366c0.332,0,0.666-0.084,0.968-0.25l17.572-9.719l17.572,9.719 c0.302,0.166,0.636,0.25,0.968,0.25c0.404,0,0.808-0.123,1.151-0.366c0.627-0.44,0.946-1.201,0.822-1.957l-3.378-20.704 l14.294-14.657c0.523-0.537,0.703-1.321,0.465-2.031c-0.238-0.711-0.854-1.229-1.595-1.343l-19.674-3.006L33.809,1.15 C33.479,0.448,32.773,0,31.998,0L31.998,0z"></path> <path fill={JSON.parse(company.feedback)?.rating > 0 ? '#F9EBB2' : '#fff'} d="M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478"></path> </g> </g></svg>
-										<svg version="1.0" id="Layer_1" width="16" height="16" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" enableBackground="new 0 0 64 64" xmlSpace="preserve" fill="#000000" stroke="#000000" strokeWidth="1.6"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <path fill="#394240" d="M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478 M31.998,0 c-0.775,0-1.48,0.448-1.811,1.15l-8.815,18.778L1.698,22.935c-0.741,0.113-1.356,0.632-1.595,1.343 c-0.238,0.71-0.059,1.494,0.465,2.031l14.294,14.657L11.484,61.67c-0.124,0.756,0.195,1.517,0.822,1.957 c0.344,0.243,0.747,0.366,1.151,0.366c0.332,0,0.666-0.084,0.968-0.25l17.572-9.719l17.572,9.719 c0.302,0.166,0.636,0.25,0.968,0.25c0.404,0,0.808-0.123,1.151-0.366c0.627-0.44,0.946-1.201,0.822-1.957l-3.378-20.704 l14.294-14.657c0.523-0.537,0.703-1.321,0.465-2.031c-0.238-0.711-0.854-1.229-1.595-1.343l-19.674-3.006L33.809,1.15 C33.479,0.448,32.773,0,31.998,0L31.998,0z"></path> <path fill={JSON.parse(company.feedback)?.rating > 1 ? '#F9EBB2' : '#fff'} d="M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478"></path> </g> </g></svg>
-										<svg version="1.0" id="Layer_1" width="16" height="16" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" enableBackground="new 0 0 64 64" xmlSpace="preserve" fill="#000000" stroke="#000000" strokeWidth="1.6"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <path fill="#394240" d="M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478 M31.998,0 c-0.775,0-1.48,0.448-1.811,1.15l-8.815,18.778L1.698,22.935c-0.741,0.113-1.356,0.632-1.595,1.343 c-0.238,0.71-0.059,1.494,0.465,2.031l14.294,14.657L11.484,61.67c-0.124,0.756,0.195,1.517,0.822,1.957 c0.344,0.243,0.747,0.366,1.151,0.366c0.332,0,0.666-0.084,0.968-0.25l17.572-9.719l17.572,9.719 c0.302,0.166,0.636,0.25,0.968,0.25c0.404,0,0.808-0.123,1.151-0.366c0.627-0.44,0.946-1.201,0.822-1.957l-3.378-20.704 l14.294-14.657c0.523-0.537,0.703-1.321,0.465-2.031c-0.238-0.711-0.854-1.229-1.595-1.343l-19.674-3.006L33.809,1.15 C33.479,0.448,32.773,0,31.998,0L31.998,0z"></path> <path fill={JSON.parse(company.feedback)?.rating > 2 ? '#F9EBB2' : '#fff'} d="M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478"></path> </g> </g></svg>
-										<svg version="1.0" id="Layer_1" width="16" height="16" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" enableBackground="new 0 0 64 64" xmlSpace="preserve" fill="#000000" stroke="#000000" strokeWidth="1.6"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <path fill="#394240" d="M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478 M31.998,0 c-0.775,0-1.48,0.448-1.811,1.15l-8.815,18.778L1.698,22.935c-0.741,0.113-1.356,0.632-1.595,1.343 c-0.238,0.71-0.059,1.494,0.465,2.031l14.294,14.657L11.484,61.67c-0.124,0.756,0.195,1.517,0.822,1.957 c0.344,0.243,0.747,0.366,1.151,0.366c0.332,0,0.666-0.084,0.968-0.25l17.572-9.719l17.572,9.719 c0.302,0.166,0.636,0.25,0.968,0.25c0.404,0,0.808-0.123,1.151-0.366c0.627-0.44,0.946-1.201,0.822-1.957l-3.378-20.704 l14.294-14.657c0.523-0.537,0.703-1.321,0.465-2.031c-0.238-0.711-0.854-1.229-1.595-1.343l-19.674-3.006L33.809,1.15 C33.479,0.448,32.773,0,31.998,0L31.998,0z"></path> <path fill={JSON.parse(company.feedback)?.rating > 3 ? '#F9EBB2' : '#fff'} d="M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478"></path> </g> </g></svg>
-										<svg version="1.0" id="Layer_1" width="16" height="16" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" enableBackground="new 0 0 64 64" xmlSpace="preserve" fill="#000000" stroke="#000000" strokeWidth="1.6"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <path fill="#394240" d="M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478 M31.998,0 c-0.775,0-1.48,0.448-1.811,1.15l-8.815,18.778L1.698,22.935c-0.741,0.113-1.356,0.632-1.595,1.343 c-0.238,0.71-0.059,1.494,0.465,2.031l14.294,14.657L11.484,61.67c-0.124,0.756,0.195,1.517,0.822,1.957 c0.344,0.243,0.747,0.366,1.151,0.366c0.332,0,0.666-0.084,0.968-0.25l17.572-9.719l17.572,9.719 c0.302,0.166,0.636,0.25,0.968,0.25c0.404,0,0.808-0.123,1.151-0.366c0.627-0.44,0.946-1.201,0.822-1.957l-3.378-20.704 l14.294-14.657c0.523-0.537,0.703-1.321,0.465-2.031c-0.238-0.711-0.854-1.229-1.595-1.343l-19.674-3.006L33.809,1.15 C33.479,0.448,32.773,0,31.998,0L31.998,0z"></path> <path fill={JSON.parse(company.feedback)?.rating > 4 ? '#F9EBB2' : '#fff'} d="M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478"></path> </g> </g></svg>
-									
-									</div>
-
-									}
-
-
-									**/
 
 /***/ }),
 
@@ -11328,8 +11769,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router-dom/dist/index.js");
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/index.js");
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/index.js");
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router-dom/dist/index.js");
 /* harmony import */ var _hooks_useMenuToggle__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../hooks/useMenuToggle */ "./resources/js/hooks/useMenuToggle.js");
 /* harmony import */ var _Icons__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Icons */ "./resources/js/components/Icons.js");
 /* harmony import */ var _ShowJob__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./ShowJob */ "./resources/js/components/ShowJob.js");
@@ -11381,6 +11822,111 @@ function _arrayWithHoles(arr) { if (Array.isArray(arr)) return arr; }
 
 
 
+/**
+ * Routes whose pages are multi-column and therefore use the wider
+ * `.bj-container-wide` container on large monitors (see app.css). Every other
+ * page keeps Bootstrap's default container, which suits forms and
+ * single-column content better.
+ */
+
+var WIDE_LAYOUT_PATHS = ['/home'];
+
+/**
+ * Rendered inside <BrowserRouter> so it can read the current location.
+ * Chooses the container width for the active route and renders that page.
+ */
+function AppRoutes(_ref) {
+  var user = _ref.user,
+    updateMessageContext = _ref.updateMessageContext,
+    updateJobContext = _ref.updateJobContext,
+    closeMenu = _ref.closeMenu;
+  var _useLocation = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_22__.useLocation)(),
+    pathname = _useLocation.pathname;
+  var normalizedPath = pathname.replace(/\/+$/, '') || '/';
+  var containerClass = WIDE_LAYOUT_PATHS.includes(normalizedPath) ? 'container bj-container-wide' : 'container';
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsxs)("div", {
+    className: containerClass,
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)("div", {
+      className: "gorgeous-divider-space"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_22__.Routes, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_22__.Route, {
+        path: "/home",
+        element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_ShowJob__WEBPACK_IMPORTED_MODULE_3__["default"], {
+          user: user,
+          updateMessageContext: updateMessageContext,
+          updateJobContext: updateJobContext,
+          closeMenu: closeMenu
+        })
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_22__.Route, {
+        path: "/add-job",
+        element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_AddJob__WEBPACK_IMPORTED_MODULE_4__["default"], {})
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_22__.Route, {
+        path: "/companies",
+        element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_Company__WEBPACK_IMPORTED_MODULE_10__["default"], {
+          closeMenu: closeMenu
+        })
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_22__.Route, {
+        path: "/add-company",
+        element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_AddCompany__WEBPACK_IMPORTED_MODULE_11__["default"], {})
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_22__.Route, {
+        path: "/apply",
+        element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_Apply__WEBPACK_IMPORTED_MODULE_5__["default"], {
+          user: user,
+          updateJobContext: updateJobContext
+        })
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_22__.Route, {
+        path: "/resume",
+        element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_Resume__WEBPACK_IMPORTED_MODULE_6__["default"], {
+          user: user,
+          updateJobContext: updateJobContext
+        })
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_22__.Route, {
+        path: "/experience",
+        element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_Experience__WEBPACK_IMPORTED_MODULE_7__["default"], {
+          user: user
+        })
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_22__.Route, {
+        path: "/job-questions",
+        element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_JobQuestions__WEBPACK_IMPORTED_MODULE_8__["default"], {
+          user: user,
+          updateJobContext: updateJobContext
+        })
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_22__.Route, {
+        path: "/user-profile",
+        element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_Profile__WEBPACK_IMPORTED_MODULE_12__["default"], {
+          closeMenu: closeMenu
+        })
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_22__.Route, {
+        path: "/update-profile",
+        element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_UpdateProfile__WEBPACK_IMPORTED_MODULE_9__["default"], {})
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_22__.Route, {
+        path: "/your-jobs",
+        element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_YourJob__WEBPACK_IMPORTED_MODULE_13__["default"], {
+          updateJobContext: updateJobContext,
+          closeMenu: closeMenu
+        })
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_22__.Route, {
+        path: "/companies/show-company/:id",
+        element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_SingleCompany__WEBPACK_IMPORTED_MODULE_14__["default"], {})
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_22__.Route, {
+        path: "/about-us",
+        element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_Aboutme__WEBPACK_IMPORTED_MODULE_15__["default"], {
+          closeMenu: closeMenu
+        })
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_22__.Route, {
+        path: "/contact-us",
+        element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_Contact__WEBPACK_IMPORTED_MODULE_16__["default"], {
+          closeMenu: closeMenu
+        })
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_22__.Route, {
+        path: "/faqs",
+        element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_Faqs__WEBPACK_IMPORTED_MODULE_17__["default"], {
+          closeMenu: closeMenu
+        })
+      })]
+    })]
+  });
+}
 function Example() {
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
     _useState2 = _slicedToArray(_useState, 2),
@@ -11429,7 +11975,7 @@ function Example() {
     value: boardJob,
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_contexts_MessageContext_js__WEBPACK_IMPORTED_MODULE_20__["default"].Provider, {
       value: messageContext,
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_22__.BrowserRouter, {
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.BrowserRouter, {
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsxs)("div", {
           className: "gorgeous-position d-flex bj-gradient-footer w-100 top-0 bj-px-16 mb-3 text-light menubar-links bj-space-between bj-align-items-center ".concat(isMenuOpen ? 'menu-open' : ''),
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)("a", {
@@ -11443,7 +11989,7 @@ function Example() {
             className: "bj-back-mb bj-text-align bj-d-responsive bj-menubar-selector d-md-flex flex-column",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)("span", {
               children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_Icons__WEBPACK_IMPORTED_MODULE_2__.HomeIcon, {})
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_22__.Link, {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Link, {
               className: "text-decoration-none text-light",
               to: "/home",
               children: "Home"
@@ -11452,7 +11998,7 @@ function Example() {
             className: "bj-back-mb bj-text-align bj-d-responsive bj-menubar-selector d-md-flex flex-column",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)("span", {
               children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_Icons__WEBPACK_IMPORTED_MODULE_2__.CompaniesIcon, {})
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_22__.Link, {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Link, {
               className: "text-decoration-none text-light",
               to: "/companies",
               children: "Companies"
@@ -11461,7 +12007,7 @@ function Example() {
             className: "bj-back-mb bj-text-align bj-d-responsive bj-menubar-selector d-md-flex flex-column",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)("span", {
               children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_Icons__WEBPACK_IMPORTED_MODULE_2__.ProfileIcon, {})
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_22__.Link, {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Link, {
               className: "text-decoration-none text-light",
               to: "/user-profile",
               children: "Profile"
@@ -11470,7 +12016,7 @@ function Example() {
             className: "bj-back-mb bj-text-align  bj-d-responsive bj-menubar-selector d-md-flex flex-column",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)("span", {
               children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_Icons__WEBPACK_IMPORTED_MODULE_2__.YourJobsIcon, {})
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_22__.Link, {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Link, {
               className: "text-decoration-none text-light",
               to: "/your-jobs",
               children: "Your jobs"
@@ -11496,87 +12042,11 @@ function Example() {
             onClick: closeMenu,
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_Icons__WEBPACK_IMPORTED_MODULE_2__.CloseIcon, {})
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsxs)("div", {
-          className: "container",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)("div", {
-            className: "gorgeous-divider-space"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Routes, {
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Route, {
-              path: "/home",
-              element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_ShowJob__WEBPACK_IMPORTED_MODULE_3__["default"], {
-                user: user,
-                updateMessageContext: updateMessageContext,
-                updateJobContext: updateJobContext,
-                closeMenu: closeMenu
-              })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Route, {
-              path: "/add-job",
-              element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_AddJob__WEBPACK_IMPORTED_MODULE_4__["default"], {})
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Route, {
-              path: "/companies",
-              element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_Company__WEBPACK_IMPORTED_MODULE_10__["default"], {
-                closeMenu: closeMenu
-              })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Route, {
-              path: "/add-company",
-              element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_AddCompany__WEBPACK_IMPORTED_MODULE_11__["default"], {})
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Route, {
-              path: "/apply",
-              element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_Apply__WEBPACK_IMPORTED_MODULE_5__["default"], {
-                user: user,
-                updateJobContext: updateJobContext
-              })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Route, {
-              path: "/resume",
-              element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_Resume__WEBPACK_IMPORTED_MODULE_6__["default"], {
-                user: user,
-                updateJobContext: updateJobContext
-              })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Route, {
-              path: "/experience",
-              element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_Experience__WEBPACK_IMPORTED_MODULE_7__["default"], {
-                user: user
-              })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Route, {
-              path: "/job-questions",
-              element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_JobQuestions__WEBPACK_IMPORTED_MODULE_8__["default"], {
-                user: user,
-                updateJobContext: updateJobContext
-              })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Route, {
-              path: "/user-profile",
-              element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_Profile__WEBPACK_IMPORTED_MODULE_12__["default"], {
-                closeMenu: closeMenu
-              })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Route, {
-              path: "/update-profile",
-              element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_UpdateProfile__WEBPACK_IMPORTED_MODULE_9__["default"], {})
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Route, {
-              path: "/your-jobs",
-              element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_YourJob__WEBPACK_IMPORTED_MODULE_13__["default"], {
-                updateJobContext: updateJobContext,
-                closeMenu: closeMenu
-              })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Route, {
-              path: "/companies/show-company/:id",
-              element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_SingleCompany__WEBPACK_IMPORTED_MODULE_14__["default"], {})
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Route, {
-              path: "/about-us",
-              element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_Aboutme__WEBPACK_IMPORTED_MODULE_15__["default"], {
-                closeMenu: closeMenu
-              })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Route, {
-              path: "/contact-us",
-              element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_Contact__WEBPACK_IMPORTED_MODULE_16__["default"], {
-                closeMenu: closeMenu
-              })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Route, {
-              path: "/faqs",
-              element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_Faqs__WEBPACK_IMPORTED_MODULE_17__["default"], {
-                closeMenu: closeMenu
-              })
-            })]
-          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(AppRoutes, {
+          user: user,
+          updateMessageContext: updateMessageContext,
+          updateJobContext: updateJobContext,
+          closeMenu: closeMenu
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsxs)("section", {
           className: "bj-gradient-footer gorgeous-footer bj-p-10 bj-footer position-relative w-100 bottom-0",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsxs)("div", {
@@ -11587,15 +12057,15 @@ function Example() {
                 className: "bj-font-logo text-prime",
                 children: "Gorgeous"
               })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_22__.Link, {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Link, {
               className: "text-decoration-none text-light",
               to: "/about-us",
               children: "About"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_22__.Link, {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Link, {
               className: "text-decoration-none text-light",
               to: "/contact-us",
               children: "Contact us"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_22__.Link, {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Link, {
               className: "text-decoration-none text-light",
               to: "/faqs",
               children: "Faq's"
@@ -12301,6 +12771,116 @@ var ErrorIcon = function ErrorIcon() {
 
 /***/ }),
 
+/***/ "./resources/js/components/JobCard.jsx":
+/*!*********************************************!*\
+  !*** ./resources/js/components/JobCard.jsx ***!
+  \*********************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+
+
+var formatSalary = function formatSalary(salary) {
+  if (salary === null || salary === undefined || salary === '') return null;
+  var amount = Number(salary);
+  return Number.isNaN(amount) ? String(salary) : amount.toLocaleString();
+};
+var experienceLabel = function experienceLabel(min, max) {
+  if (min && max) return "".concat(min, "-").concat(max, " yrs");
+  if (min) return "".concat(min, "+ yrs");
+  if (max) return "Up to ".concat(max, " yrs");
+  return null;
+};
+var JobCard = function JobCard(_ref) {
+  var job = _ref.job,
+    _onClick = _ref.onClick;
+  if (!job) return null;
+  var title = job.title,
+    company = job.company,
+    location = job.location,
+    salary = job.salary,
+    min_experience = job.min_experience,
+    max_experience = job.max_experience,
+    is_remote = job.is_remote,
+    job_type = job.job_type,
+    created_at = job.created_at;
+  var formattedSalary = formatSalary(salary);
+  var experience = experienceLabel(min_experience, max_experience);
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+    className: "card h-100 shadow-sm border-0 job-card",
+    onClick: _onClick,
+    role: "button",
+    tabIndex: 0,
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+      className: "card-body d-flex flex-column",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+        className: "d-flex justify-content-between align-items-start mb-2",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+          className: "me-2",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h5", {
+            className: "card-title mb-1",
+            children: title
+          }), (company === null || company === void 0 ? void 0 : company.title) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h6", {
+            className: "card-subtitle text-muted",
+            children: company.title
+          })]
+        }), formattedSalary !== null && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+          className: "text-end flex-shrink-0",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+            className: "fw-bold text-success",
+            children: formattedSalary
+          }), job_type && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("small", {
+            className: "text-muted text-capitalize",
+            children: job_type
+          })]
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+        className: "d-flex flex-wrap gap-2 mb-3",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+          className: "badge ".concat(is_remote ? 'bg-success' : 'bg-secondary'),
+          children: is_remote ? 'Remote' : 'On-site'
+        }), experience && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+          className: "badge bg-light text-dark border",
+          children: experience
+        }), job_type && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+          className: "badge bg-light text-dark border text-capitalize",
+          children: job_type
+        })]
+      }), location && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+        className: "text-muted small mb-3",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+          "aria-hidden": "true",
+          children: "\uD83D\uDCCD "
+        }), location]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+        className: "mt-auto d-flex justify-content-between align-items-center",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("small", {
+          className: "text-muted",
+          children: created_at ? new Date(created_at).toLocaleDateString() : ''
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("button", {
+          type: "button",
+          className: "btn btn-sm btn-outline-primary",
+          onClick: function onClick(e) {
+            e.stopPropagation();
+            _onClick === null || _onClick === void 0 || _onClick();
+          },
+          children: "View Details"
+        })]
+      })]
+    })
+  });
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (JobCard);
+
+/***/ }),
+
 /***/ "./resources/js/components/JobQuestions.js":
 /*!*************************************************!*\
   !*** ./resources/js/components/JobQuestions.js ***!
@@ -12603,6 +13183,117 @@ function JobQuestions() {
   });
 }
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (JobQuestions);
+
+/***/ }),
+
+/***/ "./resources/js/components/JobSearch.jsx":
+/*!***********************************************!*\
+  !*** ./resources/js/components/JobSearch.jsx ***!
+  \***********************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _SearchFilters__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./SearchFilters */ "./resources/js/components/SearchFilters.jsx");
+/* harmony import */ var _SearchResults__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./SearchResults */ "./resources/js/components/SearchResults.jsx");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _slicedToArray(arr, i) { return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray(arr, i) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
+function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i]; return arr2; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(arr) { if (Array.isArray(arr)) return arr; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+
+
+
+
+var TRUTHY = ['1', 'true', 'on', 'yes'];
+
+/**
+ * Allows deep-linking to a filtered search, e.g. /search-new?search=php&is_remote=1
+ */
+var filtersFromUrl = function filtersFromUrl() {
+  var params = new URLSearchParams(window.location.search);
+  var initial = _objectSpread({}, _SearchFilters__WEBPACK_IMPORTED_MODULE_1__.DEFAULT_FILTERS);
+  Object.keys(initial).forEach(function (key) {
+    if (!params.has(key)) return;
+    var value = params.get(key);
+    initial[key] = key === 'is_remote' ? TRUTHY.includes(String(value).toLowerCase()) : value;
+  });
+  return initial;
+};
+var JobSearch = function JobSearch() {
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(filtersFromUrl),
+    _useState2 = _slicedToArray(_useState, 2),
+    filters = _useState2[0],
+    setFilters = _useState2[1];
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(filters),
+    _useState4 = _slicedToArray(_useState3, 2),
+    debouncedFilters = _useState4[0],
+    setDebouncedFilters = _useState4[1];
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
+    _useState6 = _slicedToArray(_useState5, 2),
+    page = _useState6[0],
+    setPage = _useState6[1];
+
+  // Debounce so typing in the keyword/location fields does not fire a request per keystroke.
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    var timer = setTimeout(function () {
+      return setDebouncedFilters(filters);
+    }, 400);
+    return function () {
+      return clearTimeout(timer);
+    };
+  }, [filters]);
+  var handleFiltersChange = function handleFiltersChange(nextFilters) {
+    setFilters(nextFilters);
+    setPage(1);
+  };
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+    className: "job-search-page",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+      className: "text-center py-4",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("h1", {
+        className: "display-6 fw-bold mb-2",
+        children: "Find Your Dream Job"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("p", {
+        className: "text-muted mb-0",
+        children: "Search through thousands of opportunities with advanced filters"
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+      className: "row g-4 pb-5",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
+        className: "col-lg-4",
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
+          className: "job-search-filters",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_SearchFilters__WEBPACK_IMPORTED_MODULE_1__["default"], {
+            filters: filters,
+            onFiltersChange: handleFiltersChange
+          })
+        })
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
+        className: "col-lg-8",
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_SearchResults__WEBPACK_IMPORTED_MODULE_2__["default"], {
+          filters: debouncedFilters,
+          page: page,
+          onPageChange: setPage
+        })
+      })]
+    })]
+  });
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (JobSearch);
 
 /***/ }),
 
@@ -14041,6 +14732,558 @@ function Resume(props) {
 
 /***/ }),
 
+/***/ "./resources/js/components/SearchFilters.jsx":
+/*!***************************************************!*\
+  !*** ./resources/js/components/SearchFilters.jsx ***!
+  \***************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   DEFAULT_FILTERS: () => (/* binding */ DEFAULT_FILTERS),
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+
+
+/**
+ * Single source of truth for the filter shape. Shared by JobSearch (/search-new)
+ * and ShowJob (/home) so both pages send the same parameters to the API.
+ */
+
+var DEFAULT_FILTERS = {
+  search: '',
+  job_type: '',
+  is_remote: false,
+  experience: '',
+  location: '',
+  min_salary: '',
+  max_salary: '',
+  company_id: '',
+  sort_by: 'created_at',
+  sort_order: 'desc'
+};
+var JOB_TYPES = [{
+  value: '',
+  label: 'All Types'
+}, {
+  value: 'full-time',
+  label: 'Full Time'
+}, {
+  value: 'part-time',
+  label: 'Part Time'
+}, {
+  value: 'contract',
+  label: 'Contract'
+}, {
+  value: 'internship',
+  label: 'Internship'
+}];
+var EXPERIENCE_LEVELS = [{
+  value: '',
+  label: 'Any Level'
+}, {
+  value: 'entry',
+  label: 'Entry Level (0-2 years)'
+}, {
+  value: 'mid',
+  label: 'Mid Level (3-5 years)'
+}, {
+  value: 'senior',
+  label: 'Senior Level (6+ years)'
+}];
+var SORT_OPTIONS = [{
+  value: 'created_at',
+  label: 'Date Posted'
+}, {
+  value: 'salary',
+  label: 'Salary'
+}, {
+  value: 'title',
+  label: 'Job Title'
+}, {
+  value: 'min_experience',
+  label: 'Experience'
+}];
+
+/**
+ * Fully controlled by the parent (JobSearch / ShowJob). `onFiltersChange` receives the
+ * complete next filters object and is only invoked from event handlers, so an
+ * inline callback from the parent can never cause a re-render loop.
+ */
+var SearchFilters = function SearchFilters(_ref) {
+  var filters = _ref.filters,
+    onFiltersChange = _ref.onFiltersChange;
+  var update = function update(key, value) {
+    onFiltersChange(_objectSpread(_objectSpread({}, filters), {}, _defineProperty({}, key, value)));
+  };
+  var clearFilters = function clearFilters() {
+    // Spread first so parents may keep extra keys of their own in the filters object.
+    onFiltersChange(_objectSpread(_objectSpread({}, filters), DEFAULT_FILTERS));
+  };
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+    className: "card shadow-sm",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+      className: "card-header bg-white d-flex justify-content-between align-items-center",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h5", {
+        className: "mb-0",
+        children: "Advanced Filters"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("button", {
+        type: "button",
+        className: "btn btn-link btn-sm p-0 text-decoration-none",
+        onClick: clearFilters,
+        children: "Clear Filters"
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+      className: "card-body",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+        className: "mb-3",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("label", {
+          htmlFor: "filter-search",
+          className: "form-label",
+          children: "Search Keywords"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("input", {
+          id: "filter-search",
+          type: "text",
+          className: "form-control",
+          placeholder: "Job title, skills, or keywords...",
+          value: filters.search,
+          onChange: function onChange(e) {
+            return update('search', e.target.value);
+          }
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+        className: "mb-3",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("label", {
+          htmlFor: "filter-job-type",
+          className: "form-label",
+          children: "Job Type"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("select", {
+          id: "filter-job-type",
+          className: "form-select",
+          value: filters.job_type,
+          onChange: function onChange(e) {
+            return update('job_type', e.target.value);
+          },
+          children: JOB_TYPES.map(function (type) {
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+              value: type.value,
+              children: type.label
+            }, type.value);
+          })
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+        className: "form-check mb-3",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("input", {
+          id: "filter-remote",
+          className: "form-check-input",
+          type: "checkbox",
+          checked: Boolean(filters.is_remote),
+          onChange: function onChange(e) {
+            return update('is_remote', e.target.checked);
+          }
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("label", {
+          className: "form-check-label",
+          htmlFor: "filter-remote",
+          children: "Remote work only"
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+        className: "mb-3",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("label", {
+          htmlFor: "filter-experience",
+          className: "form-label",
+          children: "Experience Level"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("select", {
+          id: "filter-experience",
+          className: "form-select",
+          value: filters.experience,
+          onChange: function onChange(e) {
+            return update('experience', e.target.value);
+          },
+          children: EXPERIENCE_LEVELS.map(function (level) {
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+              value: level.value,
+              children: level.label
+            }, level.value);
+          })
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+        className: "mb-3",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("label", {
+          htmlFor: "filter-location",
+          className: "form-label",
+          children: "Location"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("input", {
+          id: "filter-location",
+          type: "text",
+          className: "form-control",
+          placeholder: "City, state, or country...",
+          value: filters.location,
+          onChange: function onChange(e) {
+            return update('location', e.target.value);
+          }
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+        className: "mb-3",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("label", {
+          htmlFor: "filter-min-salary",
+          className: "form-label",
+          children: "Salary Range"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+          className: "row g-2",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+            className: "col-6",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("input", {
+              id: "filter-min-salary",
+              type: "number",
+              min: "0",
+              className: "form-control",
+              placeholder: "Min",
+              "aria-label": "Minimum salary",
+              value: filters.min_salary,
+              onChange: function onChange(e) {
+                return update('min_salary', e.target.value);
+              }
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+            className: "col-6",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("input", {
+              type: "number",
+              min: "0",
+              className: "form-control",
+              placeholder: "Max",
+              "aria-label": "Maximum salary",
+              value: filters.max_salary,
+              onChange: function onChange(e) {
+                return update('max_salary', e.target.value);
+              }
+            })
+          })]
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+        className: "row g-2",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+          className: "col-7",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("label", {
+            htmlFor: "filter-sort-by",
+            className: "form-label",
+            children: "Sort By"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("select", {
+            id: "filter-sort-by",
+            className: "form-select",
+            value: filters.sort_by,
+            onChange: function onChange(e) {
+              return update('sort_by', e.target.value);
+            },
+            children: SORT_OPTIONS.map(function (option) {
+              return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+                value: option.value,
+                children: option.label
+              }, option.value);
+            })
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+          className: "col-5",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("label", {
+            htmlFor: "filter-sort-order",
+            className: "form-label",
+            children: "Order"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("select", {
+            id: "filter-sort-order",
+            className: "form-select",
+            value: filters.sort_order,
+            onChange: function onChange(e) {
+              return update('sort_order', e.target.value);
+            },
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+              value: "desc",
+              children: "Descending"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+              value: "asc",
+              children: "Ascending"
+            })]
+          })]
+        })]
+      })]
+    })]
+  });
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (SearchFilters);
+
+/***/ }),
+
+/***/ "./resources/js/components/SearchResults.jsx":
+/*!***************************************************!*\
+  !*** ./resources/js/components/SearchResults.jsx ***!
+  \***************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _JobCard__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./JobCard */ "./resources/js/components/JobCard.jsx");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+function _slicedToArray(arr, i) { return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray(arr, i) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
+function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i]; return arr2; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(arr) { if (Array.isArray(arr)) return arr; }
+
+
+
+var PER_PAGE = 12;
+var TEXT_FILTERS = ['search', 'job_type', 'experience', 'location', 'min_salary', 'max_salary', 'company_id'];
+var PageItem = function PageItem(_ref) {
+  var label = _ref.label,
+    disabled = _ref.disabled,
+    onClick = _ref.onClick;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("li", {
+    className: "page-item ".concat(disabled ? 'disabled' : ''),
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+      type: "button",
+      className: "page-link",
+      onClick: onClick,
+      disabled: disabled,
+      children: label
+    })
+  });
+};
+var SearchResults = function SearchResults(_ref2) {
+  var filters = _ref2.filters,
+    _ref2$page = _ref2.page,
+    page = _ref2$page === void 0 ? 1 : _ref2$page,
+    _ref2$onPageChange = _ref2.onPageChange,
+    onPageChange = _ref2$onPageChange === void 0 ? function () {} : _ref2$onPageChange;
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState2 = _slicedToArray(_useState, 2),
+    jobs = _useState2[0],
+    setJobs = _useState2[1];
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
+      current_page: 1,
+      total: 0,
+      per_page: PER_PAGE,
+      last_page: 1
+    }),
+    _useState4 = _slicedToArray(_useState3, 2),
+    pagination = _useState4[0],
+    setPagination = _useState4[1];
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState6 = _slicedToArray(_useState5, 2),
+    loading = _useState6[0],
+    setLoading = _useState6[1];
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    _useState8 = _slicedToArray(_useState7, 2),
+    error = _useState8[0],
+    setError = _useState8[1];
+  var buildParams = function buildParams() {
+    var params = new URLSearchParams({
+      page: page,
+      per_page: PER_PAGE,
+      sort_by: filters.sort_by || 'created_at',
+      sort_order: filters.sort_order || 'desc'
+    });
+    TEXT_FILTERS.forEach(function (key) {
+      var value = filters[key];
+      if (value !== undefined && value !== null && String(value).trim() !== '') {
+        params.append(key, value);
+      }
+    });
+
+    // Sent as 1/0 (never the strings "true"/"false", which MySQL casts to 0).
+    if (filters.is_remote) {
+      params.append('is_remote', '1');
+    }
+    return params;
+  };
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    var cancelled = false;
+    var fetchJobs = /*#__PURE__*/function () {
+      var _ref3 = _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        var response, data;
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              setLoading(true);
+              setError(null);
+              _context.prev = 2;
+              _context.next = 5;
+              return fetch("/api/jobs/search?".concat(buildParams().toString()));
+            case 5:
+              response = _context.sent;
+              _context.next = 8;
+              return response.json();
+            case 8:
+              data = _context.sent;
+              if (!cancelled) {
+                _context.next = 11;
+                break;
+              }
+              return _context.abrupt("return");
+            case 11:
+              if (data.success && data.jobs) {
+                setJobs(data.jobs.data || []);
+                setPagination({
+                  current_page: data.jobs.current_page,
+                  total: data.jobs.total,
+                  per_page: data.jobs.per_page,
+                  last_page: data.jobs.last_page
+                });
+              } else {
+                setJobs([]);
+                setError(data.message || 'Unable to load jobs.');
+              }
+              _context.next = 17;
+              break;
+            case 14:
+              _context.prev = 14;
+              _context.t0 = _context["catch"](2);
+              if (!cancelled) {
+                setJobs([]);
+                setError('Unable to load jobs. Please try again.');
+              }
+            case 17:
+              _context.prev = 17;
+              if (!cancelled) setLoading(false);
+              return _context.finish(17);
+            case 20:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee, null, [[2, 14, 17, 20]]);
+      }));
+      return function fetchJobs() {
+        return _ref3.apply(this, arguments);
+      };
+    }();
+    fetchJobs();
+    return function () {
+      cancelled = true;
+    };
+  }, [filters, page]);
+  var handleJobClick = function handleJobClick(job) {
+    window.location.href = "/jobs/".concat(job.id);
+  };
+  var goToPage = function goToPage(target) {
+    if (target < 1 || target > pagination.last_page || target === pagination.current_page) return;
+    onPageChange(target);
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  };
+  var isFirstPage = pagination.current_page <= 1;
+  var isLastPage = pagination.current_page >= pagination.last_page;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+    className: "job-search-results",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+      className: "d-flex justify-content-between align-items-end mb-3",
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("h4", {
+          className: "mb-1",
+          children: [pagination.total, " Jobs Found"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("p", {
+          className: "text-muted mb-0",
+          children: ["Showing ", jobs.length, " of ", pagination.total, " results"]
+        })]
+      })
+    }), error && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+      className: "alert alert-danger",
+      role: "alert",
+      children: error
+    }), loading && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+      className: "d-flex justify-content-center py-5",
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+        className: "spinner-border text-primary",
+        role: "status",
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+          className: "visually-hidden",
+          children: "Loading..."
+        })
+      })
+    }), !loading && !error && jobs.length === 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+      className: "text-center py-5 text-muted",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h5", {
+        className: "text-dark",
+        children: "No jobs found"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+        className: "mb-0",
+        children: "Try adjusting your filters or search terms"
+      })]
+    }), !loading && jobs.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+      className: "row row-cols-1 row-cols-md-2 g-3",
+      children: jobs.map(function (job) {
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "col",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_JobCard__WEBPACK_IMPORTED_MODULE_1__["default"], {
+            job: job,
+            onClick: function onClick() {
+              return handleJobClick(job);
+            }
+          })
+        }, job.id);
+      })
+    }), !loading && jobs.length > 0 && pagination.last_page > 1 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("nav", {
+      "aria-label": "Job search results pages",
+      className: "mt-4",
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("ul", {
+        className: "pagination justify-content-center flex-wrap mb-0",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(PageItem, {
+          label: "First",
+          disabled: isFirstPage,
+          onClick: function onClick() {
+            return goToPage(1);
+          }
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(PageItem, {
+          label: "Previous",
+          disabled: isFirstPage,
+          onClick: function onClick() {
+            return goToPage(pagination.current_page - 1);
+          }
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("li", {
+          className: "page-item disabled",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("span", {
+            className: "page-link text-dark",
+            children: ["Page ", pagination.current_page, " of ", pagination.last_page]
+          })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(PageItem, {
+          label: "Next",
+          disabled: isLastPage,
+          onClick: function onClick() {
+            return goToPage(pagination.current_page + 1);
+          }
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(PageItem, {
+          label: "Last",
+          disabled: isLastPage,
+          onClick: function onClick() {
+            return goToPage(pagination.last_page);
+          }
+        })]
+      })
+    })]
+  });
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (SearchResults);
+
+/***/ }),
+
 /***/ "./resources/js/components/ShowJob.js":
 /*!********************************************!*\
   !*** ./resources/js/components/ShowJob.js ***!
@@ -14052,16 +15295,17 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/index.js");
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router-dom/dist/index.js");
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/index.js");
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router-dom/dist/index.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _SingleJob__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./SingleJob */ "./resources/js/components/SingleJob.js");
-/* harmony import */ var _services_apiClient__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../services/apiClient */ "./resources/js/services/apiClient.js");
-/* harmony import */ var _contexts_MessageContext__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../contexts/MessageContext */ "./resources/js/contexts/MessageContext.js");
-/* harmony import */ var pusher_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! pusher-js */ "./node_modules/pusher-js/dist/web/pusher.js");
-/* harmony import */ var pusher_js__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(pusher_js__WEBPACK_IMPORTED_MODULE_4__);
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+/* harmony import */ var _SearchFilters__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./SearchFilters */ "./resources/js/components/SearchFilters.jsx");
+/* harmony import */ var _services_apiClient__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../services/apiClient */ "./resources/js/services/apiClient.js");
+/* harmony import */ var _contexts_MessageContext__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../contexts/MessageContext */ "./resources/js/contexts/MessageContext.js");
+/* harmony import */ var pusher_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! pusher-js */ "./node_modules/pusher-js/dist/web/pusher.js");
+/* harmony import */ var pusher_js__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(pusher_js__WEBPACK_IMPORTED_MODULE_5__);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
 function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
@@ -14082,10 +15326,11 @@ function _arrayWithHoles(arr) { if (Array.isArray(arr)) return arr; }
 
 
 
+
 // import {Pusher} from 'https://js.pusher.com/8.0.1/pusher.min.js'
 
 function ShowJob(props) {
-  var location = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_6__.useLocation)();
+  var location = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_7__.useLocation)();
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState2 = _slicedToArray(_useState, 2),
     loading = _useState2[0],
@@ -14102,7 +15347,7 @@ function ShowJob(props) {
     _useState8 = _slicedToArray(_useState7, 2),
     receivedMessages = _useState8[0],
     setReceivedMessages = _useState8[1];
-  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(companies ? companies[0].id : null),
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
     _useState10 = _slicedToArray(_useState9, 2),
     recepient = _useState10[0],
     setRecepient = _useState10[1];
@@ -14147,57 +15392,64 @@ function ShowJob(props) {
     setAddJob = _useState28[1];
   var _useState29 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState30 = _slicedToArray(_useState29, 2),
-    jobTitle = _useState30[0],
-    setJobTitle = _useState30[1];
+    jobTitleInput = _useState30[0],
+    setJobTitleInput = _useState30[1];
   var _useState31 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState32 = _slicedToArray(_useState31, 2),
-    jobType = _useState32[0],
-    setJobType = _useState32[1];
+    jobTypeInput = _useState32[0],
+    setJobTypeInput = _useState32[1];
   var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
     _useState34 = _slicedToArray(_useState33, 2),
     currentPage = _useState34[0],
     setCurrentPage = _useState34[1];
-  var _useState35 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+  var _useState35 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
     _useState36 = _slicedToArray(_useState35, 2),
-    nextPage = _useState36[0],
-    setNextPage = _useState36[1];
-  var _useState37 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
+    lastPage = _useState36[0],
+    setLastPage = _useState36[1];
+  var _useState37 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(),
     _useState38 = _slicedToArray(_useState37, 2),
-    lastPage = _useState38[0],
-    setLastPage = _useState38[1];
-  var _useState39 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(),
+    company = _useState38[0],
+    setCompany = _useState38[1];
+  var _useState39 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState40 = _slicedToArray(_useState39, 2),
-    company = _useState40[0],
-    setCompany = _useState40[1];
-  var _useState41 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    users = _useState40[0],
+    setUsers = _useState40[1];
+  var _useState41 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(-1),
     _useState42 = _slicedToArray(_useState41, 2),
-    users = _useState42[0],
-    setUsers = _useState42[1];
-  var _useState43 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(-1),
+    companyId = _useState42[0],
+    setCompanyId = _useState42[1];
+
+  // Advanced search (SearchFilters component). `filters` updates on every keystroke,
+  // `debouncedFilters` 400 ms later – only the latter triggers an API request.
+  var _useState43 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(_SearchFilters__WEBPACK_IMPORTED_MODULE_2__.DEFAULT_FILTERS),
     _useState44 = _slicedToArray(_useState43, 2),
-    companyId = _useState44[0],
-    setCompanyId = _useState44[1];
-  var _useState45 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
+    filters = _useState44[0],
+    setFilters = _useState44[1];
+  var _useState45 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(_SearchFilters__WEBPACK_IMPORTED_MODULE_2__.DEFAULT_FILTERS),
     _useState46 = _slicedToArray(_useState45, 2),
-    selectedUser = _useState46[0],
-    setSelectedUser = _useState46[1];
-  var _useState47 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(-1),
+    debouncedFilters = _useState46[0],
+    setDebouncedFilters = _useState46[1];
+  var _useState47 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
     _useState48 = _slicedToArray(_useState47, 2),
-    authenticatedUser = _useState48[0],
-    setAuthenticatedUser = _useState48[1];
-  var _useState49 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    selectedUser = _useState48[0],
+    setSelectedUser = _useState48[1];
+  var _useState49 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(-1),
     _useState50 = _slicedToArray(_useState49, 2),
-    message = _useState50[0],
-    setMessage = _useState50[1];
-  var _useState51 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    authenticatedUser = _useState50[0],
+    setAuthenticatedUser = _useState50[1];
+  var _useState51 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState52 = _slicedToArray(_useState51, 2),
-    companies = _useState52[0],
-    setCompanies = _useState52[1];
+    message = _useState52[0],
+    setMessage = _useState52[1];
   var _useState53 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState54 = _slicedToArray(_useState53, 2),
-    submissions = _useState54[0],
-    setSubmissions = _useState54[1];
-  var msgContext = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_contexts_MessageContext__WEBPACK_IMPORTED_MODULE_3__["default"]);
+    companies = _useState54[0],
+    setCompanies = _useState54[1];
+  var _useState55 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState56 = _slicedToArray(_useState55, 2),
+    submissions = _useState56[0],
+    setSubmissions = _useState56[1];
+  var msgContext = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_contexts_MessageContext__WEBPACK_IMPORTED_MODULE_4__["default"]);
   var messages = [];
   var value = "; ".concat(document.cookie);
   var parts = value.split("; XSRF-TOKEN=");
@@ -14222,7 +15474,7 @@ function ShowJob(props) {
     return channel;
   };
   function startChat() {
-    _services_apiClient__WEBPACK_IMPORTED_MODULE_2__["default"].post('http://127.0.0.1:8000/api/start-chat/', {
+    _services_apiClient__WEBPACK_IMPORTED_MODULE_3__["default"].post('http://127.0.0.1:8000/api/start-chat/', {
       id: selectedUser,
       message: message
     }).then(function (data) {
@@ -14230,156 +15482,127 @@ function ShowJob(props) {
     });
   }
   var next = function next() {
-    setCurrentPage(currentPage + 1);
+    setCurrentPage(function (page) {
+      return Math.min(page + 1, lastPage);
+    });
   };
   var prev = function prev() {
-    setCurrentPage(currentPage - 1);
+    setCurrentPage(function (page) {
+      return Math.max(page - 1, 1);
+    });
   };
-  function getJobs() {
-    var search = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : false;
-    var candidateIds = [];
-    if (search) {
-      setLoading(true);
-    }
-    var baseUrl = 'http://127.0.0.1:8000/api/show-jobs';
-    var getJobsUrl = !jobTitle ? "?page=".concat(currentPage) : "?title=".concat(encodeURIComponent(jobTitle), "&page=").concat(currentPage);
-    _services_apiClient__WEBPACK_IMPORTED_MODULE_2__["default"].get('http://127.0.0.1:8000/api/show-jobs' + getJobsUrl).then(function (response) {
-      var _response$data;
-      setLoading(false);
-      setRole(response.data.role);
-      if (((_response$data = response.data) === null || _response$data === void 0 || (_response$data = _response$data.startupCompanies) === null || _response$data === void 0 ? void 0 : _response$data.length) < 1) {
-        return;
-      }
+  var handleFiltersChange = function handleFiltersChange(nextFilters) {
+    setFilters(nextFilters);
+  };
 
-      // if(!jobTitle) {
-      var pusher = new (pusher_js__WEBPACK_IMPORTED_MODULE_4___default())('de34f80f0848257e88e9', {
-        cluster: 'ap2',
-        encrypted: true,
-        authEndpoint: 'api/broadcasting/auth',
-        withCredentials: true,
-        enableStats: false,
-        enabledTransports: ['ws', 'wss'],
-        auth: {
-          headers: {
-            'X-XSRF-TOKEN': decodeURIComponent(xsrfToken)
-          }
+  /**
+   * Only non-empty filters are sent; is_remote goes out as 1 (never the strings
+   * "true"/"false", which MySQL casts to 0). Filters are included on every page
+   * request, so they are no longer lost when paginating.
+   */
+  var buildJobsUrl = function buildJobsUrl(activeFilters, page) {
+    var params = new URLSearchParams();
+    params.set('page', String(page));
+    Object.entries(activeFilters).forEach(function (_ref) {
+      var _ref2 = _slicedToArray(_ref, 2),
+        key = _ref2[0],
+        value = _ref2[1];
+      if (key === 'is_remote') {
+        if (value) {
+          params.set(key, '1');
         }
-      });
-      // }
-      setJobs(response.data.jobs.data);
-      setNextPage(response.data.jobs.next_page_url);
-      setLastPage(response.data.jobs.last_page);
-      setJob(response.data.jobs.data[0]);
-      setCompanyId(response.data.company_id);
-      setCompany(response.data.company);
-      setUsers(response.data.users);
-      setAuthenticatedUser(response.data.authenticatedUser);
-      if (search) {
-        var _response$data$jobs$d, _response$data$jobs$d2;
-        var _lastPage = ((_response$data$jobs$d = response.data.jobs.data) === null || _response$data$jobs$d === void 0 ? void 0 : _response$data$jobs$d.length) > 0 ? response.data.jobs.last_page : 0;
-        setLastPage(_lastPage);
-        // setCurrentPage(1)
-
-        var page = ((_response$data$jobs$d2 = response.data.jobs.data) === null || _response$data$jobs$d2 === void 0 ? void 0 : _response$data$jobs$d2.length) > 0 ? 1 : 0;
-
-        // setCurrentPage(response.data.jobs.data?.length)
-        setCurrentPage(page);
-        console.log("CURRENT PAGE");
-        console.log(response.data);
-        return;
-      }
-      setUserName(response.data.name);
-      if (!search) {
-        setSubmissions(response.data.submissions);
-        if (response.data.role == 1) {
-          var _response$data$submis;
-          (_response$data$submis = response.data.submissions) === null || _response$data$submis === void 0 || _response$data$submis.map(function (_submission) {
-            // let user = {
-            //   id: _submission.user_id,
-            //   name: _submission.first_name
-            // }
-            var user = null;
-            if (!candidateIds.includes(_submission.user_id)) {
-              candidateIds.push(_submission.user_id);
-              user = {
-                id: _submission.user_id,
-                name: _submission.first_name
-              };
-              setCandidates(function (prevCandidates) {
-                return [].concat(_toConsumableArray(prevCandidates), [user]);
-              });
-            }
-          });
-        }
-      }
-      var channel = pusher.subscribe('private-company.' + response.data.company_id);
-      channel.bind('Illuminate\\Notifications\\Events\\BroadcastNotificationCreated', function (data) {
-        alert("GOOD NEWS");
-        if (!candidateIds.includes(data['user']['id'])) {
-          setCandidates(function (prevCandidates) {
-            return [].concat(_toConsumableArray(prevCandidates), [data['user']]);
-          });
-        }
-        setReceivedMessages(function (prevMessages) {
-          return [].concat(_toConsumableArray(prevMessages), [data['message']]);
-        });
-        // messages.push(data['message'])
-        setUserId(data['user']['id']);
-
-        // props.updateMessageContext((prevMessages) => [...prevMessages, data['message']])
-        props.updateMessageContext(function (prevObj) {
-          return [].concat(_toConsumableArray(prevObj), [{
-            senderName: data['user']['name'],
-            message: data['message']
-          }]);
-        });
-
-        // props.updateJobContext({user_id: null, board_job_id: null, submission: null, message: data})
-        props.updateJobContext({
-          user_id: data['user']['id'],
-          board_job_id: null,
-          submission: null,
-          message: data['messages']
-        });
-        setSenderName(data['user']['name']);
-      });
-      if (response.data.role == 2) {
-        setCompanies(response.data.companies);
-        var candidateChannel = pusher.subscribe('private-candidate.' + response.data.authenticatedUser);
-        console.log("HER IS THE channel");
-        console.log(candidateChannel);
-        candidateChannel.bind('job-msg', function (data) {
-          messages.push(data['message']);
-          alert("WE ARE HERE");
-          setReceivedMessages(function (prevMessages) {
-            return [].concat(_toConsumableArray(prevMessages), [data['message']]);
-          });
-          // props.updateMessageContext((prevMessages) => [...prevMessages, data['message']])
-          props.updateMessageContext(function (prevObj) {
-            return [].concat(_toConsumableArray(prevObj), [{
-              senderName: data['user']['name'],
-              message: data['message']
-            }]);
-          });
-          setSenderName(data['user']['name']);
-          // props.updateJobContext({user_id: null, board_job_id: null, submission: null, message: data})
-          props.updateJobContext({
-            user_id: data['user']['id'],
-            board_job_id: null,
-            submission: null,
-            message: messages
-          });
-        });
+      } else if (value !== '' && value !== null && value !== undefined) {
+        params.set(key, String(value));
       }
     });
+    return 'http://127.0.0.1:8000/api/show-jobs?' + params.toString();
+  };
+  function getJobs() {
+    var isActive = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : function () {
+      return true;
+    };
+    setLoading(true);
+    return _services_apiClient__WEBPACK_IMPORTED_MODULE_3__["default"].get(buildJobsUrl(debouncedFilters, currentPage)).then(function (response) {
+      if (!isActive()) {
+        return; // superseded by a newer request (filter/page change)
+      }
+      setLoading(false);
+      applyJobsResponse(response.data);
+    })["catch"](function (error) {
+      if (!isActive()) {
+        return;
+      }
+      setLoading(false);
+      console.error('Error fetching jobs:', error);
+    });
   }
+  function applyJobsResponse(data) {
+    var _data$startupCompanie, _data$jobs$data, _data$jobs, _data$jobs$last_page, _data$jobs2, _jobList$;
+    setRole(data.role);
+    if ((data === null || data === void 0 || (_data$startupCompanie = data.startupCompanies) === null || _data$startupCompanie === void 0 ? void 0 : _data$startupCompanie.length) < 1) {
+      return;
+    }
+    var jobList = (_data$jobs$data = (_data$jobs = data.jobs) === null || _data$jobs === void 0 ? void 0 : _data$jobs.data) !== null && _data$jobs$data !== void 0 ? _data$jobs$data : [];
+    setJobs(jobList);
+    setLastPage((_data$jobs$last_page = (_data$jobs2 = data.jobs) === null || _data$jobs2 === void 0 ? void 0 : _data$jobs2.last_page) !== null && _data$jobs$last_page !== void 0 ? _data$jobs$last_page : 1);
+    setJob((_jobList$ = jobList[0]) !== null && _jobList$ !== void 0 ? _jobList$ : null);
+    setCompanyId(data.company_id);
+    setCompany(data.company);
+    setUsers(data.users);
+    setAuthenticatedUser(data.authenticatedUser);
+    setUserName(data.name);
+    setSubmissions(data.submissions);
+    if (data.role == 2) {
+      // Companies the candidate has applied to (chat recipients)
+      setCompanies(data.companies);
+    }
+    if (data.role == 1) {
+      var _data$submissions;
+      // Candidates who applied to one of the recruiter's jobs (chat recipients)
+      (_data$submissions = data.submissions) === null || _data$submissions === void 0 || _data$submissions.forEach(function (_submission) {
+        setCandidates(function (prevCandidates) {
+          return prevCandidates.some(function (candidate) {
+            return candidate.id === _submission.user_id;
+          }) ? prevCandidates : [].concat(_toConsumableArray(prevCandidates), [{
+            id: _submission.user_id,
+            name: _submission.first_name
+          }]);
+        });
+      });
+    }
+  }
+
+  // Debounce filter input so typing does not fire a request per keystroke. The page is
+  // reset in the same tick as the debounced filters, so a filter change results in
+  // exactly one request (page 1 of the filtered results).
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    var timer = setTimeout(function () {
+      setDebouncedFilters(filters);
+      setCurrentPage(1);
+    }, 400);
+    return function () {
+      return clearTimeout(timer);
+    };
+  }, [filters]);
+
+  // Fetch whenever the (debounced) filters or the page change; responses of
+  // superseded requests are ignored.
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    var active = true;
+    getJobs(function () {
+      return active;
+    });
+    return function () {
+      active = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [debouncedFilters, currentPage]);
+
+  // Page-level extras (success banner, chat recipient list, mobile menu)
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
     var _location$state, _document$querySelect;
-    if (currentPage) {
-      getJobs();
-    }
-    setSuccess(location === null || location === void 0 || (_location$state = location.state) === null || _location$state === void 0 ? void 0 : _location$state.addJob);
-    setTimeout(function () {
+    setSuccess((_location$state = location.state) === null || _location$state === void 0 ? void 0 : _location$state.addJob);
+    var timer = setTimeout(function () {
       setSuccess(false);
     }, 3000);
     if (role == 1) {
@@ -14393,7 +15616,91 @@ function ShowJob(props) {
     if (!((_document$querySelect = document.querySelector('.bj-close')) !== null && _document$querySelect !== void 0 && _document$querySelect.classList.contains('d-none'))) {
       props.closeMenu();
     }
+    return function () {
+      return clearTimeout(timer);
+    };
   }, [currentPage, selectedUser]);
+
+  /**
+   * Real-time notifications. One Pusher connection for the lifetime of the page: it used
+   * to be re-created on every job fetch (leaking a websocket connection each time), which
+   * is no longer acceptable now that filters trigger requests as the user types.
+   */
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    if (companyId <= 0 || authenticatedUser <= 0) {
+      return undefined;
+    }
+    var pusher = new (pusher_js__WEBPACK_IMPORTED_MODULE_5___default())('de34f80f0848257e88e9', {
+      cluster: 'ap2',
+      encrypted: true,
+      authEndpoint: 'api/broadcasting/auth',
+      withCredentials: true,
+      enableStats: false,
+      enabledTransports: ['ws', 'wss'],
+      auth: {
+        headers: {
+          'X-XSRF-TOKEN': decodeURIComponent(xsrfToken)
+        }
+      }
+    });
+    var messages = [];
+    var companyChannel = pusher.subscribe('private-company.' + companyId);
+    companyChannel.bind('Illuminate\\Notifications\\Events\\BroadcastNotificationCreated', function (data) {
+      alert("GOOD NEWS");
+      setCandidates(function (prevCandidates) {
+        return prevCandidates.some(function (candidate) {
+          return candidate.id === data['user']['id'];
+        }) ? prevCandidates : [].concat(_toConsumableArray(prevCandidates), [data['user']]);
+      });
+      setReceivedMessages(function (prevMessages) {
+        return [].concat(_toConsumableArray(prevMessages), [data['message']]);
+      });
+      setUserId(data['user']['id']);
+      props.updateMessageContext(function (prevObj) {
+        return [].concat(_toConsumableArray(prevObj), [{
+          senderName: data['user']['name'],
+          message: data['message']
+        }]);
+      });
+      props.updateJobContext({
+        user_id: data['user']['id'],
+        board_job_id: null,
+        submission: null,
+        message: data['messages']
+      });
+      setSenderName(data['user']['name']);
+    });
+    var candidateChannel = null;
+    if (role == 2) {
+      candidateChannel = pusher.subscribe('private-candidate.' + authenticatedUser);
+      candidateChannel.bind('job-msg', function (data) {
+        messages.push(data['message']);
+        alert("WE ARE HERE");
+        setReceivedMessages(function (prevMessages) {
+          return [].concat(_toConsumableArray(prevMessages), [data['message']]);
+        });
+        props.updateMessageContext(function (prevObj) {
+          return [].concat(_toConsumableArray(prevObj), [{
+            senderName: data['user']['name'],
+            message: data['message']
+          }]);
+        });
+        setSenderName(data['user']['name']);
+        props.updateJobContext({
+          user_id: data['user']['id'],
+          board_job_id: null,
+          submission: null,
+          message: messages
+        });
+      });
+    }
+    return function () {
+      var _candidateChannel;
+      companyChannel.unbind_all();
+      (_candidateChannel = candidateChannel) === null || _candidateChannel === void 0 || _candidateChannel.unbind_all();
+      pusher.disconnect();
+    };
+  }, [companyId, authenticatedUser, role]);
   function getJob(_x) {
     return _getJob.apply(this, arguments);
   }
@@ -14411,7 +15718,7 @@ function ShowJob(props) {
             return response.json();
           case 5:
             _job = _context.sent;
-            _services_apiClient__WEBPACK_IMPORTED_MODULE_2__["default"].get('http://127.0.0.1:8000/api/single-job/' + id).then(function (response) {
+            _services_apiClient__WEBPACK_IMPORTED_MODULE_3__["default"].get('http://127.0.0.1:8000/api/single-job/' + id).then(function (response) {
               var _document$querySelect2, _document$querySelect3, _document$querySelect4;
               setJob(response.data.job);
               // document.querySelector('.jb-single-job')?.classList.remove('d-sm-none')
@@ -14428,29 +15735,6 @@ function ShowJob(props) {
       }, _callee);
     }));
     return _getJob.apply(this, arguments);
-  }
-  function filterJobs() {
-    return _filterJobs.apply(this, arguments);
-  }
-  function _filterJobs() {
-    _filterJobs = _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
-      return _regeneratorRuntime().wrap(function _callee2$(_context2) {
-        while (1) switch (_context2.prev = _context2.next) {
-          case 0:
-            _services_apiClient__WEBPACK_IMPORTED_MODULE_2__["default"].get('http://127.0.0.1:8000/api/filter-jobs?title=' + encodeURIComponent(jobTitle) + '&page=' + currentPage).then(function (response) {
-              setJobs(response.data.jobs.data);
-              setNextPage(response.data.jobs.next_page_url);
-              setLastPage(response.data.jobs.last_page);
-              console.log("CURRENT PAGES");
-              console.log(response);
-            });
-          case 1:
-          case "end":
-            return _context2.stop();
-        }
-      }, _callee2);
-    }));
-    return _filterJobs.apply(this, arguments);
   }
   var sendMessage = function sendMessage(company_id) {
     if (!company_id) {
@@ -14471,193 +15755,188 @@ function ShowJob(props) {
         message: message
       }]);
     });
-    _services_apiClient__WEBPACK_IMPORTED_MODULE_2__["default"].post('http://127.0.0.1:8000/api/send-msg', {
+    _services_apiClient__WEBPACK_IMPORTED_MODULE_3__["default"].post('http://127.0.0.1:8000/api/send-msg', {
       id: Number(company_id),
       message: message
     }).then(function (res) {
       setMessage('');
     });
   };
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
-    children: [success ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("div", {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
+    children: [success ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
       className: "text-success text-center",
       style: {
         backgroundColor: '#c3ff624d',
         padding: '8px 0'
       },
       children: "Job Created Successfully!"
-    }) : '', /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
+    }) : '', /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
       className: "text-center my-4",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("h3", {
-        children: "Search jobs"
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("span", {
-        children: "Here you can search for your jobs. To search for a specific job, just enter the title of the job you want and a list of jobs will be there for you"
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("h3", {
+        children: "Job Search"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("p", {
+        children: "Find your perfect job with advanced filters"
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
       className: "my-4",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("div", {
-        className: "d-flex my-4 justify-content-center",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
-          className: "d-flex ",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("span", {
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("input", {
-              className: "bj-input bg-one",
-              value: jobTitle,
-              placeholder: "Job title",
-              "aria-describedby": "basic-addon1",
-              onChange: function onChange(e) {
-                setJobTitle(e.target.value);
-              }
-            })
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("span", {
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("button", {
-              className: "bj-btn bj-btn-prime text-prime",
-              onClick: function onClick() {
-                return getJobs(true, 'first-time');
-              },
-              children: !loading ? 'Search Job' : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("div", {
-                className: "spinner-border",
-                role: "status",
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("span", {
-                  className: "sr-only"
-                })
-              })
-            })
-          })]
-        })
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
-        children: [role == 1 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
-            className: "d-flex justify-content-between",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("h1", {
-              className: "mb-0 text-two",
-              children: "Jobs"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("div", {
-              className: "",
-              children: companyId > 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_7__.Link, {
-                to: "/add-job",
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("button", {
-                  type: "button",
-                  className: "btn bj-btn-secondary text-prime mb-3",
-                  children: "Add Job"
-                })
-              }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("button", {
-                type: "button",
-                disabled: true,
-                className: "btn bj-btn-secondary text-prime mb-3",
-                children: "Add Job"
-              })
-            })]
-          }), companyId < 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
-            className: "text-end",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("strong", {
-              className: "text-primary",
-              children: "Note:"
-            }), " You will need to create a company before adding a job"]
-          }) : '']
-        }) : '', /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("div", {
-          className: "mb-3 border-bottom",
-          children: " "
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
-          className: "d-sm-block d-lg-flex gap-3",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
-            className: "w-40 jb-sm-card-w bg-one jb-lg-card-w jb-jobs",
-            children: [jobs.map(function (_job) {
-              var _job$company, _job$company2;
-              return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
-                className: "card bg-one mb-3 ".concat((job === null || job === void 0 ? void 0 : job.id) === _job.id ? "bj-border" : ""),
-                style: {
-                  cursor: 'pointer'
-                },
-                onClick: function onClick() {
-                  getJob(_job.id);
-                },
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
-                  className: "card-header",
-                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
-                    className: "d-flex justify-content-between",
-                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("h3", {
-                      className: "",
-                      children: _job.title
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("img", {
-                      src: '/uploads/images/' + ((_job$company = _job.company) === null || _job$company === void 0 ? void 0 : _job$company.logo),
-                      className: "bj-w-10"
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
+        className: "row g-3",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
+          className: "col-lg-3",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_SearchFilters__WEBPACK_IMPORTED_MODULE_2__["default"], {
+            filters: filters,
+            onFiltersChange: handleFiltersChange
+          })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
+          className: "col-lg-9",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
+            children: [role == 1 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
+                className: "d-flex justify-content-between",
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("h1", {
+                  className: "mb-0 text-two",
+                  children: "Jobs"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
+                  className: "",
+                  children: companyId > 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_8__.Link, {
+                    to: "/add-job",
+                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("button", {
+                      type: "button",
+                      className: "btn bj-btn-secondary text-prime mb-3",
+                      children: "Add Job"
+                    })
+                  }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("button", {
+                    type: "button",
+                    disabled: true,
+                    className: "btn bj-btn-secondary text-prime mb-3",
+                    children: "Add Job"
+                  })
+                })]
+              }), companyId < 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
+                className: "text-end",
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("strong", {
+                  className: "text-primary",
+                  children: "Note:"
+                }), " You will need to create a company before adding a job"]
+              }) : '']
+            }) : '', /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
+              className: "mb-3 border-bottom",
+              children: " "
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
+              className: "d-sm-block d-lg-flex gap-3",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
+                className: "w-40 jb-sm-card-w bg-one jb-lg-card-w jb-jobs",
+                children: [loading && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
+                  className: "text-center py-2",
+                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
+                    className: "spinner-border spinner-border-sm text-secondary",
+                    role: "status",
+                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("span", {
+                      className: "visually-hidden",
+                      children: "Loading jobs\u2026"
+                    })
+                  })
+                }), !loading && jobs.length === 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
+                  className: "text-center py-4 text-muted",
+                  children: "No jobs match your filters. Try clearing some filters."
+                }), jobs.map(function (_job) {
+                  var _job$company, _job$company2;
+                  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
+                    className: "card bg-one mb-3 ".concat((job === null || job === void 0 ? void 0 : job.id) === _job.id ? "bj-border" : ""),
+                    style: {
+                      cursor: 'pointer'
+                    },
+                    onClick: function onClick() {
+                      getJob(_job.id);
+                    },
+                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
+                      className: "card-header",
+                      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
+                        className: "d-flex justify-content-between",
+                        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("h3", {
+                          className: "",
+                          children: _job.title
+                        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("img", {
+                          src: '/uploads/images/' + ((_job$company = _job.company) === null || _job$company === void 0 ? void 0 : _job$company.logo),
+                          className: "bj-w-10"
+                        })]
+                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("strong", {
+                        children: _job === null || _job === void 0 || (_job$company2 = _job.company) === null || _job$company2 === void 0 ? void 0 : _job$company2.title
+                      })]
+                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
+                      className: "card-body",
+                      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
+                        dangerouslySetInnerHTML: {
+                          __html: _job === null || _job === void 0 ? void 0 : _job.description
+                        }
+                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
+                        dangerouslySetInnerHTML: {
+                          __html: _job === null || _job === void 0 ? void 0 : _job.responsibilities
+                        }
+                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
+                        dangerouslySetInnerHTML: {
+                          __html: _job === null || _job === void 0 ? void 0 : _job.requirements
+                        }
+                      })]
                     })]
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("strong", {
-                    children: _job === null || _job === void 0 || (_job$company2 = _job.company) === null || _job$company2 === void 0 ? void 0 : _job$company2.title
-                  })]
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
-                  className: "card-body",
-                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("div", {
-                    dangerouslySetInnerHTML: {
-                      __html: _job === null || _job === void 0 ? void 0 : _job.description
-                    }
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("div", {
-                    dangerouslySetInnerHTML: {
-                      __html: _job === null || _job === void 0 ? void 0 : _job.responsibilities
-                    }
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("div", {
-                    dangerouslySetInnerHTML: {
-                      __html: _job === null || _job === void 0 ? void 0 : _job.requirements
-                    }
+                  }, "job-" + _job.id);
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
+                  className: "d-flex gap-2 align-items-center",
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("button", {
+                    className: "btn bj-btn-prime btn-link",
+                    onClick: prev,
+                    disabled: currentPage <= 1,
+                    style: {
+                      border: '1px solid lightslategrey'
+                    },
+                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("svg", {
+                      xmlns: "http://www.w3.org/2000/svg",
+                      width: "16",
+                      height: "16",
+                      fill: "currentColor",
+                      className: "bi bi-chevron-left",
+                      viewBox: "0 0 16 16",
+                      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("path", {
+                        fillRule: "evenodd",
+                        d: "M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"
+                      })
+                    })
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("span", {
+                    children: ["Showing page ", currentPage, " of ", lastPage]
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("button", {
+                    className: "btn bj-btn-prime btn-link",
+                    onClick: next,
+                    disabled: currentPage >= lastPage,
+                    style: {
+                      border: '1px solid lightslategrey'
+                    },
+                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("svg", {
+                      xmlns: "http://www.w3.org/2000/svg",
+                      width: "16",
+                      height: "16",
+                      fill: "currentColor",
+                      className: "bi bi-chevron-right",
+                      viewBox: "0 0 16 16",
+                      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("path", {
+                        fillRule: "evenodd",
+                        d: "M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"
+                      })
+                    })
                   })]
                 })]
-              }, "job-" + _job.id);
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
-              className: "d-flex gap-2 align-items-center",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("button", {
-                className: "btn bj-btn-prime btn-link",
-                onClick: prev,
-                disabled: currentPage === 1 || currentPage === 0,
-                style: {
-                  border: '1px solid lightslategrey'
-                },
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("svg", {
-                  xmlns: "http://www.w3.org/2000/svg",
-                  width: "16",
-                  height: "16",
-                  fill: "currentColor",
-                  className: "bi bi-chevron-left",
-                  viewBox: "0 0 16 16",
-                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("path", {
-                    fillRule: "evenodd",
-                    d: "M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"
-                  })
+              }), job ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.Fragment, {
+                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_SingleJob__WEBPACK_IMPORTED_MODULE_1__["default"], {
+                  job: job,
+                  company: company,
+                  role: role,
+                  submissions: submissions,
+                  authenticatedUser: authenticatedUser
                 })
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("span", {
-                children: ["Showing page ", currentPage, " of ", lastPage]
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("button", {
-                className: "btn bj-btn-prime btn-link",
-                onClick: next,
-                disabled: !nextPage,
-                style: {
-                  border: '1px solid lightslategrey'
-                },
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("svg", {
-                  xmlns: "http://www.w3.org/2000/svg",
-                  width: "16",
-                  height: "16",
-                  fill: "currentColor",
-                  className: "bi bi-chevron-right",
-                  viewBox: "0 0 16 16",
-                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("path", {
-                    fillRule: "evenodd",
-                    d: "M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"
-                  })
-                })
-              })]
+              }) : '']
             })]
-          }), job ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.Fragment, {
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_SingleJob__WEBPACK_IMPORTED_MODULE_1__["default"], {
-              job: job,
-              company: company,
-              role: role,
-              submissions: submissions,
-              authenticatedUser: authenticatedUser
-            })
-          }) : '']
+          })
         })]
-      }), !showMessage ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("div", {
+      }), !showMessage ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
         className: "position-fixed bg-three",
         style: {
           bottom: 20,
@@ -14670,23 +15949,23 @@ function ShowJob(props) {
         onClick: function onClick() {
           setShowMessage(true);
         },
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("svg", {
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("svg", {
           viewBox: "0 0 24 24",
           width: "24",
           height: "24",
           fill: "none",
           xmlns: "http://www.w3.org/2000/svg",
           stroke: "#000000",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("g", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("g", {
             id: "SVGRepo_bgCarrier",
             strokeWidth: "0"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("g", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("g", {
             id: "SVGRepo_tracerCarrier",
             strokeLinecap: "round",
             strokeLinejoin: "round"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("g", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("g", {
             id: "SVGRepo_iconCarrier",
-            children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("path", {
+            children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("path", {
               d: "M8 11H8.01M12 11H12.01M16 11H16.01M21 20L17.6757 18.3378C17.4237 18.2118 17.2977 18.1488 17.1656 18.1044C17.0484 18.065 16.9277 18.0365 16.8052 18.0193C16.6672 18 16.5263 18 16.2446 18H6.2C5.07989 18 4.51984 18 4.09202 17.782C3.71569 17.5903 3.40973 17.2843 3.21799 16.908C3 16.4802 3 15.9201 3 14.8V7.2C3 6.07989 3 5.51984 3.21799 5.09202C3.40973 4.71569 3.71569 4.40973 4.09202 4.21799C4.51984 4 5.0799 4 6.2 4H17.8C18.9201 4 19.4802 4 19.908 4.21799C20.2843 4.40973 20.5903 4.71569 20.782 5.09202C21 5.51984 21 6.0799 21 7.2V20Z",
               stroke: "#ffffff",
               strokeWidth: "2",
@@ -14695,7 +15974,7 @@ function ShowJob(props) {
             }), " "]
           })]
         })
-      }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
+      }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
         className: "card position-fixed gorgeous-animate-chat bg-one bj-msg-chat-w",
         style: {
           bottom: '20px',
@@ -14704,13 +15983,13 @@ function ShowJob(props) {
           height: '50%',
           overflow: 'auto'
         },
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("div", {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
           className: "card-header position-sticky top-0 bg-two text-prime",
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
             className: "d-flex",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("div", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
               children: "Chat Messages"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("div", {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
               style: {
                 marginLeft: 'auto',
                 cursor: 'pointer'
@@ -14718,23 +15997,23 @@ function ShowJob(props) {
               onClick: function onClick() {
                 setShowMessage(false);
               },
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("svg", {
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("svg", {
                 viewBox: "0 0 24 24",
                 height: "16",
                 width: "16",
                 fill: "none",
                 xmlns: "http://www.w3.org/2000/svg",
                 stroke: "#ffffff",
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("g", {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("g", {
                   id: "SVGRepo_bgCarrier",
                   strokeWidth: "0"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("g", {
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("g", {
                   id: "SVGRepo_tracerCarrier",
                   strokeLinecap: "round",
                   strokeLinejoin: "round"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("g", {
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("g", {
                   id: "SVGRepo_iconCarrier",
-                  children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("path", {
+                  children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("path", {
                     fillRule: "evenodd",
                     clipRule: "evenodd",
                     d: "M6.00001 11.25L18 11.25L18 12.75L6.00001 12.75L6.00001 11.25Z",
@@ -14744,71 +16023,71 @@ function ShowJob(props) {
               })
             })]
           })
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
           className: "card-body",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("span", {
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("strong", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("span", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("strong", {
               className: "text-primary",
               children: "Note "
             }), role == 1 ? 'Atleast 1 candidate must applied to one of your jobs to send messages' : 'You must atleast apply to 1 job for sending messages']
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("p", {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("p", {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
             className: "gorgeous-msg-recepient",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("strong", {
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("label", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("strong", {
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("label", {
                 children: "Recepient"
               })
-            }), role == 2 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("select", {
+            }), role == 2 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("select", {
               onChange: function onChange(e) {
                 setRecepient(e.target.value);
               },
               children: companies.map(function (company) {
-                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("option", {
+                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("option", {
                   value: company.id,
                   children: company.title
                 }, company.id);
               })
-            }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("select", {
+            }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("select", {
               defaultValue: userId,
               onChange: function onChange(e) {
                 setUserId(e.target.value);
               },
               children: candidates === null || candidates === void 0 ? void 0 : candidates.map(function (candidate) {
-                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("option", {
+                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("option", {
                   value: candidate.id,
                   children: candidate.name
                 }, candidate.id);
               })
             })]
           }), msgContext === null || msgContext === void 0 ? void 0 : msgContext.map(function (msg) {
-            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("div", {
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
                 className: "my-2",
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("strong", {
+                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("strong", {
                   children: msg.senderName
                 })
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("div", {
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
                 children: msg.message
               })]
             }, msg.message + msg.senderName);
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
           className: "card-footer p-3 bg-one",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("strong", {
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("label", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("strong", {
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("label", {
               children: "Your message "
             })
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("div", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
             className: "",
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("textarea", {
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("textarea", {
               className: "w-100",
               onChange: function onChange(e) {
                 setMessage(e.target.value);
               },
               value: message
             })
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("div", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
             className: "d-flex justify-content-end",
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("button", {
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("button", {
               className: "btn bj-btn-prime text-prime",
               onClick: function onClick() {
                 sendMessage(role == 1 ? userId : recepient);
@@ -14934,17 +16213,53 @@ function ShowJobFixed(props) {
     _useState14 = _slicedToArray(_useState13, 2),
     lastPage = _useState14[0],
     setLastPage = _useState14[1];
+  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState16 = _slicedToArray(_useState15, 2),
+    jobTitle = _useState16[0],
+    setJobTitle = _useState16[1];
+  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState18 = _slicedToArray(_useState17, 2),
+    isRemote = _useState18[0],
+    setIsRemote = _useState18[1];
+  var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState20 = _slicedToArray(_useState19, 2),
+    jobType = _useState20[0],
+    setJobType = _useState20[1];
+  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState22 = _slicedToArray(_useState21, 2),
+    locationFilter = _useState22[0],
+    setLocationFilter = _useState22[1];
+  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState24 = _slicedToArray(_useState23, 2),
+    minSalary = _useState24[0],
+    setMinSalary = _useState24[1];
+  var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState26 = _slicedToArray(_useState25, 2),
+    maxSalary = _useState26[0],
+    setMaxSalary = _useState26[1];
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
     getJobs();
   }, [currentPage]);
   var getJobs = function getJobs() {
+    var search = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : false;
     setLoading(true);
-    var getJobsUrl = "?page=".concat(currentPage);
+    var params = new URLSearchParams();
+    if (search) {
+      if (jobTitle) params.append('search', jobTitle);
+      if (isRemote) params.append('is_remote', 'true');
+      if (jobType) params.append('job_type', jobType);
+      if (locationFilter) params.append('location', locationFilter);
+      if (minSalary) params.append('min_salary', minSalary);
+      if (maxSalary) params.append('max_salary', maxSalary);
+      setCurrentPage(1);
+    }
+    if (currentPage) params.append('page', currentPage);
+    var getJobsUrl = "/api/jobs/search?".concat(params.toString());
     fetch(getJobsUrl).then(function (response) {
       return response.json();
     }).then(function (data) {
       if (data.jobs) {
-        setJobs(data.jobs);
+        setJobs(data.jobs.data || []);
         setRole(data.role);
         setUsers(data.users || []);
         setCompanies(data.companies || []);
@@ -14962,6 +16277,18 @@ function ShowJobFixed(props) {
   var prev = function prev() {
     setCurrentPage(currentPage - 1);
   };
+  var performAdvancedSearch = function performAdvancedSearch() {
+    getJobs(true);
+  };
+  var clearFilters = function clearFilters() {
+    setJobTitle('');
+    setIsRemote(false);
+    setJobType('');
+    setLocationFilter('');
+    setMinSalary('');
+    setMaxSalary('');
+    getJobs();
+  };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
     className: "container mt-5",
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
@@ -14970,7 +16297,171 @@ function ShowJobFixed(props) {
         className: "col-lg-8",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h2", {
           className: "text-center mb-4",
-          children: "Job Listings"
+          children: "Job Search"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+          className: "row mb-4",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+            className: "col-md-8",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("input", {
+              type: "text",
+              className: "form-control",
+              placeholder: "Search jobs by title...",
+              value: jobTitle,
+              onChange: function onChange(e) {
+                return setJobTitle(e.target.value);
+              }
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+            className: "col-md-4",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+              className: "d-flex gap-2",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
+                className: "btn btn-primary",
+                onClick: performAdvancedSearch,
+                children: loading ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+                  className: "spinner-border spinner-border-sm",
+                  role: "status"
+                }) : 'Search'
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
+                className: "btn btn-outline-secondary",
+                onClick: clearFilters,
+                children: "Clear"
+              })]
+            })
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+          className: "card mb-4",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+            className: "card-header",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h5", {
+              className: "mb-0",
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("button", {
+                className: "btn btn-link text-decoration-none",
+                type: "button",
+                "data-bs-toggle": "collapse",
+                "data-bs-target": "#advancedFilters",
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+                  className: "me-2",
+                  children: "Advanced Filters"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("svg", {
+                  xmlns: "http://www.w3.org/2000/svg",
+                  width: "20",
+                  height: "20",
+                  fill: "currentColor",
+                  className: "bi bi-chevron-down",
+                  viewBox: "0 0 16 16",
+                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("path", {
+                    fillRule: "evenodd",
+                    d: "M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"
+                  })
+                })]
+              })
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+            id: "advancedFilters",
+            className: "collapse",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+              className: "card-body",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+                className: "row",
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+                  className: "col-md-6 mb-3",
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("label", {
+                    className: "form-label",
+                    children: "Job Type"
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("select", {
+                    className: "form-control",
+                    value: jobType,
+                    onChange: function onChange(e) {
+                      return setJobType(e.target.value);
+                    },
+                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("option", {
+                      value: "",
+                      children: "All Types"
+                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("option", {
+                      value: "full-time",
+                      children: "Full Time"
+                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("option", {
+                      value: "part-time",
+                      children: "Part Time"
+                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("option", {
+                      value: "contract",
+                      children: "Contract"
+                    })]
+                  })]
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+                  className: "col-md-6 mb-3",
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("label", {
+                    className: "form-label",
+                    children: "Remote Work"
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+                    className: "form-check",
+                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("input", {
+                      className: "form-check-input",
+                      type: "checkbox",
+                      checked: isRemote,
+                      onChange: function onChange(e) {
+                        return setIsRemote(e.target.checked);
+                      },
+                      id: "remoteWork"
+                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("label", {
+                      className: "form-check-label",
+                      htmlFor: "remoteWork",
+                      children: "Remote Work Only"
+                    })]
+                  })]
+                })]
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+                className: "row",
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+                  className: "col-md-6 mb-3",
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("label", {
+                    className: "form-label",
+                    children: "Location"
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("input", {
+                    type: "text",
+                    className: "form-control",
+                    value: locationFilter,
+                    placeholder: "City, State",
+                    onChange: function onChange(e) {
+                      return setLocationFilter(e.target.value);
+                    }
+                  })]
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+                  className: "col-md-6 mb-3",
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("label", {
+                    className: "form-label",
+                    children: "Salary Range (\u20B9)"
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+                    className: "row",
+                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+                      className: "col-6",
+                      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("input", {
+                        type: "number",
+                        className: "form-control",
+                        placeholder: "Min",
+                        value: minSalary,
+                        onChange: function onChange(e) {
+                          return setMinSalary(e.target.value);
+                        }
+                      })
+                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+                      className: "col-6",
+                      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("input", {
+                        type: "number",
+                        className: "form-control",
+                        placeholder: "Max",
+                        value: maxSalary,
+                        onChange: function onChange(e) {
+                          return setMaxSalary(e.target.value);
+                        }
+                      })
+                    })]
+                  })]
+                })]
+              })]
+            })
+          })]
         }), loading ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
           className: "text-center py-5",
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
@@ -14980,6 +16471,11 @@ function ShowJobFixed(props) {
               className: "visually-hidden",
               children: "Loading..."
             })
+          })
+        }) : jobs.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+          className: "text-center py-5",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("p", {
+            children: "No jobs found. Try adjusting your search criteria."
           })
         }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.Fragment, {
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
@@ -15005,7 +16501,7 @@ function ShowJobFixed(props) {
                       className: "card-text",
                       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("small", {
                         className: "text-muted",
-                        children: ["Salary: \u20B9", job.salary]
+                        children: ["Location: ", job.location || 'N/A', " | Type: ", job.job_type || 'N/A', " | Salary: ", job.min_salary && job.max_salary ? "\u20B9".concat(job.min_salary, " - \u20B9").concat(job.max_salary) : 'N/A']
                       })
                     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_6__.Link, {
                       to: "/job/".concat(job.id),

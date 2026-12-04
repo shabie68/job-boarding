@@ -12724,10 +12724,18 @@ a {
 		display: none;
 	}
 
+	/* Brand stays on the left; the nav links cluster on the right with a fixed gap.
+	   (space-around spread the leftover viewport width between the links, so the gap
+	   grew with the screen size.) */
 	.menubar-links {
-		justify-content: space-around;
+		justify-content: flex-end;
 		align-items: center;
 		flex-direction: row;
+		gap: 2rem;
+	}
+
+	.menubar-links > a:first-child {
+		margin-right: auto;
 	}
 
 	.bj-text-align {
@@ -12771,6 +12779,48 @@ a {
 
 	.gorgeous-editor-min-width {
 		width: 522px
+	}
+}
+
+/* Mobile hamburger menu (below 768px): when open, stack the links vertically
+   beneath the brand row instead of squeezing them into one horizontal row.
+   `.menu-open` is toggled on the bar by useMenuToggle (via Example.js). */
+@media (max-width: 767.98px) {
+
+	.menubar-links.menu-open {
+		flex-wrap: wrap;
+		justify-content: flex-start;
+		align-items: center;
+		row-gap: 0.75rem;
+		padding-bottom: 0.75rem;
+	}
+
+	/* The hamburger gives way to the close (×) button while the menu is open. */
+	.menubar-links.menu-open .bj-menubar-icon {
+		display: none;
+	}
+
+	/* Pull the × up beside the logo: negative `order` places these two on the first
+	   flex line (ahead of the full-width link rows), and margin-left:auto pushes
+	   the × to the right end of that line. */
+	.menubar-links.menu-open > a:first-child {
+		order: -2;
+	}
+
+	.menubar-links.menu-open > span.position-absolute {
+		position: static !important;
+		order: -1;
+		margin-left: auto;
+	}
+
+	/* One full-width row per link, icon on the left and label beside it. */
+	.menubar-links.menu-open .bj-menubar-selector {
+		flex: 0 0 100%;
+		flex-direction: row !important;
+		align-items: center;
+		gap: 0.5rem;
+		margin-bottom: 0;
+		padding: 0.5rem 0;
 	}
 }
 
@@ -12842,6 +12892,60 @@ a {
 		width: 558px
 	}
 }
+
+/* ---------------------------------------------------------------------------
+   Wide container for multi-column pages (job search: filters | list | detail).
+   Bootstrap's .container tops out at 1320px, which leaves ~600px of empty
+   space on a 1920px monitor while the three columns are cramped. It is only
+   widened where the screen has room to spare (below 1400px the Bootstrap
+   defaults apply untouched) and only on the routes listed in
+   WIDE_LAYOUT_PATHS in Example.js - forms and single-column pages keep the
+   narrower, easier-to-read default.
+   --------------------------------------------------------------------------- */
+@media (min-width: 1400px) {
+	.container.bj-container-wide {
+		max-width: 1440px;
+	}
+}
+
+@media (min-width: 1600px) {
+	.container.bj-container-wide {
+		max-width: 1560px;
+	}
+}
+
+@media (min-width: 1800px) {
+	.container.bj-container-wide {
+		max-width: 1680px;
+	}
+}
+
+/* Job search results row: let long unbreakable rich-text content (tables,
+   long URLs in a description) wrap or scroll inside its column instead of
+   forcing the column wider than its share of the row. */
+@media (min-width: 992px) {
+	.jb-lg-card-w {
+		min-width: 0;
+	}
+
+	.jb-single-job {
+		min-width: 0;
+	}
+}
+
+/* On the wide container the detail panel simply takes whatever the job list
+   leaves, instead of a fixed 50% (keeps the row exactly filled at any width). */
+@media (min-width: 1400px) {
+	.jb-lg-card-w {
+		width: 42%;
+	}
+
+	.jb-single-job.w-lg-50 {
+		width: auto;
+		flex: 1 1 0%;
+	}
+}
+
 
 
 

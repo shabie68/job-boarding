@@ -43,6 +43,11 @@ Route::get('get-user-role', function() {
   })->name('get.user.role');
 
 Route::middleware('auth:sanctum')->get("single-job/{id}", [App\Http\Controllers\BoardJobController::class, 'getJob'])->name('get.job');
+
+// Advanced Search Routes
+Route::get('jobs/search', [App\Http\Controllers\AdvancedSearchController::class, 'search']);
+Route::get('jobs/filters', [App\Http\Controllers\AdvancedSearchController::class, 'getFilters']);
+
 Route::group(['prefix' => 'company', 'as' => 'company'], function() {
 	Route::get('show-companies', [\App\Http\Controllers\CompanyController::class, 'show'])->name('show.company');
 	Route::put('/store', [\App\Http\Controllers\CompanyController::class, 'store'])->name('add.company');

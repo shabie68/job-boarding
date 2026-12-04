@@ -1,6 +1,6 @@
 import React from 'react';
 import {useEffect, useState} from 'react'
-import { BrowserRouter, Routes, Link, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Link, Route, useLocation } from "react-router-dom";
 import { useMenuToggle } from '../hooks/useMenuToggle';
 import { HomeIcon, CompaniesIcon, ProfileIcon, YourJobsIcon, LogoutIcon, MenuIcon, CloseIcon } from './Icons';
 import ShowJob from './ShowJob'
@@ -21,6 +21,49 @@ import Faqs from './Faqs'
 import apiClient from '../services/apiClient';
 import BoardJobContext from '../contexts/BoardJobContext.js'
 import MessageContext from '../contexts/MessageContext.js';
+
+/**
+ * Routes whose pages are multi-column and therefore use the wider
+ * `.bj-container-wide` container on large monitors (see app.css). Every other
+ * page keeps Bootstrap's default container, which suits forms and
+ * single-column content better.
+ */
+const WIDE_LAYOUT_PATHS = ['/home'];
+
+/**
+ * Rendered inside <BrowserRouter> so it can read the current location.
+ * Chooses the container width for the active route and renders that page.
+ */
+function AppRoutes({ user, updateMessageContext, updateJobContext, closeMenu }) {
+    const { pathname } = useLocation();
+    const normalizedPath = pathname.replace(/\/+$/, '') || '/';
+    const containerClass = WIDE_LAYOUT_PATHS.includes(normalizedPath)
+        ? 'container bj-container-wide'
+        : 'container';
+
+    return (
+        <div className={containerClass}>
+            <div className="gorgeous-divider-space"></div>
+            <Routes>
+                <Route path="/home" element={<ShowJob user={user} updateMessageContext={updateMessageContext} updateJobContext={updateJobContext} closeMenu={closeMenu}/>} />
+                <Route path="/add-job" element={<AddJob />} />
+                <Route path="/companies" element={<Company closeMenu={closeMenu} />} />
+                <Route path="/add-company" element={<AddCompany />} />
+                <Route path="/apply" element={<Apply user={user} updateJobContext={updateJobContext} />} />
+                <Route path="/resume" element={<Resume user={user} updateJobContext={updateJobContext} />} />
+                <Route path="/experience" element={<Experience user={user} />} />
+                <Route path="/job-questions" element={<JobQuestions user={user} updateJobContext={updateJobContext} />} /> 
+                <Route path="/user-profile" element={<Profile closeMenu={closeMenu}/>} /> 
+                <Route path="/update-profile" element={<UpdateProfile />} /> 
+                <Route path="/your-jobs" element={<YourJob updateJobContext={updateJobContext} closeMenu={closeMenu} />} /> 
+                <Route path="/companies/show-company/:id" element={<SingleCompany />} /> 
+                <Route path="/about-us" element={<Aboutme closeMenu={closeMenu} />} />
+                <Route path="/contact-us" element={<Contact closeMenu={closeMenu} />} />
+                <Route path="/faqs" element={<Faqs closeMenu={closeMenu} />} />
+            </Routes>
+        </div>
+    );
+}
 
 function Example() {
 
@@ -102,26 +145,7 @@ function Example() {
                         </span>
                     </div>
                 
-                    <div className="container">
-                        <div className="gorgeous-divider-space"></div>
-                        <Routes>
-                            <Route path="/home" element={<ShowJob user={user} updateMessageContext={updateMessageContext} updateJobContext={updateJobContext} closeMenu={closeMenu}/>} />
-                            <Route path="/add-job" element={<AddJob />} />
-                            <Route path="/companies" element={<Company closeMenu={closeMenu} />} />
-                            <Route path="/add-company" element={<AddCompany />} />
-                            <Route path="/apply" element={<Apply user={user} updateJobContext={updateJobContext} />} />
-                            <Route path="/resume" element={<Resume user={user} updateJobContext={updateJobContext} />} />
-                            <Route path="/experience" element={<Experience user={user} />} />
-                            <Route path="/job-questions" element={<JobQuestions user={user} updateJobContext={updateJobContext} />} /> 
-                            <Route path="/user-profile" element={<Profile closeMenu={closeMenu}/>} /> 
-                            <Route path="/update-profile" element={<UpdateProfile />} /> 
-                            <Route path="/your-jobs" element={<YourJob updateJobContext={updateJobContext} closeMenu={closeMenu} />} /> 
-                            <Route path="/companies/show-company/:id" element={<SingleCompany />} /> 
-                            <Route path="/about-us" element={<Aboutme closeMenu={closeMenu} />} />
-                            <Route path="/contact-us" element={<Contact closeMenu={closeMenu} />} />
-                            <Route path="/faqs" element={<Faqs closeMenu={closeMenu} />} />
-                        </Routes>
-                    </div>
+                    <AppRoutes user={user} updateMessageContext={updateMessageContext} updateJobContext={updateJobContext} closeMenu={closeMenu} />
 
                     <section className="bj-gradient-footer gorgeous-footer bj-p-10 bj-footer position-relative w-100 bottom-0">
                         <div className="d-flex justify-content-evenly align-items-center">

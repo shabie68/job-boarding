@@ -8,6 +8,7 @@ import Example from './components/Example'
 import Login from './components/Login'
 import Register from './components/Register'
 import ShowJobFixed from './components/ShowJobFixed'
+import JobSearch from './components/JobSearch'
 
 const container = document.getElementById('app');
 
@@ -22,6 +23,9 @@ if (container) {
         componentToRender = <Register />;
     } else if (currentPath.includes('/job')) {
         componentToRender = <ShowJobFixed />;
+    } else if (currentPath.includes('/search')) {
+        // /search, /search-new, ... – the React page owns the whole layout
+        componentToRender = <JobSearch />;
     }
     
     const root = createRoot(container);
