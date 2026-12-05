@@ -11898,7 +11898,9 @@ function AppRoutes(_ref) {
         })
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_22__.Route, {
         path: "/update-profile",
-        element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_UpdateProfile__WEBPACK_IMPORTED_MODULE_9__["default"], {})
+        element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_UpdateProfile__WEBPACK_IMPORTED_MODULE_9__["default"], {
+          closeMenu: closeMenu
+        })
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_22__.Route, {
         path: "/your-jobs",
         element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_YourJob__WEBPACK_IMPORTED_MODULE_13__["default"], {
@@ -13606,18 +13608,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/index.js");
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router-dom/dist/index.js");
-/* harmony import */ var quill__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! quill */ "./node_modules/quill/quill.js");
-/* harmony import */ var quill_modules_toolbar__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! quill/modules/toolbar */ "./node_modules/quill/modules/toolbar.js");
-/* harmony import */ var quill_themes_snow__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! quill/themes/snow */ "./node_modules/quill/themes/snow.js");
-/* harmony import */ var quill_formats_bold__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! quill/formats/bold */ "./node_modules/quill/formats/bold.js");
-/* harmony import */ var quill_formats_italic__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! quill/formats/italic */ "./node_modules/quill/formats/italic.js");
-/* harmony import */ var quill_formats_header__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! quill/formats/header */ "./node_modules/quill/formats/header.js");
-/* harmony import */ var _services_apiClient__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../services/apiClient */ "./resources/js/services/apiClient.js");
-/* harmony import */ var quill_dist_quill_core_css__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! quill/dist/quill.core.css */ "./node_modules/quill/dist/quill.core.css");
-/* harmony import */ var quill_dist_quill_snow_css__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! quill/dist/quill.snow.css */ "./node_modules/quill/dist/quill.snow.css");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/index.js");
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router-dom/dist/index.js");
+/* harmony import */ var _services_apiClient__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../services/apiClient */ "./resources/js/services/apiClient.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _slicedToArray(arr, i) { return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray(arr, i) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
@@ -13628,223 +13623,765 @@ function _arrayWithHoles(arr) { if (Array.isArray(arr)) return arr; }
 
 
 
+var API_ROOT = 'http://127.0.0.1:8000/api';
 
+/** Role ids stored on the user (see Register.js). */
+var ROLE_LABELS = {
+  1: 'Recruiter',
+  2: 'Job seeker'
+};
 
+/** Fields a member fills in from the Update Profile form. */
+var PROFILE_FIELDS = ['summary', 'phone_number', 'address', 'education', 'skills'];
 
+/**
+ * Page styles, scoped with the `pf-` prefix so nothing else in the app is affected.
+ * Colours follow the app palette (teal #238a85, charcoal #2f3e3c, mint #e8f5f1) and
+ * the page shares its panel/tile language with the company pages (`scp-`).
+ */
+var PAGE_CSS = "\n.pf-page {\n    color: #263238;\n    padding-bottom: 56px;\n    max-width: 1150px;\n    margin: 0 auto;\n}\n\n.pf-back {\n    display: inline-flex;\n    align-items: center;\n    gap: 4px;\n    margin-bottom: 18px;\n    padding: 6px 10px 6px 6px;\n    border: 0;\n    border-radius: 7px;\n    background: none;\n    color: #238a85;\n    font: inherit;\n    font-size: 14px;\n    font-weight: 600;\n    cursor: pointer;\n    transition: background-color 0.2s, color 0.2s;\n}\n.pf-back:hover {\n    background: #e8f5f1;\n    color: #1b7874;\n}\n.pf-back:focus-visible,\n.pf-btn:focus-visible,\n.pf-alert-close:focus-visible {\n    outline: 2px solid #238a85;\n    outline-offset: 2px;\n}\n\n.pf-alert {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    margin-bottom: 18px;\n    padding: 12px 14px 12px 16px;\n    border: 1px solid #b9e2da;\n    border-radius: 10px;\n    background: #e2f5f0;\n    color: #174f4b;\n    font-size: 14px;\n}\n.pf-alert > svg {\n    flex-shrink: 0;\n    color: #238a85;\n}\n.pf-alert.is-error {\n    border-color: #f1c4c0;\n    background: #fdecea;\n    color: #7d2520;\n}\n.pf-alert.is-error > svg {\n    color: #c0392b;\n}\n.pf-alert-text {\n    flex: 1;\n    min-width: 0;\n}\n.pf-alert-close {\n    display: inline-flex;\n    padding: 4px;\n    border: 0;\n    border-radius: 6px;\n    background: none;\n    color: inherit;\n    cursor: pointer;\n}\n.pf-alert-close:hover {\n    background: rgba(0, 0, 0, 0.06);\n}\n\n/* ------------------------------------------------------------------- hero */\n.pf-hero {\n    position: relative;\n    overflow: hidden;\n    padding: 32px;\n    border: 1px solid #e3e9e6;\n    border-radius: 14px;\n    background: #fff;\n    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);\n}\n.pf-hero::before {\n    content: '';\n    position: absolute;\n    inset: 0 0 auto;\n    height: 108px;\n    background: linear-gradient(120deg, #238a85 0%, #1b7874 55%, #4f4a47 100%);\n}\n.pf-hero.is-skeleton::before {\n    background: #eef4f2;\n}\n.pf-hero-body {\n    position: relative;\n    display: grid;\n    grid-template-columns: minmax(0, 1fr) auto;\n    align-items: end;\n    gap: 24px;\n}\n.pf-hero-id {\n    display: flex;\n    align-items: flex-end;\n    gap: 20px;\n    min-width: 0;\n}\n.pf-avatar {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    flex-shrink: 0;\n    width: 112px;\n    height: 112px;\n    border: 4px solid #fff;\n    border-radius: 50%;\n    background: #2f3e3c;\n    color: #e8f5f1;\n    font-size: 38px;\n    font-weight: 700;\n    letter-spacing: 0.02em;\n    text-transform: uppercase;\n    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);\n}\n.pf-hero-title {\n    min-width: 0;\n    padding-bottom: 4px;\n}\n.pf-role {\n    display: inline-block;\n    margin-bottom: 6px;\n    padding: 4px 10px;\n    border-radius: 999px;\n    background: #e8f5f1;\n    color: #1b7874;\n    font-size: 12px;\n    font-weight: 700;\n    letter-spacing: 0.03em;\n    text-transform: uppercase;\n}\n.pf-name {\n    margin: 0;\n    color: #2f3e3c;\n    font-size: 30px;\n    font-weight: 700;\n    line-height: 1.2;\n    overflow-wrap: anywhere;\n}\n.pf-email {\n    display: inline-flex;\n    align-items: center;\n    flex-wrap: wrap;\n    gap: 6px;\n    margin-top: 8px;\n    color: #65716f;\n    font-size: 14px;\n    overflow-wrap: anywhere;\n}\n.pf-email svg {\n    color: #238a85;\n}\n.pf-email a {\n    color: inherit;\n    text-decoration: none;\n}\n.pf-email a:hover {\n    color: #238a85;\n    text-decoration: underline;\n    text-underline-offset: 3px;\n}\n.pf-dot {\n    color: #b4bdbb;\n}\n.pf-hero-actions {\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: flex-end;\n    gap: 10px;\n    padding-bottom: 6px;\n}\n\n/* --------------------------------------------------------- completeness */\n.pf-meter {\n    position: relative;\n    display: flex;\n    align-items: center;\n    gap: 14px;\n    margin-top: 26px;\n    padding-top: 22px;\n    border-top: 1px solid #e5eeeb;\n}\n.pf-ring {\n    position: relative;\n    display: inline-flex;\n    flex-shrink: 0;\n    width: 64px;\n    height: 64px;\n}\n.pf-ring svg {\n    width: 64px;\n    height: 64px;\n    transform: rotate(-90deg);\n}\n.pf-ring-track {\n    fill: none;\n    stroke: #e5eeeb;\n    stroke-width: 6;\n}\n.pf-ring-fill {\n    fill: none;\n    stroke: #238a85;\n    stroke-width: 6;\n    stroke-linecap: round;\n    transition: stroke-dashoffset 0.6s ease;\n}\n.pf-ring-value {\n    position: absolute;\n    inset: 0;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    color: #2f3e3c;\n    font-size: 14px;\n    font-weight: 700;\n}\n.pf-meter-text {\n    min-width: 0;\n}\n.pf-meter-text strong {\n    display: block;\n    margin-bottom: 3px;\n    color: #2f3e3c;\n    font-size: 14px;\n}\n.pf-meter-text p {\n    margin: 0;\n    color: #718381;\n    font-size: 13px;\n    line-height: 1.55;\n}\n.pf-meter-text a {\n    color: #238a85;\n    font-weight: 600;\n    text-decoration: none;\n}\n.pf-meter-text a:hover {\n    text-decoration: underline;\n}\n\n.pf-btn {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    gap: 8px;\n    min-height: 42px;\n    padding: 9px 18px;\n    border: 1px solid transparent;\n    border-radius: 8px;\n    font: inherit;\n    font-size: 14px;\n    font-weight: 600;\n    line-height: 1.3;\n    text-decoration: none;\n    white-space: nowrap;\n    cursor: pointer;\n    transition: background-color 0.2s, color 0.2s, border-color 0.2s;\n}\n.pf-btn-primary {\n    background: #238a85;\n    color: #fff;\n}\n.pf-btn-primary:hover {\n    background: #1b7874;\n    color: #fff;\n}\n\n/* ----------------------------------------------------------------- panels */\n.pf-grid {\n    display: grid;\n    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);\n    gap: 24px;\n    align-items: start;\n    margin-top: 28px;\n}\n.pf-panel {\n    min-width: 0;\n    padding: 26px;\n    border: 1px solid #e3e9e6;\n    border-radius: 14px;\n    background: #fff;\n    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);\n}\n.pf-panel-head {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    flex-wrap: wrap;\n    gap: 12px;\n    margin-bottom: 18px;\n    padding-bottom: 16px;\n    border-bottom: 1px solid #e5eeeb;\n}\n.pf-panel-head h2 {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    margin: 0;\n    color: #2f3e3c;\n    font-size: 20px;\n    font-weight: 700;\n}\n.pf-panel-head h2 svg {\n    color: #238a85;\n}\n.pf-count {\n    padding: 3px 9px;\n    border-radius: 999px;\n    background: #e8f5f1;\n    color: #1b7874;\n    font-size: 12px;\n    font-weight: 700;\n}\n.pf-section-label {\n    margin: 0 0 10px;\n    color: #196d68;\n    font-size: 15px;\n    font-weight: 700;\n}\n.pf-section + .pf-section {\n    margin-top: 26px;\n    padding-top: 24px;\n    border-top: 1px solid #e5eeeb;\n}\n.pf-summary {\n    margin: 0;\n    color: #667673;\n    font-size: 15px;\n    line-height: 1.85;\n    white-space: pre-wrap;\n    overflow-wrap: anywhere;\n}\n.pf-muted {\n    margin: 0;\n    color: #8a9492;\n    font-size: 14px;\n    font-style: italic;\n}\n.pf-fact-value .pf-muted {\n    font-weight: 500;\n}\n\n.pf-facts {\n    display: grid;\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n    gap: 12px;\n}\n.pf-fact {\n    min-width: 0;\n    padding: 16px;\n    border: 1px solid #e3f0ed;\n    border-radius: 10px;\n    background: #f1f8f6;\n}\n.pf-fact-full {\n    grid-column: 1 / -1;\n}\n.pf-fact-icon {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    width: 36px;\n    height: 36px;\n    margin-bottom: 10px;\n    border-radius: 8px;\n    background: #fff;\n    color: #238a85;\n    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);\n}\n.pf-fact-label {\n    display: block;\n    margin-bottom: 4px;\n    color: #718381;\n    font-size: 11px;\n    font-weight: 700;\n    letter-spacing: 0.05em;\n    text-transform: uppercase;\n}\n.pf-fact-value {\n    color: #2f3e3c;\n    font-size: 16px;\n    font-weight: 700;\n    line-height: 1.4;\n    overflow-wrap: anywhere;\n}\n.pf-fact-value a {\n    display: inline-flex;\n    align-items: center;\n    gap: 6px;\n    color: #238a85;\n    text-decoration: none;\n}\n.pf-fact-value a:hover {\n    text-decoration: underline;\n    text-underline-offset: 3px;\n}\n\n/* ------------------------------------------------------------------ skills */\n.pf-skills {\n    display: flex;\n    flex-wrap: wrap;\n    gap: 8px;\n    margin: 0;\n    padding: 0;\n    list-style: none;\n}\n.pf-skill {\n    padding: 6px 12px;\n    border: 1px solid #cfe6e3;\n    border-radius: 999px;\n    background: #e8f5f1;\n    color: #1b7874;\n    font-size: 13px;\n    font-weight: 600;\n}\n.pf-empty {\n    display: flex;\n    align-items: flex-start;\n    gap: 12px;\n    padding: 16px;\n    border: 1px dashed #d9e0df;\n    border-radius: 10px;\n    color: #718381;\n    font-size: 14px;\n    line-height: 1.6;\n}\n.pf-empty > svg {\n    flex-shrink: 0;\n    margin-top: 2px;\n    color: #238a85;\n}\n.pf-empty p {\n    margin: 0;\n}\n.pf-empty a {\n    color: #238a85;\n    font-weight: 600;\n    text-decoration: none;\n}\n.pf-empty a:hover {\n    text-decoration: underline;\n}\n\n.pf-education {\n    display: flex;\n    align-items: flex-start;\n    gap: 14px;\n}\n.pf-edu-icon {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    flex-shrink: 0;\n    width: 42px;\n    height: 42px;\n    border-radius: 10px;\n    background: #e8f5f1;\n    color: #238a85;\n}\n.pf-edu-text {\n    min-width: 0;\n    color: #667673;\n    font-size: 15px;\n    line-height: 1.7;\n    white-space: pre-wrap;\n    overflow-wrap: anywhere;\n}\n\n/* -------------------------------------------------- loading / error states */\n.pf-missing {\n    padding: 56px 24px;\n    border: 1px dashed #d9e0df;\n    border-radius: 14px;\n    background: #fff;\n    color: #78817f;\n    text-align: center;\n}\n.pf-missing-icon {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    width: 56px;\n    height: 56px;\n    margin-bottom: 12px;\n    border-radius: 50%;\n    background: #e8f5f1;\n    color: #238a85;\n}\n.pf-missing h1 {\n    margin: 0 0 8px;\n    color: #2f3e3c;\n    font-size: 22px;\n    font-weight: 700;\n}\n.pf-missing p {\n    max-width: 460px;\n    margin: 0 auto 20px;\n    font-size: 14px;\n    line-height: 1.65;\n}\n.pf-skel {\n    display: inline-block;\n    border-radius: 6px;\n    background: linear-gradient(90deg, #e3ecea 25%, #f3f7f6 50%, #e3ecea 75%);\n    background-size: 200% 100%;\n    animation: pf-shimmer 1.4s ease-in-out infinite;\n    vertical-align: middle;\n}\n@keyframes pf-shimmer {\n    0% { background-position: 200% 0; }\n    100% { background-position: -200% 0; }\n}\n.pf-skel-avatar {\n    width: 112px;\n    height: 112px;\n    border: 4px solid #fff;\n    border-radius: 50%;\n}\n.pf-skel-line {\n    width: 160px;\n    height: 14px;\n}\n.pf-skel-line-lg {\n    width: 240px;\n    height: 28px;\n    margin: 6px 0;\n}\n.pf-skel-line-sm {\n    width: 110px;\n    height: 20px;\n}\n.pf-skel-panel {\n    height: 220px;\n    border-radius: 14px;\n    animation: none;\n}\n\n@media (max-width: 899px) {\n    .pf-hero {\n        padding: 24px;\n    }\n    .pf-hero-body {\n        grid-template-columns: 1fr;\n        align-items: start;\n    }\n    .pf-hero-actions {\n        justify-content: flex-start;\n        padding-bottom: 0;\n    }\n    .pf-grid {\n        grid-template-columns: 1fr;\n    }\n    .pf-name {\n        font-size: 26px;\n    }\n}\n@media (max-width: 599px) {\n    .pf-hero {\n        padding: 20px;\n    }\n    .pf-hero::before {\n        height: 96px;\n    }\n    .pf-hero-id {\n        flex-direction: column;\n        align-items: flex-start;\n        gap: 14px;\n    }\n    .pf-avatar,\n    .pf-skel-avatar {\n        width: 88px;\n        height: 88px;\n    }\n    .pf-avatar {\n        font-size: 30px;\n    }\n    .pf-name {\n        font-size: 24px;\n    }\n    .pf-hero-actions .pf-btn {\n        width: 100%;\n    }\n    .pf-facts {\n        grid-template-columns: 1fr;\n    }\n    .pf-fact-full {\n        grid-column: auto;\n    }\n    .pf-panel {\n        padding: 20px;\n    }\n    .pf-meter {\n        align-items: flex-start;\n    }\n}\n@media (prefers-reduced-motion: reduce) {\n    .pf-skel {\n        animation: none;\n    }\n    .pf-ring-fill {\n        transition: none;\n    }\n}\n";
 
+/* ---------------------------------------------------------------- helpers */
 
+function text(value) {
+  return typeof value === 'string' ? value.trim() : '';
+}
 
+/** `skills` is cast to an array server-side; accept a string or array defensively. */
+function skillList(raw) {
+  var list = Array.isArray(raw) ? raw : typeof raw === 'string' ? raw.split(',') : [];
+  var seen = new Set();
+  return list.map(function (skill) {
+    return text(skill);
+  }).filter(function (skill) {
+    var key = skill.toLowerCase();
+    if (!skill || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+function roleLabel(role) {
+  var _ROLE_LABELS$key;
+  var key = Number(role);
+  return (_ROLE_LABELS$key = ROLE_LABELS[key]) !== null && _ROLE_LABELS$key !== void 0 ? _ROLE_LABELS$key : '';
+}
+function phoneHref(phone) {
+  return text(phone).split('').filter(function (ch) {
+    return ch >= '0' && ch <= '9' || ch === '+';
+  }).join('');
+}
+function initialsOf(name) {
+  var parts = text(name).split(' ').filter(Boolean);
+  if (!parts.length) return '?';
+  var last = parts.length > 1 ? parts[parts.length - 1].charAt(0) : '';
+  return parts[0].charAt(0) + last;
+}
 
+/** "April 2024" for the account creation date, or '' when it cannot be read. */
+function memberSince(value) {
+  if (!value) return '';
+  var date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '';
+  return date.toLocaleDateString(undefined, {
+    month: 'long',
+    year: 'numeric'
+  });
+}
 
-function Profile(props) {
-  var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_11__.useNavigate)();
-  var location = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_11__.useLocation)();
-  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
-    _useState2 = _slicedToArray(_useState, 2),
-    user = _useState2[0],
-    setUser = _useState2[1];
-  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
-    _useState4 = _slicedToArray(_useState3, 2),
-    email = _useState4[0],
-    setEmail = _useState4[1];
-  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState6 = _slicedToArray(_useState5, 2),
-    success = _useState6[0],
-    setSuccess = _useState6[1];
-  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({}),
-    _useState8 = _slicedToArray(_useState7, 2),
-    profile = _useState8[0],
-    setProfile = _useState8[1];
-  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(),
-    _useState10 = _slicedToArray(_useState9, 2),
-    address = _useState10[0],
-    setAddress = _useState10[1];
-  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(),
-    _useState12 = _slicedToArray(_useState11, 2),
-    education = _useState12[0],
-    setEducation = _useState12[1];
-  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
-    _useState14 = _slicedToArray(_useState13, 2),
-    phoneNumber = _useState14[0],
-    setPhoneNumber = _useState14[1];
-  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(),
-    _useState16 = _slicedToArray(_useState15, 2),
-    summary = _useState16[0],
-    setSummary = _useState16[1];
-  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(),
-    _useState18 = _slicedToArray(_useState17, 2),
-    skills = _useState18[0],
-    setSkills = _useState18[1];
-  var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState20 = _slicedToArray(_useState19, 2),
-    update = _useState20[0],
-    setUpdate = _useState20[1];
-  var entries = ["php", "laravel", "vuejs", "javascript", "reactjs", "nodejs", "html", "css", "c++", "java", "python", "django", "mysql", "database", "docker", "wordpress", "git", "versioncontrol", "webpack", "bootstrap", "npm"];
-  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
-    _useState22 = _slicedToArray(_useState21, 2),
-    searchTerm = _useState22[0],
-    setSearchTerm = _useState22[1];
-  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
-    _useState24 = _slicedToArray(_useState23, 2),
-    moreSkills = _useState24[0],
-    setMoreSkills = _useState24[1];
-
-  // Function to filter entries based on search term
-  var filterEntries = function filterEntries() {
-    return entries.filter(function (entry) {
-      return entry.toLowerCase().includes(searchTerm.toLowerCase());
-    });
+/** Share of editable fields that carry a value, as a whole percentage. */
+function completeness(user) {
+  if (!user) return {
+    percent: 0,
+    missing: PROFILE_FIELDS.length
   };
-  function getProfile() {
-    _services_apiClient__WEBPACK_IMPORTED_MODULE_7__["default"].get('http://127.0.0.1:8000/api/get-profile/').then(function (response) {
-      setUser(response.data.user);
-      setEmail(response.data.user.email);
-      setProfile(response.data.profile);
-      setPhoneNumber(response.data.user.phone_number);
-      setAddress(response.data.user.address);
-      setSummary(response.data.user.summary);
-      setEducation(response.data.user.education);
-      console.log(response.data.user);
-      setMoreSkills(response.data.user.skills);
-    });
-  }
-  var handleSkills = function handleSkills(e) {
-    setSkills(e.target.value);
+  var filled = PROFILE_FIELDS.filter(function (field) {
+    return field === 'skills' ? skillList(user.skills).length > 0 : Boolean(text(user[field]));
+  }).length;
+  return {
+    percent: Math.round(filled / PROFILE_FIELDS.length * 100),
+    missing: PROFILE_FIELDS.length - filled
   };
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
-    var _location$state, _document$querySelect;
-    getProfile();
-    setSuccess((_location$state = location.state) === null || _location$state === void 0 ? void 0 : _location$state.update);
-    setTimeout(function () {
-      setSuccess(false);
-    }, 3000);
-    if (!((_document$querySelect = document.querySelector('.bj-close')) !== null && _document$querySelect !== void 0 && _document$querySelect.classList.contains('d-none'))) {
-      props.closeMenu();
-    }
-  }, []);
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)("div", {
-    children: [success ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("div", {
-      className: "text-success text-center",
-      style: {
-        backgroundColor: '#c3ff624d',
-        padding: '8px 0'
-      },
-      children: "Profile Successfully Updated!"
-    }) : '', /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("div", {
-      className: "my-4",
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)("section", {
-        style: {
-          margin: '0 auto'
-        },
-        className: "bj-card-w",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("h3", {
-          className: "text-two",
-          children: "Profile"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)("div", {
-          className: "card bj-border bg-one p-4",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("strong", {
-            children: user.name
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("div", {
-            className: "mb-3",
-            children: email
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)("div", {
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("strong", {
-              children: "Summary"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("p", {
-              className: "mb-3",
-              children: summary
-            })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("strong", {
-            children: "Phone"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)("div", {
-            className: "d-flex align-items-center gap-2 mb-3",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("div", {
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)("svg", {
-                viewBox: "0 0 24 24",
-                width: "16",
-                height: "16",
-                fill: "none",
-                xmlns: "http://www.w3.org/2000/svg",
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("g", {
-                  id: "SVGRepo_bgCarrier",
-                  strokeWidth: "0"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("g", {
-                  id: "SVGRepo_tracerCarrier",
-                  strokeLinecap: "round",
-                  strokeLinejoin: "round"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)("g", {
-                  id: "SVGRepo_iconCarrier",
-                  children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("path", {
-                    d: "M3 5.5C3 14.0604 9.93959 21 18.5 21C18.8862 21 19.2691 20.9859 19.6483 20.9581C20.0834 20.9262 20.3009 20.9103 20.499 20.7963C20.663 20.7019 20.8185 20.5345 20.9007 20.364C21 20.1582 21 19.9181 21 19.438V16.6207C21 16.2169 21 16.015 20.9335 15.842C20.8749 15.6891 20.7795 15.553 20.6559 15.4456C20.516 15.324 20.3262 15.255 19.9468 15.117L16.74 13.9509C16.2985 13.7904 16.0777 13.7101 15.8683 13.7237C15.6836 13.7357 15.5059 13.7988 15.3549 13.9058C15.1837 14.0271 15.0629 14.2285 14.8212 14.6314L14 16C11.3501 14.7999 9.2019 12.6489 8 10L9.36863 9.17882C9.77145 8.93713 9.97286 8.81628 10.0942 8.64506C10.2012 8.49408 10.2643 8.31637 10.2763 8.1317C10.2899 7.92227 10.2096 7.70153 10.0491 7.26005L8.88299 4.05321C8.745 3.67376 8.67601 3.48403 8.55442 3.3441C8.44701 3.22049 8.31089 3.12515 8.15802 3.06645C7.98496 3 7.78308 3 7.37932 3H4.56201C4.08188 3 3.84181 3 3.63598 3.09925C3.4655 3.18146 3.29814 3.33701 3.2037 3.50103C3.08968 3.69907 3.07375 3.91662 3.04189 4.35173C3.01413 4.73086 3 5.11378 3 5.5Z",
-                    stroke: "#000000",
-                    strokeWidth: "2",
-                    strokeLinecap: "round",
-                    strokeLinejoin: "round"
-                  }), " "]
-                })]
+}
+
+/* ------------------------------------------------------------------ icons */
+
+var Icon = function Icon(_ref) {
+  var children = _ref.children,
+    _ref$size = _ref.size,
+    size = _ref$size === void 0 ? 16 : _ref$size,
+    _ref$filled = _ref.filled,
+    filled = _ref$filled === void 0 ? false : _ref$filled;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("svg", {
+    width: size,
+    height: size,
+    viewBox: "0 0 24 24",
+    fill: filled ? 'currentColor' : 'none',
+    stroke: filled ? 'none' : 'currentColor',
+    strokeWidth: "2",
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    "aria-hidden": "true",
+    focusable: "false",
+    style: {
+      flexShrink: 0
+    },
+    children: children
+  });
+};
+var ChevronLeftIcon = function ChevronLeftIcon(_ref2) {
+  var _ref2$size = _ref2.size,
+    size = _ref2$size === void 0 ? 16 : _ref2$size;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(Icon, {
+    size: size,
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "m15 18-6-6 6-6"
+    })
+  });
+};
+var UserIcon = function UserIcon(_ref3) {
+  var _ref3$size = _ref3.size,
+    size = _ref3$size === void 0 ? 16 : _ref3$size;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(Icon, {
+    size: size,
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("circle", {
+      cx: "12",
+      cy: "7",
+      r: "4"
+    })]
+  });
+};
+var MailIcon = function MailIcon(_ref4) {
+  var _ref4$size = _ref4.size,
+    size = _ref4$size === void 0 ? 16 : _ref4$size;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(Icon, {
+    size: size,
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("rect", {
+      x: "2",
+      y: "4",
+      width: "20",
+      height: "16",
+      rx: "2"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "m22 7-10 6L2 7"
+    })]
+  });
+};
+var PhoneIcon = function PhoneIcon(_ref5) {
+  var _ref5$size = _ref5.size,
+    size = _ref5$size === void 0 ? 16 : _ref5$size;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(Icon, {
+    size: size,
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"
+    })
+  });
+};
+var MapPinIcon = function MapPinIcon(_ref6) {
+  var _ref6$size = _ref6.size,
+    size = _ref6$size === void 0 ? 16 : _ref6$size;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(Icon, {
+    size: size,
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("circle", {
+      cx: "12",
+      cy: "10",
+      r: "3"
+    })]
+  });
+};
+var SparklesIcon = function SparklesIcon(_ref7) {
+  var _ref7$size = _ref7.size,
+    size = _ref7$size === void 0 ? 16 : _ref7$size;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(Icon, {
+    size: size,
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"
+    })]
+  });
+};
+var GraduationIcon = function GraduationIcon(_ref8) {
+  var _ref8$size = _ref8.size,
+    size = _ref8$size === void 0 ? 16 : _ref8$size;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(Icon, {
+    size: size,
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M22 10 12 5 2 10l10 5 10-5z"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M22 10v6"
+    })]
+  });
+};
+var PencilIcon = function PencilIcon(_ref9) {
+  var _ref9$size = _ref9.size,
+    size = _ref9$size === void 0 ? 16 : _ref9$size;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(Icon, {
+    size: size,
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M12 20h9"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"
+    })]
+  });
+};
+var CheckCircleIcon = function CheckCircleIcon(_ref10) {
+  var _ref10$size = _ref10.size,
+    size = _ref10$size === void 0 ? 16 : _ref10$size;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(Icon, {
+    size: size,
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("circle", {
+      cx: "12",
+      cy: "12",
+      r: "10"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "m9 12 2 2 4-4"
+    })]
+  });
+};
+var AlertIcon = function AlertIcon(_ref11) {
+  var _ref11$size = _ref11.size,
+    size = _ref11$size === void 0 ? 16 : _ref11$size;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(Icon, {
+    size: size,
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("circle", {
+      cx: "12",
+      cy: "12",
+      r: "10"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M12 8v4M12 16h.01"
+    })]
+  });
+};
+var DismissIcon = function DismissIcon(_ref12) {
+  var _ref12$size = _ref12.size,
+    size = _ref12$size === void 0 ? 16 : _ref12$size;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(Icon, {
+    size: size,
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M18 6 6 18M6 6l12 12"
+    })
+  });
+};
+var InfoIcon = function InfoIcon(_ref13) {
+  var _ref13$size = _ref13.size,
+    size = _ref13$size === void 0 ? 16 : _ref13$size;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(Icon, {
+    size: size,
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("circle", {
+      cx: "12",
+      cy: "12",
+      r: "10"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M12 16v-4M12 8h.01"
+    })]
+  });
+};
+var RefreshIcon = function RefreshIcon(_ref14) {
+  var _ref14$size = _ref14.size,
+    size = _ref14$size === void 0 ? 16 : _ref14$size;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(Icon, {
+    size: size,
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M21 12a9 9 0 1 1-2.64-6.36"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M21 3v6h-6"
+    })]
+  });
+};
+var CalendarIcon = function CalendarIcon(_ref15) {
+  var _ref15$size = _ref15.size,
+    size = _ref15$size === void 0 ? 16 : _ref15$size;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(Icon, {
+    size: size,
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("rect", {
+      x: "3",
+      y: "4",
+      width: "18",
+      height: "18",
+      rx: "2"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M16 2v4M8 2v4M3 10h18"
+    })]
+  });
+};
+
+/* -------------------------------------------------------- shared elements */
+
+function FactTile(_ref16) {
+  var icon = _ref16.icon,
+    label = _ref16.label,
+    _ref16$full = _ref16.full,
+    full = _ref16$full === void 0 ? false : _ref16$full,
+    children = _ref16.children;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+    className: "pf-fact ".concat(full ? 'pf-fact-full' : ''),
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+      className: "pf-fact-icon",
+      "aria-hidden": "true",
+      children: icon
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+      className: "pf-fact-label",
+      children: label
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+      className: "pf-fact-value",
+      children: children
+    })]
+  });
+}
+
+/** Circular progress ring for profile completeness. */
+function CompletenessRing(_ref17) {
+  var percent = _ref17.percent;
+  var radius = 26;
+  var circumference = 2 * Math.PI * radius;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("span", {
+    className: "pf-ring",
+    role: "img",
+    "aria-label": "Profile ".concat(percent, "% complete"),
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("svg", {
+      viewBox: "0 0 64 64",
+      "aria-hidden": "true",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("circle", {
+        className: "pf-ring-track",
+        cx: "32",
+        cy: "32",
+        r: radius
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("circle", {
+        className: "pf-ring-fill",
+        cx: "32",
+        cy: "32",
+        r: radius,
+        strokeDasharray: circumference,
+        strokeDashoffset: circumference * (1 - percent / 100)
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("span", {
+      className: "pf-ring-value",
+      "aria-hidden": "true",
+      children: [percent, "%"]
+    })]
+  });
+}
+function Skeleton() {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("section", {
+      className: "pf-hero is-skeleton",
+      "aria-hidden": "true",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+        className: "pf-hero-body",
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+          className: "pf-hero-id",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "pf-skel pf-skel-avatar"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                className: "pf-skel pf-skel-line-sm"
               })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("div", {
-              children: phoneNumber
-            })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("strong", {
-            children: "Address"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)("div", {
-            className: "d-flex align-items-center gap-2 mb-3",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("div", {
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)("svg", {
-                viewBox: "0 0 1024 1024",
-                fill: "#000000",
-                width: "16",
-                height: "16",
-                className: "icon",
-                version: "1.1",
-                xmlns: "http://www.w3.org/2000/svg",
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("g", {
-                  id: "SVGRepo_bgCarrier",
-                  strokeWidth: "0"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("g", {
-                  id: "SVGRepo_tracerCarrier",
-                  strokeLinecap: "round",
-                  strokeLinejoin: "round"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("g", {
-                  id: "SVGRepo_iconCarrier",
-                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("path", {
-                    d: "M512 1012.8c-253.6 0-511.2-54.4-511.2-158.4 0-92.8 198.4-131.2 283.2-143.2h3.2c12 0 22.4 8.8 24 20.8 0.8 6.4-0.8 12.8-4.8 17.6-4 4.8-9.6 8.8-16 9.6-176.8 25.6-242.4 72-242.4 96 0 44.8 180.8 110.4 463.2 110.4s463.2-65.6 463.2-110.4c0-24-66.4-70.4-244.8-96-6.4-0.8-12-4-16-9.6-4-4.8-5.6-11.2-4.8-17.6 1.6-12 12-20.8 24-20.8h3.2c85.6 12 285.6 50.4 285.6 143.2 0.8 103.2-256 158.4-509.6 158.4z m-16.8-169.6c-12-11.2-288.8-272.8-288.8-529.6 0-168 136.8-304.8 304.8-304.8S816 145.6 816 313.6c0 249.6-276.8 517.6-288.8 528.8l-16 16-16-15.2zM512 56.8c-141.6 0-256.8 115.2-256.8 256.8 0 200.8 196 416 256.8 477.6 61.6-63.2 257.6-282.4 257.6-477.6C768.8 172.8 653.6 56.8 512 56.8z m0 392.8c-80 0-144.8-64.8-144.8-144.8S432 160 512 160c80 0 144.8 64.8 144.8 144.8 0 80-64.8 144.8-144.8 144.8zM512 208c-53.6 0-96.8 43.2-96.8 96.8S458.4 401.6 512 401.6c53.6 0 96.8-43.2 96.8-96.8S564.8 208 512 208z",
-                    fill: ""
-                  })
-                })]
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                className: "pf-skel pf-skel-line-lg"
               })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("div", {
-              children: address
-            })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)("div", {
-            className: "mb-3",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("strong", {
-              children: "Skills"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("section", {
-              className: "d-flex gap-2",
-              children: moreSkills === null || moreSkills === void 0 ? void 0 : moreSkills.map(function (skill) {
-                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("div", {
-                  className: "badge bg-three",
-                  children: skill
-                }, skill);
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                className: "pf-skel pf-skel-line"
               })
             })]
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("div", {
-          className: "text-end my-2",
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_12__.Link, {
-            to: "/update-profile",
-            state: {
-              user: user
-            },
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("button", {
-              className: "btn bj-btn-prime text-prime",
-              children: "Update"
+        })
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        className: "pf-meter",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+          className: "pf-skel",
+          style: {
+            width: 64,
+            height: 64,
+            borderRadius: '50%'
+          }
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+              className: "pf-skel pf-skel-line"
             })
-          })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+            style: {
+              marginTop: 8
+            },
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+              className: "pf-skel pf-skel-line-lg",
+              style: {
+                height: 12
+              }
+            })
+          })]
         })]
-      })
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+      className: "pf-grid",
+      "aria-hidden": "true",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+        className: "pf-skel pf-skel-panel"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+        className: "pf-skel pf-skel-panel"
+      })]
+    })]
+  });
+}
+
+/* ------------------------------------------------------------------- page */
+
+function Profile(_ref18) {
+  var closeMenu = _ref18.closeMenu;
+  var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_3__.useNavigate)();
+  var location = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_3__.useLocation)();
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    _useState2 = _slicedToArray(_useState, 2),
+    user = _useState2[0],
+    setUser = _useState2[1];
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('loading'),
+    _useState4 = _slicedToArray(_useState3, 2),
+    status = _useState4[0],
+    setStatus = _useState4[1]; // loading | ready | error
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
+    _useState6 = _slicedToArray(_useState5, 2),
+    attempt = _useState6[0],
+    setAttempt = _useState6[1];
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(function () {
+      var _location$state;
+      return (_location$state = location.state) !== null && _location$state !== void 0 && _location$state.update ? {
+        type: 'success',
+        text: 'Your profile has been updated.'
+      } : null;
+    }),
+    _useState8 = _slicedToArray(_useState7, 2),
+    toast = _useState8[0],
+    setToast = _useState8[1];
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    if (!toast) return undefined;
+    var timer = setTimeout(function () {
+      return setToast(null);
+    }, 5000);
+    return function () {
+      return clearTimeout(timer);
+    };
+  }, [toast]);
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    var cancelled = false;
+    setStatus('loading');
+    _services_apiClient__WEBPACK_IMPORTED_MODULE_1__["default"].get("".concat(API_ROOT, "/get-profile/")).then(function (response) {
+      var _response$data;
+      if (cancelled) return;
+      var loaded = (_response$data = response.data) === null || _response$data === void 0 ? void 0 : _response$data.user;
+      if (!loaded || _typeof(loaded) !== 'object') throw new Error('Malformed profile response');
+      setUser(loaded);
+      setStatus('ready');
+    })["catch"](function () {
+      if (!cancelled) setStatus('error');
+    });
+    return function () {
+      cancelled = true;
+    };
+  }, [attempt]);
+
+  // Close the mobile menu if it was left open when navigating here.
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    var _document$querySelect;
+    if (typeof closeMenu !== 'function') return;
+    if (!((_document$querySelect = document.querySelector('.bj-close')) !== null && _document$querySelect !== void 0 && _document$querySelect.classList.contains('d-none'))) closeMenu();
+  }, [closeMenu]);
+  var skills = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(function () {
+    return skillList(user === null || user === void 0 ? void 0 : user.skills);
+  }, [user]);
+  var stats = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(function () {
+    return completeness(user);
+  }, [user]);
+  var goBack = function goBack() {
+    var _window$history$state, _window$history$state2;
+    if (((_window$history$state = (_window$history$state2 = window.history.state) === null || _window$history$state2 === void 0 ? void 0 : _window$history$state2.idx) !== null && _window$history$state !== void 0 ? _window$history$state : 0) > 0) navigate(-1);else navigate('/home');
+  };
+  if (status === 'error') {
+    return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+      className: "pf-page",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("style", {
+        children: PAGE_CSS
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("button", {
+        type: "button",
+        className: "pf-back",
+        onClick: goBack,
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(ChevronLeftIcon, {}), " Back"]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        className: "pf-missing",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+          className: "pf-missing-icon",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(AlertIcon, {
+            size: 26
+          })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h1", {
+          children: "We couldn\u2019t load your profile"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+          children: "Something went wrong while fetching your details. Check your connection and try again in a moment."
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("button", {
+          type: "button",
+          className: "pf-btn pf-btn-primary",
+          onClick: function onClick() {
+            return setAttempt(function (n) {
+              return n + 1;
+            });
+          },
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(RefreshIcon, {}), " Try again"]
+        })]
+      })]
+    });
+  }
+  var name = text(user === null || user === void 0 ? void 0 : user.name);
+  var email = text(user === null || user === void 0 ? void 0 : user.email);
+  var summary = text(user === null || user === void 0 ? void 0 : user.summary);
+  var phone = text(user === null || user === void 0 ? void 0 : user.phone_number);
+  var address = text(user === null || user === void 0 ? void 0 : user.address);
+  var education = text(user === null || user === void 0 ? void 0 : user.education);
+  var role = roleLabel(user === null || user === void 0 ? void 0 : user.role);
+  var since = memberSince(user === null || user === void 0 ? void 0 : user.created_at);
+  var editState = user ? {
+    user: user
+  } : undefined;
+  var complete = stats.percent === 100;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+    className: "pf-page",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("style", {
+      children: PAGE_CSS
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("button", {
+      type: "button",
+      className: "pf-back",
+      onClick: goBack,
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(ChevronLeftIcon, {}), " Back"]
+    }), toast && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+      className: "pf-alert ".concat(toast.type === 'error' ? 'is-error' : ''),
+      role: toast.type === 'error' ? 'alert' : 'status',
+      children: [toast.type === 'error' ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(AlertIcon, {}) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(CheckCircleIcon, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+        className: "pf-alert-text",
+        children: toast.text
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+        type: "button",
+        className: "pf-alert-close",
+        "aria-label": "Dismiss",
+        onClick: function onClick() {
+          return setToast(null);
+        },
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(DismissIcon, {})
+      })]
+    }), status === 'loading' ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(Skeleton, {}) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("section", {
+        className: "pf-hero",
+        "aria-labelledby": "pf-name",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+          className: "pf-hero-body",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "pf-hero-id",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+              className: "pf-avatar",
+              "aria-hidden": "true",
+              children: initialsOf(name)
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+              className: "pf-hero-title",
+              children: [role && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                className: "pf-role",
+                children: role
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h1", {
+                id: "pf-name",
+                className: "pf-name",
+                children: name || 'Your profile'
+              }), (email || since) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("span", {
+                className: "pf-email",
+                children: [email && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(MailIcon, {
+                    size: 14
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("a", {
+                    href: "mailto:".concat(email),
+                    children: email
+                  })]
+                }), email && since && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                  className: "pf-dot",
+                  "aria-hidden": "true",
+                  children: "\xB7"
+                }), since && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(CalendarIcon, {
+                    size: 14
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("span", {
+                    children: ["Member since ", since]
+                  })]
+                })]
+              })]
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+            className: "pf-hero-actions",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_4__.Link, {
+              to: "/update-profile",
+              state: editState,
+              className: "pf-btn pf-btn-primary",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(PencilIcon, {}), " Edit profile"]
+            })
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+          className: "pf-meter",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(CompletenessRing, {
+            percent: stats.percent
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+            className: "pf-meter-text",
+            children: complete ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
+                children: "Your profile is complete"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+                children: "Recruiters and companies see everything you\u2019ve shared."
+              })]
+            }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("strong", {
+                children: ["Profile ", stats.percent, "% complete"]
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("p", {
+                children: [stats.missing, " ", stats.missing === 1 ? 'section is' : 'sections are', " still empty.", ' ', /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_4__.Link, {
+                  to: "/update-profile",
+                  state: editState,
+                  children: "Finish your profile"
+                }), ' ', "to stand out."]
+              })]
+            })
+          })]
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        className: "pf-grid",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("section", {
+          className: "pf-panel",
+          "aria-labelledby": "pf-about-title",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+            className: "pf-panel-head",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("h2", {
+              id: "pf-about-title",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(UserIcon, {
+                size: 20
+              }), " About"]
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "pf-section",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h3", {
+              className: "pf-section-label",
+              children: "Summary"
+            }), summary ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+              className: "pf-summary",
+              children: summary
+            }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+              className: "pf-muted",
+              children: "No summary yet. Tell people who you are and what you\u2019re looking for."
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "pf-section",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h3", {
+              className: "pf-section-label",
+              children: "Contact"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+              className: "pf-facts",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(FactTile, {
+                icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(PhoneIcon, {
+                  size: 18
+                }),
+                label: "Phone",
+                children: phone ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("a", {
+                  href: "tel:".concat(phoneHref(phone)),
+                  children: phone
+                }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                  className: "pf-muted",
+                  children: "Not provided"
+                })
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(FactTile, {
+                icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(MapPinIcon, {
+                  size: 18
+                }),
+                label: "Address",
+                children: address || /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                  className: "pf-muted",
+                  children: "Not provided"
+                })
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(FactTile, {
+                full: true,
+                icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(MailIcon, {
+                  size: 18
+                }),
+                label: "Email",
+                children: email ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("a", {
+                  href: "mailto:".concat(email),
+                  children: email
+                }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                  className: "pf-muted",
+                  children: "Not provided"
+                })
+              })]
+            })]
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("section", {
+          className: "pf-panel",
+          "aria-labelledby": "pf-pro-title",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "pf-panel-head",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("h2", {
+              id: "pf-pro-title",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(SparklesIcon, {
+                size: 20
+              }), " Skills & education"]
+            }), skills.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+              className: "pf-count",
+              children: skills.length
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "pf-section",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h3", {
+              className: "pf-section-label",
+              children: "Skills"
+            }), skills.length > 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("ul", {
+              className: "pf-skills",
+              "aria-label": "Skills",
+              children: skills.map(function (skill) {
+                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("li", {
+                  className: "pf-skill",
+                  children: skill
+                }, skill.toLowerCase());
+              })
+            }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+              className: "pf-empty",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(InfoIcon, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("p", {
+                children: ["No skills added yet.", ' ', /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_4__.Link, {
+                  to: "/update-profile",
+                  state: editState,
+                  children: "Add your skills"
+                }), " so recruiters can match you to the right roles."]
+              })]
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "pf-section",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h3", {
+              className: "pf-section-label",
+              children: "Education"
+            }), education ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+              className: "pf-education",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                className: "pf-edu-icon",
+                "aria-hidden": "true",
+                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(GraduationIcon, {
+                  size: 20
+                })
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                className: "pf-edu-text",
+                children: education
+              })]
+            }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+              className: "pf-muted",
+              children: "No education details added yet."
+            })]
+          })]
+        })]
+      })]
     })]
   });
 }
@@ -18082,7 +18619,7 @@ var validate = function validate(values) {
 
   return errors;
 };
-function UpdateProfile() {
+function UpdateProfile(props) {
   var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_3__.useNavigate)();
   var location = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_3__.useLocation)();
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {

@@ -33,7 +33,7 @@ const validate = values => {
 };
 
 
-function UpdateProfile() {
+function UpdateProfile(props) {
 
 	const navigate = useNavigate()
 	const location = useLocation();

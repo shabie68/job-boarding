@@ -54,7 +54,7 @@ function AppRoutes({ user, updateMessageContext, updateJobContext, closeMenu }) 
                 <Route path="/experience" element={<Experience user={user} />} />
                 <Route path="/job-questions" element={<JobQuestions user={user} updateJobContext={updateJobContext} />} /> 
                 <Route path="/user-profile" element={<Profile closeMenu={closeMenu}/>} /> 
-                <Route path="/update-profile" element={<UpdateProfile />} /> 
+                <Route path="/update-profile" element={<UpdateProfile closeMenu={closeMenu} />} /> 
                 <Route path="/your-jobs" element={<YourJob updateJobContext={updateJobContext} closeMenu={closeMenu} />} /> 
                 <Route path="/companies/show-company/:id" element={<SingleCompany />} /> 
                 <Route path="/about-us" element={<Aboutme closeMenu={closeMenu} />} />
