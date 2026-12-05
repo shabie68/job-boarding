@@ -16573,778 +16573,1295 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/index.js");
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router-dom/dist/index.js");
 /* harmony import */ var _services_apiClient__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../services/apiClient */ "./resources/js/services/apiClient.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _iterableToArray(iter) { if (typeof Symbol !== "undefined" && iter[Symbol.iterator] != null || iter["@@iterator"] != null) return Array.from(iter); }
+function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) return _arrayLikeToArray(arr); }
 function _slicedToArray(arr, i) { return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray(arr, i) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
 function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i]; return arr2; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(arr) { if (Array.isArray(arr)) return arr; }
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 
 
 
 
-var SingleCompany = function SingleCompany() {
-  var _location$state2, _location$state3, _location$state4, _location$state5, _checkFeedback, _location$state6, _location$state9;
+var API_ROOT = 'http://127.0.0.1:8000/api';
+
+/** The job board route. Jobs have no page of their own, so open roles link here. */
+var JOB_BOARD_PATH = '/home';
+
+/** Reviews are capped client-side so the panel stays readable. */
+var COMMENT_MAX_LENGTH = 1000;
+
+/** Open roles listed before the panel points at the job board. */
+var ROLES_SHOWN = 5;
+
+/** Parallel paginator requests, in case an endpoint ever returns more than one page. */
+var FETCH_CHUNK = 8;
+
+/** Values offered by the Add Company form, mapped to readable labels. */
+var INDUSTRY_LABELS = {
+  electronics: 'Electronics',
+  ecommerce: 'Ecommerce',
+  education: 'Education',
+  marketing: 'Marketing',
+  'real-state': 'Real Estate',
+  entertainment: 'Entertainment',
+  logistics: 'Transportation and Logistics',
+  energy: 'Energy',
+  finance: 'Finance',
+  'health-care': 'Health Care',
+  technology: 'Technology',
+  'food-store': 'Food Store'
+};
+var JOB_TYPE_LABELS = {
+  'full-time': 'Full time',
+  'part-time': 'Part time',
+  contract: 'Contract',
+  internship: 'Internship'
+};
+var RATING_WORDS = ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'];
+
+/**
+ * Page styles, scoped with the `scp-` prefix so nothing else in the app is affected.
+ * Colours follow the app palette (teal #238a85, charcoal #2f3e3c, mint #e8f5f1).
+ */
+var PAGE_CSS = "\n.scp-page {\n    color: #263238;\n    padding-bottom: 56px;\n    max-width: 1150px;\n    margin: 0 auto;\n}\n\n.scp-back {\n    display: inline-flex;\n    align-items: center;\n    gap: 4px;\n    margin-bottom: 18px;\n    padding: 6px 10px 6px 6px;\n    border: 0;\n    border-radius: 7px;\n    background: none;\n    color: #238a85;\n    font: inherit;\n    font-size: 14px;\n    font-weight: 600;\n    cursor: pointer;\n    transition: background-color 0.2s, color 0.2s;\n}\n.scp-back:hover {\n    background: #e8f5f1;\n    color: #1b7874;\n}\n.scp-back:focus-visible,\n.scp-btn:focus-visible,\n.scp-star-btn:focus-visible,\n.scp-alert-close:focus-visible {\n    outline: 2px solid #238a85;\n    outline-offset: 2px;\n}\n\n.scp-alert {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    margin-bottom: 18px;\n    padding: 12px 14px 12px 16px;\n    border: 1px solid #b9e2da;\n    border-radius: 10px;\n    background: #e2f5f0;\n    color: #174f4b;\n    font-size: 14px;\n}\n.scp-alert > svg {\n    flex-shrink: 0;\n    color: #238a85;\n}\n.scp-alert.is-error {\n    border-color: #f1c4c0;\n    background: #fdecea;\n    color: #7d2520;\n}\n.scp-alert.is-error > svg {\n    color: #c0392b;\n}\n.scp-alert-text {\n    flex: 1;\n    min-width: 0;\n}\n.scp-alert-close {\n    display: inline-flex;\n    padding: 4px;\n    border: 0;\n    border-radius: 6px;\n    background: none;\n    color: inherit;\n    cursor: pointer;\n}\n.scp-alert-close:hover {\n    background: rgba(0, 0, 0, 0.06);\n}\n\n.scp-hero {\n    display: grid;\n    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);\n    gap: 36px;\n    padding: 32px;\n    border: 1px solid #e3e9e6;\n    border-radius: 14px;\n    background: #fff;\n    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);\n}\n.scp-hero-head {\n    display: flex;\n    align-items: center;\n    gap: 18px;\n    margin-bottom: 22px;\n    min-width: 0;\n}\n.scp-logo {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    flex-shrink: 0;\n    width: 84px;\n    height: 84px;\n    border: 1px solid #dcebe8;\n    border-radius: 14px;\n    background: #e8f5f1;\n    color: #238a85;\n    font-size: 34px;\n    font-weight: 700;\n    overflow: hidden;\n}\n.scp-logo img {\n    width: 100%;\n    height: 100%;\n    object-fit: contain;\n    background: #fff;\n}\n.scp-hero-title {\n    min-width: 0;\n}\n.scp-industry {\n    display: inline-block;\n    margin-bottom: 6px;\n    padding: 4px 10px;\n    border-radius: 999px;\n    background: #e8f5f1;\n    color: #1b7874;\n    font-size: 12px;\n    font-weight: 600;\n}\n.scp-title {\n    margin: 0;\n    color: #2f3e3c;\n    font-size: 30px;\n    font-weight: 700;\n    line-height: 1.2;\n    overflow-wrap: anywhere;\n}\n.scp-hero-rating {\n    display: flex;\n    align-items: center;\n    flex-wrap: wrap;\n    gap: 6px;\n    margin-top: 8px;\n    color: #65716f;\n    font-size: 13px;\n}\n.scp-hero-rating strong {\n    color: #2f3e3c;\n}\n.scp-hero-rating.is-empty {\n    color: #8a9492;\n    font-style: italic;\n}\n.scp-section-label {\n    margin: 0 0 10px;\n    color: #196d68;\n    font-size: 15px;\n    font-weight: 700;\n}\n.scp-desc {\n    color: #667673;\n    font-size: 15px;\n    line-height: 1.85;\n    overflow-wrap: anywhere;\n}\n.scp-desc > :first-child {\n    margin-top: 0;\n}\n.scp-desc > :last-child {\n    margin-bottom: 0;\n}\n.scp-desc p {\n    margin: 0 0 12px;\n}\n.scp-desc ul,\n.scp-desc ol {\n    margin: 0 0 12px;\n    padding-left: 22px;\n}\n.scp-desc li {\n    margin-bottom: 4px;\n}\n.scp-desc a {\n    color: #238a85;\n    text-decoration: underline;\n    text-underline-offset: 3px;\n}\n.scp-desc h1,\n.scp-desc h2,\n.scp-desc h3 {\n    margin: 16px 0 8px;\n    color: #2f3e3c;\n    font-size: 18px;\n}\n.scp-desc strong {\n    color: #2f3e3c;\n}\n.scp-desc blockquote {\n    margin: 0 0 12px;\n    padding: 4px 14px;\n    border-left: 3px solid #cfe6e3;\n    color: #5c6a68;\n}\n.scp-desc pre,\n.scp-desc code {\n    border-radius: 4px;\n    background: #f1f4f3;\n    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;\n    font-size: 13px;\n}\n.scp-desc pre {\n    padding: 12px;\n    overflow: auto;\n}\n.scp-desc code {\n    padding: 1px 5px;\n}\n.scp-desc img {\n    max-width: 100%;\n    height: auto;\n    border-radius: 8px;\n}\n.scp-desc-empty {\n    margin: 0;\n    color: #8a9492;\n    font-size: 15px;\n    font-style: italic;\n}\n\n.scp-facts {\n    display: grid;\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n    gap: 12px;\n    align-content: start;\n}\n.scp-fact {\n    min-width: 0;\n    padding: 16px;\n    border: 1px solid #e3f0ed;\n    border-radius: 10px;\n    background: #f1f8f6;\n}\n.scp-fact-full {\n    grid-column: 1 / -1;\n}\n.scp-fact-icon {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    width: 36px;\n    height: 36px;\n    margin-bottom: 10px;\n    border-radius: 8px;\n    background: #fff;\n    color: #238a85;\n    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);\n}\n.scp-fact-label {\n    display: block;\n    margin-bottom: 4px;\n    color: #718381;\n    font-size: 11px;\n    font-weight: 700;\n    letter-spacing: 0.05em;\n    text-transform: uppercase;\n}\n.scp-fact-value {\n    color: #2f3e3c;\n    font-size: 17px;\n    font-weight: 700;\n    line-height: 1.35;\n    overflow-wrap: anywhere;\n}\n.scp-fact-value a {\n    display: inline-flex;\n    align-items: center;\n    gap: 6px;\n    color: #238a85;\n    text-decoration: none;\n}\n.scp-fact-value a:hover {\n    text-decoration: underline;\n    text-underline-offset: 3px;\n}\n.scp-muted {\n    color: #8a9492;\n    font-size: 14px;\n    font-weight: 500;\n}\n\n.scp-panels {\n    display: grid;\n    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);\n    gap: 24px;\n    align-items: start;\n    margin-top: 28px;\n}\n.scp-panel {\n    min-width: 0;\n    padding: 26px;\n    border: 1px solid #e3e9e6;\n    border-radius: 14px;\n    background: #fff;\n    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);\n}\n.scp-panel-head {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    flex-wrap: wrap;\n    gap: 12px;\n    margin-bottom: 18px;\n    padding-bottom: 16px;\n    border-bottom: 1px solid #e5eeeb;\n}\n.scp-panel-head h2 {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    margin: 0;\n    color: #2f3e3c;\n    font-size: 20px;\n    font-weight: 700;\n}\n.scp-count {\n    padding: 3px 9px;\n    border-radius: 999px;\n    background: #e8f5f1;\n    color: #1b7874;\n    font-size: 12px;\n    font-weight: 700;\n}\n\n.scp-btn {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    gap: 8px;\n    min-height: 42px;\n    padding: 9px 18px;\n    border: 1px solid transparent;\n    border-radius: 8px;\n    font: inherit;\n    font-size: 14px;\n    font-weight: 600;\n    line-height: 1.3;\n    text-decoration: none;\n    white-space: nowrap;\n    cursor: pointer;\n    transition: background-color 0.2s, color 0.2s, border-color 0.2s;\n}\n.scp-btn-primary {\n    background: #238a85;\n    color: #fff;\n}\n.scp-btn-primary:hover:not(:disabled) {\n    background: #1b7874;\n    color: #fff;\n}\n.scp-btn-outline {\n    border-color: #238a85;\n    background: #fff;\n    color: #238a85;\n}\n.scp-btn-outline:hover {\n    background: #e2f5f0;\n    color: #1b7874;\n}\n.scp-btn-ghost {\n    background: none;\n    color: #5a6664;\n}\n.scp-btn-ghost:hover:not(:disabled) {\n    background: #f1f4f3;\n    color: #2f3e3c;\n}\n.scp-btn-sm {\n    min-height: 36px;\n    padding: 6px 13px;\n    font-size: 13px;\n}\n.scp-btn:disabled {\n    opacity: 0.55;\n    cursor: not-allowed;\n}\n.scp-spinner {\n    display: inline-block;\n    width: 14px;\n    height: 14px;\n    border: 2px solid rgba(255, 255, 255, 0.4);\n    border-top-color: #fff;\n    border-radius: 50%;\n    animation: scp-spin 0.7s linear infinite;\n}\n@keyframes scp-spin {\n    to { transform: rotate(360deg); }\n}\n\n.scp-prompt {\n    padding: 26px 8px 18px;\n    text-align: center;\n}\n.scp-prompt-icon,\n.scp-empty-icon,\n.scp-missing-icon {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    width: 56px;\n    height: 56px;\n    margin-bottom: 12px;\n    border-radius: 50%;\n    background: #e8f5f1;\n    color: #238a85;\n}\n.scp-prompt h3,\n.scp-empty h3 {\n    margin: 0 0 8px;\n    color: #2f3e3c;\n    font-size: 16px;\n    font-weight: 700;\n}\n.scp-prompt p,\n.scp-empty p {\n    max-width: 380px;\n    margin: 0 auto 18px;\n    color: #718381;\n    font-size: 13px;\n    line-height: 1.65;\n}\n.scp-empty {\n    padding: 30px 10px;\n    text-align: center;\n}\n.scp-empty p {\n    margin-bottom: 0;\n}\n\n.scp-reviewed {\n    display: flex;\n    align-items: flex-start;\n    gap: 12px;\n    padding: 16px;\n    border-radius: 10px;\n    background: #f1f8f6;\n    color: #174f4b;\n    font-size: 14px;\n    line-height: 1.6;\n}\n.scp-reviewed > svg {\n    flex-shrink: 0;\n    margin-top: 2px;\n    color: #238a85;\n}\n.scp-reviewed strong {\n    color: #123d39;\n}\n\n.scp-form {\n    display: grid;\n    gap: 18px;\n}\n.scp-form-label {\n    display: block;\n    margin-bottom: 8px;\n    color: #2f3e3c;\n    font-size: 14px;\n    font-weight: 600;\n}\n.scp-star-picker {\n    display: flex;\n    align-items: center;\n    flex-wrap: wrap;\n    gap: 10px;\n}\n.scp-star-buttons {\n    display: inline-flex;\n    gap: 2px;\n}\n.scp-star-btn {\n    display: inline-flex;\n    padding: 4px;\n    border: 0;\n    border-radius: 6px;\n    background: none;\n    color: #cfd8d6;\n    cursor: pointer;\n    transition: color 0.15s, transform 0.15s;\n}\n.scp-star-btn:hover:not(:disabled) {\n    transform: scale(1.12);\n}\n.scp-star-btn.is-on {\n    color: #e6a817;\n}\n.scp-star-btn:disabled {\n    cursor: not-allowed;\n}\n.scp-star-hint {\n    color: #718381;\n    font-size: 13px;\n}\n.scp-textarea {\n    width: 100%;\n    min-height: 128px;\n    padding: 12px;\n    border: 1px solid #d9e0df;\n    border-radius: 8px;\n    background: #fff;\n    color: #263238;\n    font: inherit;\n    font-size: 14px;\n    line-height: 1.6;\n    resize: vertical;\n    transition: border-color 0.2s, box-shadow 0.2s;\n}\n.scp-textarea::placeholder {\n    color: #9aa4a2;\n}\n.scp-textarea:focus {\n    outline: none;\n    border-color: #238a85;\n    box-shadow: 0 0 0 3px rgba(35, 138, 133, 0.12);\n}\n.scp-textarea:disabled {\n    background: #f7f9f8;\n}\n.scp-counter {\n    display: block;\n    margin-top: 6px;\n    color: #8a9492;\n    font-size: 12px;\n    text-align: right;\n}\n.scp-form-actions {\n    display: flex;\n    flex-wrap: wrap;\n    gap: 10px;\n}\n.scp-error-text {\n    margin: -8px 0 0;\n    color: #c0392b;\n    font-size: 13px;\n}\n\n.scp-stars {\n    position: relative;\n    display: inline-flex;\n    line-height: 0;\n    vertical-align: middle;\n}\n.scp-stars-base,\n.scp-stars-fill {\n    display: inline-flex;\n    gap: 2px;\n}\n.scp-stars-base {\n    color: #d5dddb;\n}\n.scp-stars-fill {\n    position: absolute;\n    top: 0;\n    bottom: 0;\n    left: 0;\n    overflow: hidden;\n    color: #e6a817;\n    white-space: nowrap;\n}\n.scp-sr-only {\n    position: absolute;\n    width: 1px;\n    height: 1px;\n    margin: -1px;\n    padding: 0;\n    border: 0;\n    overflow: hidden;\n    clip: rect(0, 0, 0, 0);\n    white-space: nowrap;\n}\n\n.scp-summary {\n    display: flex;\n    align-items: center;\n    flex-wrap: wrap;\n    gap: 22px;\n    margin-bottom: 18px;\n    padding: 16px 18px;\n    border-radius: 12px;\n    background: #f7faf9;\n}\n.scp-summary-score-wrap {\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    gap: 6px;\n    min-width: 120px;\n}\n.scp-summary-score {\n    color: #2f3e3c;\n    font-size: 40px;\n    font-weight: 700;\n    line-height: 1;\n}\n.scp-summary-meta {\n    color: #718381;\n    font-size: 12px;\n    text-align: center;\n}\n.scp-dist {\n    display: grid;\n    flex: 1;\n    gap: 6px;\n    min-width: 180px;\n}\n.scp-dist-row {\n    display: grid;\n    grid-template-columns: 30px minmax(0, 1fr) 24px;\n    align-items: center;\n    gap: 8px;\n    color: #718381;\n    font-size: 12px;\n}\n.scp-dist-label {\n    display: inline-flex;\n    align-items: center;\n    gap: 3px;\n}\n.scp-dist-bar {\n    display: block;\n    height: 8px;\n    border-radius: 999px;\n    background: #e5eeeb;\n    overflow: hidden;\n}\n.scp-dist-fill {\n    display: block;\n    height: 100%;\n    border-radius: 999px;\n    background: #e6a817;\n    transition: width 0.4s ease;\n}\n.scp-dist-count {\n    text-align: right;\n}\n\n.scp-reviews,\n.scp-role-list {\n    display: grid;\n    gap: 12px;\n    margin: 0;\n    padding: 0;\n    list-style: none;\n}\n.scp-review {\n    display: flex;\n    gap: 14px;\n    padding: 16px;\n    border: 1px solid #e5eeeb;\n    border-radius: 12px;\n    background: #fff;\n}\n.scp-review.is-mine {\n    border-color: #cfe6e3;\n    background: #fbfefd;\n}\n.scp-avatar {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    flex-shrink: 0;\n    width: 42px;\n    height: 42px;\n    border-radius: 50%;\n    background: #238a85;\n    color: #fff;\n    font-size: 14px;\n    font-weight: 700;\n    text-transform: uppercase;\n}\n.scp-review-body {\n    flex: 1;\n    min-width: 0;\n}\n.scp-review-top {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    flex-wrap: wrap;\n    gap: 6px 10px;\n}\n.scp-review-name {\n    display: inline-flex;\n    align-items: center;\n    gap: 8px;\n    color: #2f3e3c;\n    font-size: 14px;\n    font-weight: 700;\n    overflow-wrap: anywhere;\n}\n.scp-you {\n    padding: 2px 7px;\n    border-radius: 999px;\n    background: #e8f5f1;\n    color: #1b7874;\n    font-size: 11px;\n    font-weight: 700;\n}\n.scp-review-date {\n    color: #8a9492;\n    font-size: 12px;\n}\n.scp-review-rating {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    margin-top: 4px;\n}\n.scp-review-norating {\n    color: #8a9492;\n    font-size: 12px;\n    font-style: italic;\n}\n.scp-review-text {\n    margin: 8px 0 0;\n    color: #667673;\n    font-size: 14px;\n    line-height: 1.7;\n    white-space: pre-wrap;\n    overflow-wrap: anywhere;\n}\n.scp-review-text.is-empty {\n    color: #8a9492;\n    font-style: italic;\n}\n\n.scp-roles {\n    margin-top: 24px;\n}\n.scp-role {\n    padding: 14px 0;\n    border-bottom: 1px solid #eef3f1;\n}\n.scp-role:last-child {\n    padding-bottom: 0;\n    border-bottom: 0;\n}\n.scp-role-main {\n    min-width: 0;\n}\n.scp-role-title {\n    margin: 0;\n    color: #2f3e3c;\n    font-size: 15px;\n    font-weight: 700;\n    overflow-wrap: anywhere;\n}\n.scp-role-meta {\n    display: flex;\n    flex-wrap: wrap;\n    gap: 6px;\n    margin-top: 8px;\n}\n.scp-tag {\n    display: inline-flex;\n    align-items: center;\n    gap: 5px;\n    padding: 4px 9px;\n    border-radius: 999px;\n    background: #f1f8f6;\n    color: #4b5a58;\n    font-size: 12px;\n    font-weight: 600;\n}\n.scp-tag svg {\n    color: #238a85;\n}\n.scp-tag-accent {\n    background: #e8f5f1;\n    color: #1b7874;\n}\n.scp-more {\n    margin: 14px 0 0;\n    color: #718381;\n    font-size: 13px;\n}\n.scp-more a {\n    color: #238a85;\n    font-weight: 600;\n    text-decoration: none;\n}\n.scp-more a:hover {\n    text-decoration: underline;\n}\n\n.scp-missing {\n    padding: 56px 24px;\n    border: 1px dashed #d9e0df;\n    border-radius: 14px;\n    background: #fff;\n    color: #78817f;\n    text-align: center;\n}\n.scp-missing h1 {\n    margin: 0 0 8px;\n    color: #2f3e3c;\n    font-size: 22px;\n    font-weight: 700;\n}\n.scp-missing p {\n    max-width: 460px;\n    margin: 0 auto 20px;\n    font-size: 14px;\n    line-height: 1.65;\n}\n\n.scp-skel {\n    display: inline-block;\n    width: 96px;\n    height: 14px;\n    border-radius: 6px;\n    background: linear-gradient(90deg, #e3ecea 25%, #f3f7f6 50%, #e3ecea 75%);\n    background-size: 200% 100%;\n    animation: scp-shimmer 1.4s ease-in-out infinite;\n    vertical-align: middle;\n}\n@keyframes scp-shimmer {\n    0% { background-position: 200% 0; }\n    100% { background-position: -200% 0; }\n}\n\n@media (max-width: 899px) {\n    .scp-hero {\n        grid-template-columns: 1fr;\n        gap: 26px;\n        padding: 24px;\n    }\n    .scp-panels {\n        grid-template-columns: 1fr;\n    }\n    .scp-title {\n        font-size: 26px;\n    }\n}\n@media (max-width: 599px) {\n    .scp-hero {\n        padding: 20px;\n    }\n    .scp-hero-head {\n        align-items: flex-start;\n        gap: 14px;\n    }\n    .scp-logo {\n        width: 68px;\n        height: 68px;\n        font-size: 28px;\n    }\n    .scp-title {\n        font-size: 24px;\n    }\n    .scp-facts {\n        grid-template-columns: 1fr;\n    }\n    .scp-fact-full {\n        grid-column: auto;\n    }\n    .scp-panel {\n        padding: 20px;\n    }\n    .scp-form-actions .scp-btn {\n        flex: 1;\n    }\n    .scp-summary {\n        gap: 16px;\n        padding: 14px;\n    }\n    .scp-summary-score-wrap {\n        min-width: 100px;\n    }\n}\n@media (prefers-reduced-motion: reduce) {\n    .scp-skel,\n    .scp-spinner {\n        animation: none;\n    }\n    .scp-star-btn,\n    .scp-dist-fill {\n        transition: none;\n    }\n}\n";
+
+/* ---------------------------------------------------------------- helpers */
+
+function industryLabel(value) {
+  if (!value) return '';
+  var key = String(value).toLowerCase();
+  if (INDUSTRY_LABELS[key]) return INDUSTRY_LABELS[key];
+  return key.replace(/[-_]+/g, ' ').split(' ').filter(Boolean).map(function (word) {
+    return word.charAt(0).toUpperCase() + word.slice(1);
+  }).join(' ');
+}
+function websiteHref(url) {
+  if (!url) return null;
+  var trimmed = String(url).trim();
+  if (!trimmed) return null;
+  var lower = trimmed.toLowerCase();
+  return lower.startsWith('http://') || lower.startsWith('https://') ? trimmed : "https://".concat(trimmed);
+}
+function websiteLabel(url) {
+  var label = String(url !== null && url !== void 0 ? url : '').trim();
+  var lower = label.toLowerCase();
+  if (lower.startsWith('https://')) label = label.slice(8);else if (lower.startsWith('http://')) label = label.slice(7);
+  while (label.endsWith('/')) label = label.slice(0, -1);
+  return label;
+}
+function clampRating(value) {
+  var rounded = Math.round(Number(value));
+  return rounded >= 1 && rounded <= 5 ? rounded : 0;
+}
+
+/** `feedback` is an array of { rating, comment, name } reviews; anything else is ignored. */
+function ratingSummary(feedback) {
+  var ratings = (Array.isArray(feedback) ? feedback : []).map(function (review) {
+    return clampRating(review === null || review === void 0 ? void 0 : review.rating);
+  }).filter(function (value) {
+    return value > 0;
+  });
+  if (!ratings.length) return null;
+  var average = ratings.reduce(function (sum, value) {
+    return sum + value;
+  }, 0) / ratings.length;
+  return {
+    average: Math.round(average * 10) / 10,
+    count: ratings.length
+  };
+}
+function toTime(value) {
+  if (!value) return 0;
+  var time = new Date(value).getTime();
+  return Number.isFinite(time) ? time : 0;
+}
+
+/**
+ * Reviews newest first. Entries without a usable date keep their original (reversed)
+ * order, since the backend appends new reviews at the end of the array.
+ */
+function normalizeReviews(feedback) {
+  return (Array.isArray(feedback) ? feedback : []).map(function (review, index) {
+    var _review$name, _review$created_at;
+    return {
+      key: "".concat(index, "-").concat((_review$name = review === null || review === void 0 ? void 0 : review.name) !== null && _review$name !== void 0 ? _review$name : 'anonymous', "-").concat((_review$created_at = review === null || review === void 0 ? void 0 : review.created_at) !== null && _review$created_at !== void 0 ? _review$created_at : ''),
+      index: index,
+      name: review !== null && review !== void 0 && review.name ? String(review.name) : 'Anonymous',
+      rating: clampRating(review === null || review === void 0 ? void 0 : review.rating),
+      comment: review !== null && review !== void 0 && review.comment ? String(review.comment) : '',
+      created_at: toTime(review === null || review === void 0 ? void 0 : review.created_at) ? review.created_at : null
+    };
+  }).sort(function (a, b) {
+    return toTime(b.created_at) - toTime(a.created_at) || b.index - a.index;
+  });
+}
+function formatReviewDate(value) {
+  if (!toTime(value)) return '';
+  return new Date(value).toLocaleDateString(undefined, {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric'
+  });
+}
+function isoDate(value) {
+  return toTime(value) ? new Date(value).toISOString() : undefined;
+}
+function initialsOf(name) {
+  var parts = String(name !== null && name !== void 0 ? name : '').trim().split(' ').filter(Boolean);
+  if (!parts.length) return '?';
+  var last = parts.length > 1 ? parts[parts.length - 1].charAt(0) : '';
+  return parts[0].charAt(0) + last;
+}
+function firstNameOf(name) {
+  var _String$trim$split$fi;
+  return (_String$trim$split$fi = String(name !== null && name !== void 0 ? name : '').trim().split(' ').filter(Boolean)[0]) !== null && _String$trim$split$fi !== void 0 ? _String$trim$split$fi : '';
+}
+function jobTypeLabel(job) {
+  var _JOB_TYPE_LABELS$key;
+  var raw = (job === null || job === void 0 ? void 0 : job.job_type) || (job === null || job === void 0 ? void 0 : job.type);
+  if (!raw) return '';
+  var key = String(raw).toLowerCase();
+  return (_JOB_TYPE_LABELS$key = JOB_TYPE_LABELS[key]) !== null && _JOB_TYPE_LABELS$key !== void 0 ? _JOB_TYPE_LABELS$key : industryLabel(key);
+}
+function formatSalary(salary) {
+  var amount = Number(salary);
+  if (!Number.isFinite(amount) || amount <= 0) return '';
+  return "$".concat(amount.toLocaleString());
+}
+function experienceLabel(min, max) {
+  var low = Number(min) || 0;
+  var high = Number(max) || 0;
+  if (low && high && high !== low) return "".concat(low, "\u2013").concat(high, " yrs exp");
+  if (low && high) return "".concat(low, " ").concat(low === 1 ? 'yr' : 'yrs', " exp");
+  if (low) return "".concat(low, "+ yrs exp");
+  if (high) return "Up to ".concat(high, " ").concat(high === 1 ? 'yr' : 'yrs', " exp");
+  return '';
+}
+function phoneHref(phone) {
+  return String(phone !== null && phone !== void 0 ? phone : '').split('').filter(function (ch) {
+    return ch >= '0' && ch <= '9' || ch === '+';
+  }).join('');
+}
+
+/** The Add Company form stores contact details as { phone_number, email }. */
+function contactDetails(raw) {
+  if (raw && _typeof(raw) === 'object') {
+    return {
+      email: typeof raw.email === 'string' ? raw.email.trim() : '',
+      phone: typeof raw.phone_number === 'string' ? raw.phone_number.trim() : ''
+    };
+  }
+  if (typeof raw === 'string' && raw.trim()) {
+    var value = raw.trim();
+    return value.includes('@') ? {
+      email: value,
+      phone: ''
+    } : {
+      email: '',
+      phone: value
+    };
+  }
+  return {
+    email: '',
+    phone: ''
+  };
+}
+
+/**
+ * Reads every page of a Laravel paginator. `pick` extracts the paginator object from a
+ * response body; the concatenated `data` rows are returned.
+ */
+function fetchAllPages(_x, _x2, _x3) {
+  return _fetchAllPages.apply(this, arguments);
+}
+/* ------------------------------------------------------------------ icons */
+function _fetchAllPages() {
+  _fetchAllPages = _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee(url, params, pick) {
+    var _pick$data, _pick, _pick$last_page, _pick2;
+    var first, items, lastPage, start, end, batch, page, responses;
+    return _regeneratorRuntime().wrap(function _callee$(_context) {
+      while (1) switch (_context.prev = _context.next) {
+        case 0:
+          _context.next = 2;
+          return _services_apiClient__WEBPACK_IMPORTED_MODULE_1__["default"].get(url, {
+            params: _objectSpread(_objectSpread({}, params), {}, {
+              page: 1
+            })
+          });
+        case 2:
+          first = _context.sent;
+          items = _toConsumableArray((_pick$data = (_pick = pick(first.data)) === null || _pick === void 0 ? void 0 : _pick.data) !== null && _pick$data !== void 0 ? _pick$data : []);
+          lastPage = (_pick$last_page = (_pick2 = pick(first.data)) === null || _pick2 === void 0 ? void 0 : _pick2.last_page) !== null && _pick$last_page !== void 0 ? _pick$last_page : 1;
+          start = 2;
+        case 6:
+          if (!(start <= lastPage)) {
+            _context.next = 17;
+            break;
+          }
+          end = Math.min(start + FETCH_CHUNK - 1, lastPage);
+          batch = [];
+          for (page = start; page <= end; page++) {
+            batch.push(_services_apiClient__WEBPACK_IMPORTED_MODULE_1__["default"].get(url, {
+              params: _objectSpread(_objectSpread({}, params), {}, {
+                page: page
+              })
+            }));
+          }
+          _context.next = 12;
+          return Promise.all(batch);
+        case 12:
+          responses = _context.sent;
+          responses.forEach(function (response) {
+            var _pick$data2, _pick3;
+            return items.push.apply(items, _toConsumableArray((_pick$data2 = (_pick3 = pick(response.data)) === null || _pick3 === void 0 ? void 0 : _pick3.data) !== null && _pick$data2 !== void 0 ? _pick$data2 : []));
+          });
+        case 14:
+          start += FETCH_CHUNK;
+          _context.next = 6;
+          break;
+        case 17:
+          return _context.abrupt("return", items);
+        case 18:
+        case "end":
+          return _context.stop();
+      }
+    }, _callee);
+  }));
+  return _fetchAllPages.apply(this, arguments);
+}
+var Icon = function Icon(_ref) {
+  var children = _ref.children,
+    _ref$size = _ref.size,
+    size = _ref$size === void 0 ? 16 : _ref$size,
+    _ref$filled = _ref.filled,
+    filled = _ref$filled === void 0 ? false : _ref$filled;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("svg", {
+    width: size,
+    height: size,
+    viewBox: "0 0 24 24",
+    fill: filled ? 'currentColor' : 'none',
+    stroke: filled ? 'none' : 'currentColor',
+    strokeWidth: "2",
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    "aria-hidden": "true",
+    focusable: "false",
+    style: {
+      flexShrink: 0
+    },
+    children: children
+  });
+};
+var STAR_PATH = 'M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z';
+var StarIcon = function StarIcon(_ref2) {
+  var _ref2$size = _ref2.size,
+    size = _ref2$size === void 0 ? 16 : _ref2$size;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(Icon, {
+    size: size,
+    filled: true,
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: STAR_PATH
+    })
+  });
+};
+var MapPinIcon = function MapPinIcon(_ref3) {
+  var _ref3$size = _ref3.size,
+    size = _ref3$size === void 0 ? 16 : _ref3$size;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(Icon, {
+    size: size,
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("circle", {
+      cx: "12",
+      cy: "10",
+      r: "3"
+    })]
+  });
+};
+var UsersIcon = function UsersIcon(_ref4) {
+  var _ref4$size = _ref4.size,
+    size = _ref4$size === void 0 ? 16 : _ref4$size;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(Icon, {
+    size: size,
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("circle", {
+      cx: "9",
+      cy: "7",
+      r: "4"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M23 21v-2a4 4 0 0 0-3-3.87"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M16 3.13a4 4 0 0 1 0 7.75"
+    })]
+  });
+};
+var BriefcaseIcon = function BriefcaseIcon(_ref5) {
+  var _ref5$size = _ref5.size,
+    size = _ref5$size === void 0 ? 16 : _ref5$size;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(Icon, {
+    size: size,
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("rect", {
+      x: "2",
+      y: "7",
+      width: "20",
+      height: "14",
+      rx: "2"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"
+    })]
+  });
+};
+var GlobeIcon = function GlobeIcon(_ref6) {
+  var _ref6$size = _ref6.size,
+    size = _ref6$size === void 0 ? 16 : _ref6$size;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(Icon, {
+    size: size,
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("circle", {
+      cx: "12",
+      cy: "12",
+      r: "10"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M2 12h20"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+    })]
+  });
+};
+var BuildingIcon = function BuildingIcon(_ref7) {
+  var _ref7$size = _ref7.size,
+    size = _ref7$size === void 0 ? 16 : _ref7$size;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(Icon, {
+    size: size,
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("rect", {
+      x: "4",
+      y: "2",
+      width: "16",
+      height: "20",
+      rx: "2"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M9 22v-4h6v4"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M8 6h.01M16 6h.01M12 6h.01M8 10h.01M16 10h.01M12 10h.01M8 14h.01M16 14h.01M12 14h.01"
+    })]
+  });
+};
+var MailIcon = function MailIcon(_ref8) {
+  var _ref8$size = _ref8.size,
+    size = _ref8$size === void 0 ? 16 : _ref8$size;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(Icon, {
+    size: size,
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("rect", {
+      x: "2",
+      y: "4",
+      width: "20",
+      height: "16",
+      rx: "2"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "m22 7-10 6L2 7"
+    })]
+  });
+};
+var PhoneIcon = function PhoneIcon(_ref9) {
+  var _ref9$size = _ref9.size,
+    size = _ref9$size === void 0 ? 16 : _ref9$size;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(Icon, {
+    size: size,
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"
+    })
+  });
+};
+var ChatIcon = function ChatIcon(_ref10) {
+  var _ref10$size = _ref10.size,
+    size = _ref10$size === void 0 ? 16 : _ref10$size;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(Icon, {
+    size: size,
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+    })
+  });
+};
+var ChevronLeftIcon = function ChevronLeftIcon(_ref11) {
+  var _ref11$size = _ref11.size,
+    size = _ref11$size === void 0 ? 16 : _ref11$size;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(Icon, {
+    size: size,
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "m15 18-6-6 6-6"
+    })
+  });
+};
+var ChevronRightIcon = function ChevronRightIcon(_ref12) {
+  var _ref12$size = _ref12.size,
+    size = _ref12$size === void 0 ? 16 : _ref12$size;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(Icon, {
+    size: size,
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "m9 18 6-6-6-6"
+    })
+  });
+};
+var PlusIcon = function PlusIcon(_ref13) {
+  var _ref13$size = _ref13.size,
+    size = _ref13$size === void 0 ? 16 : _ref13$size;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(Icon, {
+    size: size,
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M12 5v14M5 12h14"
+    })
+  });
+};
+var DismissIcon = function DismissIcon(_ref14) {
+  var _ref14$size = _ref14.size,
+    size = _ref14$size === void 0 ? 16 : _ref14$size;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(Icon, {
+    size: size,
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M18 6 6 18M6 6l12 12"
+    })
+  });
+};
+var CheckCircleIcon = function CheckCircleIcon(_ref15) {
+  var _ref15$size = _ref15.size,
+    size = _ref15$size === void 0 ? 16 : _ref15$size;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(Icon, {
+    size: size,
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("circle", {
+      cx: "12",
+      cy: "12",
+      r: "10"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "m9 12 2 2 4-4"
+    })]
+  });
+};
+var AlertIcon = function AlertIcon(_ref16) {
+  var _ref16$size = _ref16.size,
+    size = _ref16$size === void 0 ? 16 : _ref16$size;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(Icon, {
+    size: size,
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("circle", {
+      cx: "12",
+      cy: "12",
+      r: "10"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
+      d: "M12 8v4M12 16h.01"
+    })]
+  });
+};
+
+/* -------------------------------------------------------- shared elements */
+
+/** Five stars with a fractional fill (used for averages such as 4.3). */
+function Stars(_ref17) {
+  var value = _ref17.value,
+    _ref17$size = _ref17.size,
+    size = _ref17$size === void 0 ? 16 : _ref17$size;
+  var percent = Math.max(0, Math.min(100, Number(value) / 5 * 100));
+  var slots = [0, 1, 2, 3, 4];
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("span", {
+    className: "scp-stars",
+    role: "img",
+    "aria-label": "".concat(Number(value).toFixed(1), " out of 5 stars"),
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+      className: "scp-stars-base",
+      "aria-hidden": "true",
+      children: slots.map(function (slot) {
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(StarIcon, {
+          size: size
+        }, slot);
+      })
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+      className: "scp-stars-fill",
+      "aria-hidden": "true",
+      style: {
+        width: "".concat(percent, "%")
+      },
+      children: slots.map(function (slot) {
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(StarIcon, {
+          size: size
+        }, slot);
+      })
+    })]
+  });
+}
+
+/** Keyboard-friendly star rating input: arrow keys change the value, hover previews it. */
+function StarPicker(_ref18) {
+  var value = _ref18.value,
+    onChange = _ref18.onChange,
+    _ref18$disabled = _ref18.disabled,
+    disabled = _ref18$disabled === void 0 ? false : _ref18$disabled;
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
+    _useState2 = _slicedToArray(_useState, 2),
+    hover = _useState2[0],
+    setHover = _useState2[1];
+  var buttons = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)([]);
+  var shown = hover || value;
+  var onKeyDown = function onKeyDown(event) {
+    var _buttons$current;
+    if (disabled) return;
+    var next = null;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowUp') next = Math.min(5, (value || 0) + 1);
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') next = Math.max(1, (value || 1) - 1);
+    if (next === null) return;
+    event.preventDefault();
+    onChange(next);
+    (_buttons$current = buttons.current[next - 1]) === null || _buttons$current === void 0 || _buttons$current.focus();
+  };
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+    className: "scp-star-picker",
+    role: "radiogroup",
+    "aria-label": "Your rating",
+    onKeyDown: onKeyDown,
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+      className: "scp-star-buttons",
+      onMouseLeave: function onMouseLeave() {
+        return setHover(0);
+      },
+      children: [1, 2, 3, 4, 5].map(function (star) {
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+          type: "button",
+          role: "radio",
+          ref: function ref(element) {
+            buttons.current[star - 1] = element;
+          },
+          className: "scp-star-btn ".concat(star <= shown ? 'is-on' : ''),
+          "aria-checked": value === star,
+          "aria-label": "".concat(star, " ").concat(star === 1 ? 'star' : 'stars'),
+          tabIndex: (value || 1) === star ? 0 : -1,
+          disabled: disabled,
+          onMouseEnter: function onMouseEnter() {
+            return setHover(star);
+          },
+          onFocus: function onFocus() {
+            return setHover(star);
+          },
+          onBlur: function onBlur() {
+            return setHover(0);
+          },
+          onClick: function onClick() {
+            return onChange(star);
+          },
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(StarIcon, {
+            size: 26
+          })
+        }, star);
+      })
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+      className: "scp-star-hint",
+      "aria-live": "polite",
+      children: shown ? "".concat(shown, " of 5 \xB7 ").concat(RATING_WORDS[shown]) : 'Select a rating'
+    })]
+  });
+}
+function FactTile(_ref19) {
+  var icon = _ref19.icon,
+    label = _ref19.label,
+    _ref19$full = _ref19.full,
+    full = _ref19$full === void 0 ? false : _ref19$full,
+    children = _ref19.children;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+    className: "scp-fact ".concat(full ? 'scp-fact-full' : ''),
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+      className: "scp-fact-icon",
+      "aria-hidden": "true",
+      children: icon
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+      className: "scp-fact-label",
+      children: label
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+      className: "scp-fact-value",
+      children: children
+    })]
+  });
+}
+function RatingSummary(_ref20) {
+  var reviews = _ref20.reviews,
+    summary = _ref20.summary;
+  if (!summary) return null;
+  var rows = [5, 4, 3, 2, 1].map(function (star) {
+    return {
+      star: star,
+      count: reviews.filter(function (review) {
+        return review.rating === star;
+      }).length
+    };
+  });
+  var max = Math.max.apply(Math, [1].concat(_toConsumableArray(rows.map(function (row) {
+    return row.count;
+  }))));
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+    className: "scp-summary",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+      className: "scp-summary-score-wrap",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+        className: "scp-summary-score",
+        children: summary.average.toFixed(1)
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(Stars, {
+        value: summary.average,
+        size: 15
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("span", {
+        className: "scp-summary-meta",
+        children: ["Based on ", summary.count, " ", summary.count === 1 ? 'review' : 'reviews']
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+      className: "scp-dist",
+      "aria-hidden": "true",
+      children: rows.map(function (_ref21) {
+        var star = _ref21.star,
+          count = _ref21.count;
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+          className: "scp-dist-row",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("span", {
+            className: "scp-dist-label",
+            children: [star, " ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(StarIcon, {
+              size: 10
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "scp-dist-bar",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+              className: "scp-dist-fill",
+              style: {
+                width: "".concat(count / max * 100, "%")
+              }
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "scp-dist-count",
+            children: count
+          })]
+        }, star);
+      })
+    })]
+  });
+}
+function ReviewItem(_ref22) {
+  var review = _ref22.review,
+    mine = _ref22.mine;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("li", {
+    className: "scp-review ".concat(mine ? 'is-mine' : ''),
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+      className: "scp-avatar",
+      "aria-hidden": "true",
+      children: initialsOf(review.name)
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+      className: "scp-review-body",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        className: "scp-review-top",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("span", {
+          className: "scp-review-name",
+          children: [review.name, mine && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "scp-you",
+            children: "You"
+          })]
+        }), review.created_at && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("time", {
+          className: "scp-review-date",
+          dateTime: isoDate(review.created_at),
+          children: formatReviewDate(review.created_at)
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+        className: "scp-review-rating",
+        children: review.rating ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(Stars, {
+            value: review.rating,
+            size: 13
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("span", {
+            className: "scp-sr-only",
+            children: [review.rating, " out of 5 stars"]
+          })]
+        }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+          className: "scp-review-norating",
+          children: "No rating given"
+        })
+      }), review.comment ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+        className: "scp-review-text",
+        children: review.comment
+      }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+        className: "scp-review-text is-empty",
+        children: "No written comment."
+      })]
+    })]
+  });
+}
+function RoleRow(_ref23) {
+  var job = _ref23.job;
+  var type = jobTypeLabel(job);
+  var salary = formatSalary(job.salary);
+  var experience = experienceLabel(job.min_experience, job.max_experience);
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("li", {
+    className: "scp-role",
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+      className: "scp-role-main",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+        className: "scp-role-title",
+        children: job.title || 'Untitled role'
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        className: "scp-role-meta",
+        children: [job.location && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("span", {
+          className: "scp-tag",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(MapPinIcon, {
+            size: 12
+          }), " ", job.location]
+        }), type && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("span", {
+          className: "scp-tag",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(BriefcaseIcon, {
+            size: 12
+          }), " ", type]
+        }), job.is_remote != null && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+          className: "scp-tag",
+          children: job.is_remote ? 'Remote' : 'On-site'
+        }), experience && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+          className: "scp-tag",
+          children: experience
+        }), salary && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+          className: "scp-tag scp-tag-accent",
+          children: salary
+        })]
+      })]
+    })
+  });
+}
+
+/* ------------------------------------------------------------------- page */
+
+function SingleCompany() {
+  var _location$state$compa, _location$state, _location$state2;
   var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_3__.useNavigate)();
   var _useParams = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_3__.useParams)(),
     id = _useParams.id;
   var location = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_3__.useLocation)();
-  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState2 = _slicedToArray(_useState, 2),
-    showFeedback = _useState2[0],
-    setShowFeedback = _useState2[1];
-  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true),
-    _useState4 = _slicedToArray(_useState3, 2),
-    rating = _useState4[0],
-    setRating = _useState4[1];
-  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
-      comment: '',
-      name: '',
-      rating: 0,
-      created_at: null
+
+  // The company (and the signed-in user) are passed by the companies list through router
+  // state, so the page renders instantly. Opening the URL directly has no state.
+  var company = (_location$state$compa = (_location$state = location.state) === null || _location$state === void 0 ? void 0 : _location$state.company) !== null && _location$state$compa !== void 0 ? _location$state$compa : null;
+  var viewerName = typeof ((_location$state2 = location.state) === null || _location$state2 === void 0 || (_location$state2 = _location$state2.user) === null || _location$state2 === void 0 ? void 0 : _location$state2.name) === 'string' ? location.state.user.name : '';
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(function () {
+      return normalizeReviews(company === null || company === void 0 ? void 0 : company.feedback);
     }),
+    _useState4 = _slicedToArray(_useState3, 2),
+    reviews = _useState4[0],
+    setReviews = _useState4[1];
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState6 = _slicedToArray(_useState5, 2),
-    feedback = _useState6[0],
-    setFeedback = _useState6[1];
-  function addReview(id) {
-    if (feedback.rating < 1) {
-      setRating(false);
-      return;
-    }
-    var formData = new FormData();
-    formData.append('feedback', JSON.stringify(feedback));
-    formData.append('_method', 'put');
-    _services_apiClient__WEBPACK_IMPORTED_MODULE_1__["default"].post('http://127.0.0.1:8000/api/company/add-review/' + id, formData).then(function (response) {
-      // setFeedback(response.data.company.feedback)
-      setFeedback({
-        comment: '',
-        rating: 0,
-        name: ''
+    showForm = _useState6[0],
+    setShowForm = _useState6[1];
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
+    _useState8 = _slicedToArray(_useState7, 2),
+    myRating = _useState8[0],
+    setMyRating = _useState8[1];
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState10 = _slicedToArray(_useState9, 2),
+    comment = _useState10[0],
+    setComment = _useState10[1];
+  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState12 = _slicedToArray(_useState11, 2),
+    formError = _useState12[0],
+    setFormError = _useState12[1];
+  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState14 = _slicedToArray(_useState13, 2),
+    submitting = _useState14[0],
+    setSubmitting = _useState14[1];
+  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    _useState16 = _slicedToArray(_useState15, 2),
+    toast = _useState16[0],
+    setToast = _useState16[1]; // { type: 'success' | 'error', text }
+  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState18 = _slicedToArray(_useState17, 2),
+    logoFailed = _useState18[0],
+    setLogoFailed = _useState18[1];
+  var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
+      state: 'idle',
+      items: []
+    }),
+    _useState20 = _slicedToArray(_useState19, 2),
+    roles = _useState20[0],
+    setRoles = _useState20[1]; // idle | loading | ready | error
+
+  var companyId = company === null || company === void 0 ? void 0 : company.id;
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    if (!toast) return undefined;
+    var timer = setTimeout(function () {
+      return setToast(null);
+    }, 5000);
+    return function () {
+      return clearTimeout(timer);
+    };
+  }, [toast]);
+
+  // Active job posts for this company. Best effort: the page works without them.
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    if (!companyId) return undefined;
+    var cancelled = false;
+    setRoles({
+      state: 'loading',
+      items: []
+    });
+    fetchAllPages("".concat(API_ROOT, "/jobs/search"), {
+      company_id: companyId,
+      per_page: 50
+    }, function (body) {
+      return body.jobs;
+    }).then(function (items) {
+      if (!cancelled) setRoles({
+        state: 'ready',
+        items: items
       });
-      navigate('/companies');
-      setShowFeedback(false);
+    })["catch"](function () {
+      if (!cancelled) setRoles({
+        state: 'error',
+        items: []
+      });
+    });
+    return function () {
+      cancelled = true;
+    };
+  }, [companyId]);
+  var summary = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(function () {
+    return ratingSummary(reviews);
+  }, [reviews]);
+  var contact = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(function () {
+    return contactDetails(company === null || company === void 0 ? void 0 : company.contact_information);
+  }, [company]);
+  if (!company) {
+    return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+      className: "scp-page",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("style", {
+        children: PAGE_CSS
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        className: "scp-missing",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+          className: "scp-missing-icon",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(BuildingIcon, {})
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h1", {
+          children: "We couldn\u2019t find that company"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+          children: "This page is opened from the companies list, so a refresh or a direct link can\u2019t load the company on its own. Go back to the list and open the company again."
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_4__.Link, {
+          to: "/companies",
+          className: "scp-btn scp-btn-primary",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(ChevronLeftIcon, {}), " Back to companies"]
+        })]
+      })]
     });
   }
-  var checkFeedback = function checkFeedback() {
-    var _location$state;
-    return location === null || location === void 0 || (_location$state = location.state) === null || _location$state === void 0 || (_location$state = _location$state.company) === null || _location$state === void 0 || (_location$state = _location$state.feedback) === null || _location$state === void 0 ? void 0 : _location$state.map(function (review) {
-      return review.name;
+  var hasReviewed = Boolean(viewerName) && reviews.some(function (review) {
+    return review.name === viewerName;
+  });
+  var canReview = Boolean(viewerName) && !hasReviewed;
+  var website = websiteHref(company.website);
+  var industry = industryLabel(company.industry);
+  var description = typeof company.description === 'string' ? company.description : '';
+  var employees = company.total_employees != null && company.total_employees !== '' ? company.total_employees : null;
+  var visibleRoles = roles.items.slice(0, ROLES_SHOWN);
+  var hiddenRoles = roles.items.length - visibleRoles.length;
+  var goBack = function goBack() {
+    var _window$history$state, _window$history$state2;
+    if (((_window$history$state = (_window$history$state2 = window.history.state) === null || _window$history$state2 === void 0 ? void 0 : _window$history$state2.idx) !== null && _window$history$state !== void 0 ? _window$history$state : 0) > 0) navigate(-1);else navigate('/companies');
+  };
+  var openForm = function openForm() {
+    setFormError('');
+    setShowForm(true);
+  };
+  var cancelForm = function cancelForm() {
+    setShowForm(false);
+    setMyRating(0);
+    setComment('');
+    setFormError('');
+  };
+  var submitReview = function submitReview(event) {
+    var _company$id;
+    event.preventDefault();
+    if (submitting) return;
+    var text = comment.trim();
+    if (myRating < 1) {
+      setFormError('Please choose a star rating before posting your review.');
+      return;
+    }
+    if (!text) {
+      setFormError('Please write a few words about your experience.');
+      return;
+    }
+    setFormError('');
+    setSubmitting(true);
+    var review = {
+      rating: myRating,
+      comment: text,
+      name: viewerName,
+      created_at: new Date().toISOString()
+    };
+    var formData = new FormData();
+    formData.append('feedback', JSON.stringify(review));
+    formData.append('_method', 'put');
+    _services_apiClient__WEBPACK_IMPORTED_MODULE_1__["default"].post("".concat(API_ROOT, "/company/add-review/").concat((_company$id = company.id) !== null && _company$id !== void 0 ? _company$id : id), formData).then(function () {
+      setReviews(function (previous) {
+        return normalizeReviews([].concat(_toConsumableArray(previous), [review]));
+      });
+      setToast({
+        type: 'success',
+        text: 'Thanks! Your review has been posted.'
+      });
+      cancelForm();
+    })["catch"](function () {
+      setToast({
+        type: 'error',
+        text: 'We couldn’t post your review. Please try again in a moment.'
+      });
+    })["finally"](function () {
+      return setSubmitting(false);
     });
   };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-    className: "my-4",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("section", {
+    className: "scp-page",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("style", {
+      children: PAGE_CSS
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("button", {
+      type: "button",
+      className: "scp-back",
+      onClick: goBack,
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(ChevronLeftIcon, {}), " Back to companies"]
+    }), toast && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+      className: "scp-alert ".concat(toast.type === 'error' ? 'is-error' : ''),
+      role: toast.type === 'error' ? 'alert' : 'status',
+      children: [toast.type === 'error' ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(AlertIcon, {}) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(CheckCircleIcon, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+        className: "scp-alert-text",
+        children: toast.text
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+        type: "button",
+        className: "scp-alert-close",
+        "aria-label": "Dismiss",
+        onClick: function onClick() {
+          return setToast(null);
+        },
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(DismissIcon, {})
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("section", {
+      className: "scp-hero",
+      "aria-labelledby": "scp-company-name",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        className: "scp-hero-main",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-          className: "d-flex",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h3", {
-            className: "text-two",
-            children: (_location$state2 = location.state) === null || _location$state2 === void 0 ? void 0 : _location$state2.company.title
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-            className: "gorgeous-sm-img",
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("img", {
-              src: '/uploads/images/' + ((_location$state3 = location.state) === null || _location$state3 === void 0 ? void 0 : _location$state3.company.logo),
-              className: "w-100"
-            })
+          className: "scp-hero-head",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+            className: "scp-logo",
+            "aria-hidden": "true",
+            children: company.logo && !logoFailed ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("img", {
+              src: "/uploads/images/".concat(company.logo),
+              alt: "",
+              onError: function onError() {
+                return setLogoFailed(true);
+              }
+            }) : (company.title || '?').charAt(0).toUpperCase()
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "scp-hero-title",
+            children: [industry && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+              className: "scp-industry",
+              children: industry
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h1", {
+              id: "scp-company-name",
+              className: "scp-title",
+              children: company.title
+            }), summary ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+              className: "scp-hero-rating",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(Stars, {
+                value: summary.average,
+                size: 15
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
+                children: summary.average.toFixed(1)
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("span", {
+                children: ["\xB7 ", summary.count, " ", summary.count === 1 ? 'review' : 'reviews']
+              })]
+            }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+              className: "scp-hero-rating is-empty",
+              children: "No reviews yet"
+            })]
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-          className: "gorgeous-company-info",
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h2", {
+          className: "scp-section-label",
+          children: "Who we are"
+        }), description ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "scp-desc",
+          dangerouslySetInnerHTML: {
+            __html: description
+          }
+        }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+          className: "scp-desc-empty",
+          children: "This company has not added a description yet."
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        className: "scp-facts",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(FactTile, {
+          icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(UsersIcon, {
+            size: 18
+          }),
+          label: "Total employees",
+          children: employees != null ? employees : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "scp-muted",
+            children: "Not specified"
+          })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(FactTile, {
+          icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(MapPinIcon, {
+            size: 18
+          }),
+          label: "Location",
+          children: company.locations ? company.locations : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "scp-muted",
+            children: "Not specified"
+          })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(FactTile, {
+          icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(BriefcaseIcon, {
+            size: 18
+          }),
+          label: "Industry",
+          children: industry ? industry : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "scp-muted",
+            children: "Not specified"
+          })
+        }), roles.state !== 'error' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(FactTile, {
+          icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(BuildingIcon, {
+            size: 18
+          }),
+          label: "Open roles",
+          children: roles.state === 'ready' ? roles.items.length > 0 ? "".concat(roles.items.length, " open ").concat(roles.items.length === 1 ? 'role' : 'roles') : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "scp-muted",
+            children: "None right now"
+          }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "scp-skel",
+            "aria-label": "Loading open roles"
+          })
+        }), website && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(FactTile, {
+          full: true,
+          icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(GlobeIcon, {
+            size: 18
+          }),
+          label: "Website",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("a", {
+            href: website,
+            target: "_blank",
+            rel: "noopener noreferrer",
+            children: websiteLabel(company.website)
+          })
+        }), contact.email && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(FactTile, {
+          full: true,
+          icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(MailIcon, {
+            size: 18
+          }),
+          label: "Contact email",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("a", {
+            href: "mailto:".concat(contact.email),
+            children: contact.email
+          })
+        }), contact.phone && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(FactTile, {
+          full: true,
+          icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(PhoneIcon, {
+            size: 18
+          }),
+          label: "Phone",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("a", {
+            href: "tel:".concat(phoneHref(contact.phone)),
+            children: contact.phone
+          })
+        })]
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+      className: "scp-panels",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("section", {
+        className: "scp-panel",
+        "aria-labelledby": "scp-feedback-title",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+          className: "scp-panel-head",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h2", {
+            id: "scp-feedback-title",
+            children: "Feedback"
+          }), canReview && !showForm && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("button", {
+            type: "button",
+            className: "scp-btn scp-btn-primary scp-btn-sm",
+            onClick: openForm,
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(PlusIcon, {}), " Write a review"]
+          })]
+        }), !viewerName && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+          className: "scp-reviewed",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(AlertIcon, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            children: "Sign in to rate this company and share your experience."
+          })]
+        }), hasReviewed && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+          className: "scp-reviewed",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(CheckCircleIcon, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("span", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("strong", {
+              children: ["Thanks, ", firstNameOf(viewerName), "!"]
+            }), " You\u2019ve already reviewed", ' ', company.title, ". Your review is in the Reviews panel."]
+          })]
+        }), canReview && !showForm && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+          className: "scp-prompt",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "scp-prompt-icon",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(ChatIcon, {
+              size: 26
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h3", {
+            children: "Share your experience"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("p", {
+            children: ["Worked with ", company.title, "? Rate the company and tell others what to expect. Reviews are checked by the company, so keep them fair and accurate."]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("button", {
+            type: "button",
+            className: "scp-btn scp-btn-primary",
+            onClick: openForm,
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(PlusIcon, {}), " Write a review"]
+          })]
+        }), canReview && showForm && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("form", {
+          className: "scp-form",
+          onSubmit: submitReview,
+          noValidate: true,
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-            className: "gorgeous-company-dw",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
-              children: "Who we are"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-              className: "mt-2",
-              dangerouslySetInnerHTML: {
-                __html: (_location$state4 = location.state) === null || _location$state4 === void 0 ? void 0 : _location$state4.company.description
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+              className: "scp-form-label",
+              id: "scp-rating-label",
+              children: "Your rating"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(StarPicker, {
+              value: myRating,
+              disabled: submitting,
+              onChange: function onChange(value) {
+                setMyRating(value);
+                if (formError) setFormError('');
               }
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-            className: "gorgeous-company-info-w",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-              className: "gorgeous-lg-img",
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("img", {
-                src: '/uploads/images/' + ((_location$state5 = location.state) === null || _location$state5 === void 0 ? void 0 : _location$state5.company.logo),
-                className: "w-100"
-              })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-              className: "w-100",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-                className: "mb-2",
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
-                  children: "Total Employees: "
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
-                  children: location === null || location === void 0 ? void 0 : location.state.company.total_employees
-                })]
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-                className: "mb-2",
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
-                  children: "Location: "
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
-                  children: location === null || location === void 0 ? void 0 : location.state.company.locations
-                })]
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-                className: "mb-2",
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
-                  children: "Webiste: "
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
-                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("a", {
-                    className: "bj-text-secondary",
-                    href: location === null || location === void 0 ? void 0 : location.state.company.website,
-                    target: "_blank",
-                    children: location === null || location === void 0 ? void 0 : location.state.company.website
-                  })
-                })]
-              })]
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
+              className: "scp-form-label",
+              htmlFor: "scp-comment",
+              children: "Your review"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("textarea", {
+              id: "scp-comment",
+              className: "scp-textarea",
+              rows: 5,
+              maxLength: COMMENT_MAX_LENGTH,
+              placeholder: "What is it like to work with this company? Share the highlights and anything others should know.",
+              value: comment,
+              disabled: submitting,
+              onChange: function onChange(event) {
+                setComment(event.target.value);
+                if (formError) setFormError('');
+              }
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("span", {
+              className: "scp-counter",
+              children: [comment.length, "/", COMMENT_MAX_LENGTH]
             })]
-          })]
-        })]
-      })
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-      className: "d-flex align-items-center justify-content-center",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-        className: "bj-w-40 bg-3"
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h4", {
-        className: "bj-w-40 text-center",
-        children: "Reviews"
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-        className: "bj-w-40 bg-3"
-      })]
-    }), !((_checkFeedback = checkFeedback()) !== null && _checkFeedback !== void 0 && _checkFeedback.includes((_location$state6 = location.state) === null || _location$state6 === void 0 ? void 0 : _location$state6.user.name)) ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
-      children: !showFeedback ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-          className: "d-flex justify-content-between mb-3",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h4", {
-            children: "Feedback"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
-            className: "btn bj-btn-secondary text-prime",
-            onClick: function onClick() {
-              setShowFeedback(true);
-            },
-            children: "Add Feedback"
-          })]
-        }), !(location !== null && location !== void 0 && location.state.company.feedback) ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-          className: "mb-3 text-center",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
-              children: "No feedback yet!"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
-              children: "Be the first one to add a feedback by clicking the button below"
-            })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-            className: "gorgeous-mt-8",
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("svg", {
-              className: "gorgeous-empty-record",
-              fill: "#000000",
-              version: "1.1",
-              id: "Capa_1",
-              xmlns: "http://www.w3.org/2000/svg",
-              xmlnsXlink: "http://www.w3.org/1999/xlink",
-              viewBox: "0 0 59.227 59.227",
-              xmlSpace: "preserve",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("g", {
-                id: "SVGRepo_bgCarrier",
-                strokeWidth: "0"
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("g", {
-                id: "SVGRepo_tracerCarrier",
-                strokeLinecap: "round",
-                strokeLinejoin: "round"
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("g", {
-                id: "SVGRepo_iconCarrier",
-                children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("g", {
-                  children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("g", {
-                    children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
-                      d: "M51.586,10.029c-0.333-0.475-0.897-0.689-1.449-0.607c-0.021-0.005-0.042-0.014-0.063-0.017L27.469,6.087 c-0.247-0.037-0.499-0.01-0.734,0.076L8.63,12.799c-0.008,0.003-0.015,0.008-0.023,0.011c-0.019,0.008-0.037,0.02-0.057,0.027 c-0.099,0.044-0.191,0.096-0.276,0.157c-0.026,0.019-0.051,0.038-0.077,0.059c-0.093,0.076-0.178,0.159-0.249,0.254 c-0.004,0.006-0.01,0.009-0.014,0.015L0.289,23.78c-0.293,0.401-0.369,0.923-0.202,1.391c0.167,0.469,0.556,0.823,1.038,0.947 l6.634,1.713v16.401c0,0.659,0.431,1.242,1.062,1.435l24.29,7.422c0.008,0.004,0.017,0.001,0.025,0.005 c0.13,0.036,0.266,0.059,0.402,0.06c0.003,0,0.007,0.002,0.011,0.002l0,0h0.001c0.143,0,0.283-0.026,0.423-0.067 c0.044-0.014,0.085-0.033,0.13-0.052c0.059-0.022,0.117-0.038,0.175-0.068l17.43-9.673c0.477-0.265,0.772-0.767,0.772-1.312 V25.586l5.896-2.83c0.397-0.19,0.69-0.547,0.802-0.973c0.111-0.427,0.03-0.88-0.223-1.241L51.586,10.029z M27.41,9.111 l17.644,2.59L33.35,17.143l-18.534-3.415L27.41,9.111z M9.801,15.854l21.237,3.914l-6.242,9.364l-20.78-5.365L9.801,15.854z M10.759,43.122V28.605l14.318,3.697c0.125,0.031,0.25,0.048,0.375,0.048c0.493,0,0.965-0.244,1.248-0.668l5.349-8.023v25.968 L10.759,43.122z M49.479,41.1l-14.431,8.007V25.414l2.635,5.599c0.171,0.361,0.479,0.641,0.854,0.773 c0.163,0.06,0.333,0.087,0.502,0.087c0.223,0,0.444-0.05,0.649-0.146l9.789-4.698L49.479,41.1L49.479,41.1z M39.755,28.368 l-4.207-8.938L49.85,12.78l5.634,8.037L39.755,28.368z"
-                    }), " "]
-                  }), " "]
-                }), " "]
-              })]
-            })
-          })]
-        }) : '']
-      }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-          className: "d-flex justify-content-between",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
-              children: "Your Feedback"
-            })
+          }), formError && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+            className: "scp-error-text",
+            role: "alert",
+            children: formError
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-            style: {
-              cursor: 'pointer'
-            },
-            className: "text-center",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
-              onClick: function onClick() {
-                setRating(true);
-                setFeedback(_objectSpread(_objectSpread({}, feedback), {}, {
-                  rating: 1
-                }));
-              },
-              style: {
-                color: 'blue'
-              },
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("svg", {
-                version: "1.0",
-                id: "Layer_1",
-                width: "16",
-                height: "16",
-                xmlns: "http://www.w3.org/2000/svg",
-                xmlnsXlink: "http://www.w3.org/1999/xlink",
-                viewBox: "0 0 64 64",
-                enableBackground: "new 0 0 64 64",
-                xmlSpace: "preserve",
-                fill: "#000000",
-                stroke: "#238a85",
-                strokeWidth: "1.6",
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("g", {
-                  id: "SVGRepo_bgCarrier",
-                  strokeWidth: "0"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("g", {
-                  id: "SVGRepo_tracerCarrier",
-                  strokeLinecap: "round",
-                  strokeLinejoin: "round"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("g", {
-                  id: "SVGRepo_iconCarrier",
-                  children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("g", {
-                    children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
-                      fill: "#394240",
-                      d: "M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478 M31.998,0 c-0.775,0-1.48,0.448-1.811,1.15l-8.815,18.778L1.698,22.935c-0.741,0.113-1.356,0.632-1.595,1.343 c-0.238,0.71-0.059,1.494,0.465,2.031l14.294,14.657L11.484,61.67c-0.124,0.756,0.195,1.517,0.822,1.957 c0.344,0.243,0.747,0.366,1.151,0.366c0.332,0,0.666-0.084,0.968-0.25l17.572-9.719l17.572,9.719 c0.302,0.166,0.636,0.25,0.968,0.25c0.404,0,0.808-0.123,1.151-0.366c0.627-0.44,0.946-1.201,0.822-1.957l-3.378-20.704 l14.294-14.657c0.523-0.537,0.703-1.321,0.465-2.031c-0.238-0.711-0.854-1.229-1.595-1.343l-19.674-3.006L33.809,1.15 C33.479,0.448,32.773,0,31.998,0L31.998,0z"
-                    }), " ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
-                      fill: feedback.rating >= 1 ? '#238a85' : '#fff',
-                      d: "M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478"
-                    }), " "]
-                  }), " "]
-                })]
-              })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
-              onClick: function onClick() {
-                setRating(true);
-                setFeedback(_objectSpread(_objectSpread({}, feedback), {}, {
-                  rating: 2
-                }));
-              },
-              style: {
-                color: 'blue'
-              },
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("svg", {
-                version: "1.0",
-                id: "Layer_1",
-                width: "16",
-                height: "16",
-                xmlns: "http://www.w3.org/2000/svg",
-                xmlnsXlink: "http://www.w3.org/1999/xlink",
-                viewBox: "0 0 64 64",
-                enableBackground: "new 0 0 64 64",
-                xmlSpace: "preserve",
-                fill: "#000000",
-                stroke: "#238a85",
-                strokeWidth: "1.6",
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("g", {
-                  id: "SVGRepo_bgCarrier",
-                  strokeWidth: "0"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("g", {
-                  id: "SVGRepo_tracerCarrier",
-                  strokeLinecap: "round",
-                  strokeLinejoin: "round"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("g", {
-                  id: "SVGRepo_iconCarrier",
-                  children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("g", {
-                    children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
-                      fill: "#394240",
-                      d: "M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478 M31.998,0 c-0.775,0-1.48,0.448-1.811,1.15l-8.815,18.778L1.698,22.935c-0.741,0.113-1.356,0.632-1.595,1.343 c-0.238,0.71-0.059,1.494,0.465,2.031l14.294,14.657L11.484,61.67c-0.124,0.756,0.195,1.517,0.822,1.957 c0.344,0.243,0.747,0.366,1.151,0.366c0.332,0,0.666-0.084,0.968-0.25l17.572-9.719l17.572,9.719 c0.302,0.166,0.636,0.25,0.968,0.25c0.404,0,0.808-0.123,1.151-0.366c0.627-0.44,0.946-1.201,0.822-1.957l-3.378-20.704 l14.294-14.657c0.523-0.537,0.703-1.321,0.465-2.031c-0.238-0.711-0.854-1.229-1.595-1.343l-19.674-3.006L33.809,1.15 C33.479,0.448,32.773,0,31.998,0L31.998,0z"
-                    }), " ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
-                      fill: feedback.rating >= 2 ? '#238a85' : '#fff',
-                      d: "M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478"
-                    }), " "]
-                  }), " "]
-                })]
-              })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
-              onClick: function onClick() {
-                setRating(true);
-                setFeedback(_objectSpread(_objectSpread({}, feedback), {}, {
-                  rating: 3
-                }));
-              },
-              style: {
-                color: 'blue'
-              },
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("svg", {
-                version: "1.0",
-                id: "Layer_1",
-                width: "16",
-                height: "16",
-                xmlns: "http://www.w3.org/2000/svg",
-                xmlnsXlink: "http://www.w3.org/1999/xlink",
-                viewBox: "0 0 64 64",
-                enableBackground: "new 0 0 64 64",
-                xmlSpace: "preserve",
-                fill: "#000000",
-                stroke: "#238a85",
-                strokeWidth: "1.6",
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("g", {
-                  id: "SVGRepo_bgCarrier",
-                  strokeWidth: "0"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("g", {
-                  id: "SVGRepo_tracerCarrier",
-                  strokeLinecap: "round",
-                  strokeLinejoin: "round"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("g", {
-                  id: "SVGRepo_iconCarrier",
-                  children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("g", {
-                    children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
-                      fill: "#394240",
-                      d: "M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478 M31.998,0 c-0.775,0-1.48,0.448-1.811,1.15l-8.815,18.778L1.698,22.935c-0.741,0.113-1.356,0.632-1.595,1.343 c-0.238,0.71-0.059,1.494,0.465,2.031l14.294,14.657L11.484,61.67c-0.124,0.756,0.195,1.517,0.822,1.957 c0.344,0.243,0.747,0.366,1.151,0.366c0.332,0,0.666-0.084,0.968-0.25l17.572-9.719l17.572,9.719 c0.302,0.166,0.636,0.25,0.968,0.25c0.404,0,0.808-0.123,1.151-0.366c0.627-0.44,0.946-1.201,0.822-1.957l-3.378-20.704 l14.294-14.657c0.523-0.537,0.703-1.321,0.465-2.031c-0.238-0.711-0.854-1.229-1.595-1.343l-19.674-3.006L33.809,1.15 C33.479,0.448,32.773,0,31.998,0L31.998,0z"
-                    }), " ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
-                      fill: feedback.rating >= 3 ? '#238a85' : '#fff',
-                      d: "M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478"
-                    }), " "]
-                  }), " "]
-                })]
-              })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
-              onClick: function onClick() {
-                setRating(true);
-                setFeedback(_objectSpread(_objectSpread({}, feedback), {}, {
-                  rating: 4
-                }));
-              },
-              style: {
-                color: 'blue'
-              },
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("svg", {
-                version: "1.0",
-                id: "Layer_1",
-                width: "16",
-                height: "16",
-                xmlns: "http://www.w3.org/2000/svg",
-                xmlnsXlink: "http://www.w3.org/1999/xlink",
-                viewBox: "0 0 64 64",
-                enableBackground: "new 0 0 64 64",
-                xmlSpace: "preserve",
-                fill: "#000000",
-                stroke: "#238a85",
-                strokeWidth: "1.6",
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("g", {
-                  id: "SVGRepo_bgCarrier",
-                  strokeWidth: "0"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("g", {
-                  id: "SVGRepo_tracerCarrier",
-                  strokeLinecap: "round",
-                  strokeLinejoin: "round"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("g", {
-                  id: "SVGRepo_iconCarrier",
-                  children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("g", {
-                    children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
-                      fill: "#394240",
-                      d: "M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478 M31.998,0 c-0.775,0-1.48,0.448-1.811,1.15l-8.815,18.778L1.698,22.935c-0.741,0.113-1.356,0.632-1.595,1.343 c-0.238,0.71-0.059,1.494,0.465,2.031l14.294,14.657L11.484,61.67c-0.124,0.756,0.195,1.517,0.822,1.957 c0.344,0.243,0.747,0.366,1.151,0.366c0.332,0,0.666-0.084,0.968-0.25l17.572-9.719l17.572,9.719 c0.302,0.166,0.636,0.25,0.968,0.25c0.404,0,0.808-0.123,1.151-0.366c0.627-0.44,0.946-1.201,0.822-1.957l-3.378-20.704 l14.294-14.657c0.523-0.537,0.703-1.321,0.465-2.031c-0.238-0.711-0.854-1.229-1.595-1.343l-19.674-3.006L33.809,1.15 C33.479,0.448,32.773,0,31.998,0L31.998,0z"
-                    }), " ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
-                      fill: feedback.rating >= 4 ? '#238a85' : '#fff',
-                      d: "M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478"
-                    }), " "]
-                  }), " "]
-                })]
-              })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
-              onClick: function onClick() {
-                setRating(true);
-                setFeedback(_objectSpread(_objectSpread({}, feedback), {}, {
-                  rating: 5
-                }));
-              },
-              style: {
-                color: 'blue'
-              },
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("svg", {
-                version: "1.0",
-                id: "Layer_1",
-                width: "16",
-                height: "16",
-                xmlns: "http://www.w3.org/2000/svg",
-                xmlnsXlink: "http://www.w3.org/1999/xlink",
-                viewBox: "0 0 64 64",
-                enableBackground: "new 0 0 64 64",
-                xmlSpace: "preserve",
-                fill: "#000000",
-                stroke: "#238a85",
-                strokeWidth: "1.6",
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("g", {
-                  id: "SVGRepo_bgCarrier",
-                  strokeWidth: "0"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("g", {
-                  id: "SVGRepo_tracerCarrier",
-                  strokeLinecap: "round",
-                  strokeLinejoin: "round"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("g", {
-                  id: "SVGRepo_iconCarrier",
-                  children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("g", {
-                    children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
-                      fill: "#394240",
-                      d: "M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478 M31.998,0 c-0.775,0-1.48,0.448-1.811,1.15l-8.815,18.778L1.698,22.935c-0.741,0.113-1.356,0.632-1.595,1.343 c-0.238,0.71-0.059,1.494,0.465,2.031l14.294,14.657L11.484,61.67c-0.124,0.756,0.195,1.517,0.822,1.957 c0.344,0.243,0.747,0.366,1.151,0.366c0.332,0,0.666-0.084,0.968-0.25l17.572-9.719l17.572,9.719 c0.302,0.166,0.636,0.25,0.968,0.25c0.404,0,0.808-0.123,1.151-0.366c0.627-0.44,0.946-1.201,0.822-1.957l-3.378-20.704 l14.294-14.657c0.523-0.537,0.703-1.321,0.465-2.031c-0.238-0.711-0.854-1.229-1.595-1.343l-19.674-3.006L33.809,1.15 C33.479,0.448,32.773,0,31.998,0L31.998,0z"
-                    }), " ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
-                      fill: feedback.rating >= 5 ? '#238a85' : '#fff',
-                      d: "M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478"
-                    }), " "]
-                  }), " "]
-                })]
-              })
+            className: "scp-form-actions",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+              type: "submit",
+              className: "scp-btn scp-btn-primary",
+              disabled: submitting,
+              children: submitting ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                  className: "scp-spinner",
+                  "aria-hidden": "true"
+                }), " Posting\u2026"]
+              }) : 'Post review'
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+              type: "button",
+              className: "scp-btn scp-btn-ghost",
+              onClick: cancelForm,
+              disabled: submitting,
+              children: "Cancel"
             })]
           })]
-        }), !rating ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
-          className: "text-danger text-end",
-          children: "Please add rating too"
-        }) : '', /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("textarea", {
-          type: "text",
-          name: "title",
-          rows: "3",
-          className: "bj-input bg-one",
-          onChange: function onChange(e) {
-            var _location$state7;
-            setFeedback(_objectSpread(_objectSpread({}, feedback), {}, {
-              comment: e.target.value,
-              name: (_location$state7 = location.state) === null || _location$state7 === void 0 ? void 0 : _location$state7.user.name,
-              created_at: new Date()
-            }));
-          },
-          defaultValue: feedback.comment
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-          className: "text-end mb-3",
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
-            className: "btn bj-btn-secondary text-prime",
-            onClick: function onClick() {
-              var _location$state8;
-              addReview(location === null || location === void 0 || (_location$state8 = location.state) === null || _location$state8 === void 0 || (_location$state8 = _location$state8.company) === null || _location$state8 === void 0 ? void 0 : _location$state8.id);
-            },
-            children: "Add Feedback"
-          })
         })]
-      })
-    }) : '', location !== null && location !== void 0 && location.state.company.feedback ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("section", {
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h3", {
-        className: "text-two",
-        children: "Feedback"
-      }), location === null || location === void 0 || (_location$state9 = location.state) === null || _location$state9 === void 0 || (_location$state9 = _location$state9.company.feedback) === null || _location$state9 === void 0 ? void 0 : _location$state9.map(function (_feedback, index) {
-        var _Date;
-        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-          className: "bj-font-cursive bj-border-prime bj-radius-10 my-4 p-4",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-            className: "d-grid bj-col-3 justify-content-between",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
-              className: "",
-              children: _feedback.name
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-              className: "",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("svg", {
-                version: "1.0",
-                id: "Layer_1",
-                width: "16",
-                height: "16",
-                xmlns: "http://www.w3.org/2000/svg",
-                xmlnsXlink: "http://www.w3.org/1999/xlink",
-                viewBox: "0 0 64 64",
-                enableBackground: "new 0 0 64 64",
-                xmlSpace: "preserve",
-                fill: "#000000",
-                stroke: "#238a85",
-                strokeWidth: "1.6",
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("g", {
-                  id: "SVGRepo_bgCarrier",
-                  strokeWidth: "0"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("g", {
-                  id: "SVGRepo_tracerCarrier",
-                  strokeLinecap: "round",
-                  strokeLinejoin: "round"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("g", {
-                  id: "SVGRepo_iconCarrier",
-                  children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("g", {
-                    children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
-                      fill: "#394240",
-                      d: "M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478 M31.998,0 c-0.775,0-1.48,0.448-1.811,1.15l-8.815,18.778L1.698,22.935c-0.741,0.113-1.356,0.632-1.595,1.343 c-0.238,0.71-0.059,1.494,0.465,2.031l14.294,14.657L11.484,61.67c-0.124,0.756,0.195,1.517,0.822,1.957 c0.344,0.243,0.747,0.366,1.151,0.366c0.332,0,0.666-0.084,0.968-0.25l17.572-9.719l17.572,9.719 c0.302,0.166,0.636,0.25,0.968,0.25c0.404,0,0.808-0.123,1.151-0.366c0.627-0.44,0.946-1.201,0.822-1.957l-3.378-20.704 l14.294-14.657c0.523-0.537,0.703-1.321,0.465-2.031c-0.238-0.711-0.854-1.229-1.595-1.343l-19.674-3.006L33.809,1.15 C33.479,0.448,32.773,0,31.998,0L31.998,0z"
-                    }), " ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
-                      fill: (_feedback === null || _feedback === void 0 ? void 0 : _feedback.rating) > 0 ? '#238a85' : '#fff',
-                      d: "M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478"
-                    }), " "]
-                  }), " "]
-                })]
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("svg", {
-                version: "1.0",
-                id: "Layer_1",
-                width: "16",
-                height: "16",
-                xmlns: "http://www.w3.org/2000/svg",
-                xmlnsXlink: "http://www.w3.org/1999/xlink",
-                viewBox: "0 0 64 64",
-                enableBackground: "new 0 0 64 64",
-                xmlSpace: "preserve",
-                fill: "#000000",
-                stroke: "#238a85",
-                strokeWidth: "1.6",
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("g", {
-                  id: "SVGRepo_bgCarrier",
-                  strokeWidth: "0"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("g", {
-                  id: "SVGRepo_tracerCarrier",
-                  strokeLinecap: "round",
-                  strokeLinejoin: "round"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("g", {
-                  id: "SVGRepo_iconCarrier",
-                  children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("g", {
-                    children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
-                      fill: "#394240",
-                      d: "M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478 M31.998,0 c-0.775,0-1.48,0.448-1.811,1.15l-8.815,18.778L1.698,22.935c-0.741,0.113-1.356,0.632-1.595,1.343 c-0.238,0.71-0.059,1.494,0.465,2.031l14.294,14.657L11.484,61.67c-0.124,0.756,0.195,1.517,0.822,1.957 c0.344,0.243,0.747,0.366,1.151,0.366c0.332,0,0.666-0.084,0.968-0.25l17.572-9.719l17.572,9.719 c0.302,0.166,0.636,0.25,0.968,0.25c0.404,0,0.808-0.123,1.151-0.366c0.627-0.44,0.946-1.201,0.822-1.957l-3.378-20.704 l14.294-14.657c0.523-0.537,0.703-1.321,0.465-2.031c-0.238-0.711-0.854-1.229-1.595-1.343l-19.674-3.006L33.809,1.15 C33.479,0.448,32.773,0,31.998,0L31.998,0z"
-                    }), " ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
-                      fill: (_feedback === null || _feedback === void 0 ? void 0 : _feedback.rating) > 1 ? '#238a85' : '#fff',
-                      d: "M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478"
-                    }), " "]
-                  }), " "]
-                })]
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("svg", {
-                version: "1.0",
-                id: "Layer_1",
-                width: "16",
-                height: "16",
-                xmlns: "http://www.w3.org/2000/svg",
-                xmlnsXlink: "http://www.w3.org/1999/xlink",
-                viewBox: "0 0 64 64",
-                enableBackground: "new 0 0 64 64",
-                xmlSpace: "preserve",
-                fill: "#000000",
-                stroke: "#238a85",
-                strokeWidth: "1.6",
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("g", {
-                  id: "SVGRepo_bgCarrier",
-                  strokeWidth: "0"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("g", {
-                  id: "SVGRepo_tracerCarrier",
-                  strokeLinecap: "round",
-                  strokeLinejoin: "round"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("g", {
-                  id: "SVGRepo_iconCarrier",
-                  children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("g", {
-                    children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
-                      fill: "#394240",
-                      d: "M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478 M31.998,0 c-0.775,0-1.48,0.448-1.811,1.15l-8.815,18.778L1.698,22.935c-0.741,0.113-1.356,0.632-1.595,1.343 c-0.238,0.71-0.059,1.494,0.465,2.031l14.294,14.657L11.484,61.67c-0.124,0.756,0.195,1.517,0.822,1.957 c0.344,0.243,0.747,0.366,1.151,0.366c0.332,0,0.666-0.084,0.968-0.25l17.572-9.719l17.572,9.719 c0.302,0.166,0.636,0.25,0.968,0.25c0.404,0,0.808-0.123,1.151-0.366c0.627-0.44,0.946-1.201,0.822-1.957l-3.378-20.704 l14.294-14.657c0.523-0.537,0.703-1.321,0.465-2.031c-0.238-0.711-0.854-1.229-1.595-1.343l-19.674-3.006L33.809,1.15 C33.479,0.448,32.773,0,31.998,0L31.998,0z"
-                    }), " ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
-                      fill: (_feedback === null || _feedback === void 0 ? void 0 : _feedback.rating) > 2 ? '#238a85' : '#fff',
-                      d: "M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478"
-                    }), " "]
-                  }), " "]
-                })]
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("svg", {
-                version: "1.0",
-                id: "Layer_1",
-                width: "16",
-                height: "16",
-                xmlns: "http://www.w3.org/2000/svg",
-                xmlnsXlink: "http://www.w3.org/1999/xlink",
-                viewBox: "0 0 64 64",
-                enableBackground: "new 0 0 64 64",
-                xmlSpace: "preserve",
-                fill: "#000000",
-                stroke: "#238a85",
-                strokeWidth: "1.6",
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("g", {
-                  id: "SVGRepo_bgCarrier",
-                  strokeWidth: "0"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("g", {
-                  id: "SVGRepo_tracerCarrier",
-                  strokeLinecap: "round",
-                  strokeLinejoin: "round"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("g", {
-                  id: "SVGRepo_iconCarrier",
-                  children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("g", {
-                    children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
-                      fill: "#394240",
-                      d: "M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478 M31.998,0 c-0.775,0-1.48,0.448-1.811,1.15l-8.815,18.778L1.698,22.935c-0.741,0.113-1.356,0.632-1.595,1.343 c-0.238,0.71-0.059,1.494,0.465,2.031l14.294,14.657L11.484,61.67c-0.124,0.756,0.195,1.517,0.822,1.957 c0.344,0.243,0.747,0.366,1.151,0.366c0.332,0,0.666-0.084,0.968-0.25l17.572-9.719l17.572,9.719 c0.302,0.166,0.636,0.25,0.968,0.25c0.404,0,0.808-0.123,1.151-0.366c0.627-0.44,0.946-1.201,0.822-1.957l-3.378-20.704 l14.294-14.657c0.523-0.537,0.703-1.321,0.465-2.031c-0.238-0.711-0.854-1.229-1.595-1.343l-19.674-3.006L33.809,1.15 C33.479,0.448,32.773,0,31.998,0L31.998,0z"
-                    }), " ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
-                      fill: (_feedback === null || _feedback === void 0 ? void 0 : _feedback.rating) > 3 ? '#238a85' : '#fff',
-                      d: "M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478"
-                    }), " "]
-                  }), " "]
-                })]
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("svg", {
-                version: "1.0",
-                id: "Layer_1",
-                width: "16",
-                height: "16",
-                xmlns: "http://www.w3.org/2000/svg",
-                xmlnsXlink: "http://www.w3.org/1999/xlink",
-                viewBox: "0 0 64 64",
-                enableBackground: "new 0 0 64 64",
-                xmlSpace: "preserve",
-                fill: "#000000",
-                stroke: "#238a85",
-                strokeWidth: "1.6",
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("g", {
-                  id: "SVGRepo_bgCarrier",
-                  strokeWidth: "0"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("g", {
-                  id: "SVGRepo_tracerCarrier",
-                  strokeLinecap: "round",
-                  strokeLinejoin: "round"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("g", {
-                  id: "SVGRepo_iconCarrier",
-                  children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("g", {
-                    children: [" ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
-                      fill: "#394240",
-                      d: "M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478 M31.998,0 c-0.775,0-1.48,0.448-1.811,1.15l-8.815,18.778L1.698,22.935c-0.741,0.113-1.356,0.632-1.595,1.343 c-0.238,0.71-0.059,1.494,0.465,2.031l14.294,14.657L11.484,61.67c-0.124,0.756,0.195,1.517,0.822,1.957 c0.344,0.243,0.747,0.366,1.151,0.366c0.332,0,0.666-0.084,0.968-0.25l17.572-9.719l17.572,9.719 c0.302,0.166,0.636,0.25,0.968,0.25c0.404,0,0.808-0.123,1.151-0.366c0.627-0.44,0.946-1.201,0.822-1.957l-3.378-20.704 l14.294-14.657c0.523-0.537,0.703-1.321,0.465-2.031c-0.238-0.711-0.854-1.229-1.595-1.343l-19.674-3.006L33.809,1.15 C33.479,0.448,32.773,0,31.998,0L31.998,0z"
-                    }), " ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
-                      fill: (_feedback === null || _feedback === void 0 ? void 0 : _feedback.rating) > 4 ? '#238a85' : '#fff',
-                      d: "M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478"
-                    }), " "]
-                  }), " "]
-                })]
-              })]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-              className: "",
-              children: (_Date = new Date(_feedback === null || _feedback === void 0 ? void 0 : _feedback.created_at)) === null || _Date === void 0 ? void 0 : _Date.toDateString()
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("section", {
+        className: "scp-panel",
+        "aria-labelledby": "scp-reviews-title",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "scp-panel-head",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("h2", {
+            id: "scp-reviews-title",
+            children: ["Reviews ", reviews.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+              className: "scp-count",
+              children: reviews.length
             })]
+          })
+        }), reviews.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+          className: "scp-empty",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "scp-empty-icon",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(ChatIcon, {
+              size: 26
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h3", {
+            children: "No reviews yet"
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
-            className: "my-2 bj-w-66",
-            children: _feedback.comment
+            children: "There are no reviews for this company yet. Be the first to share your experience."
           })]
-        }, _feedback.name);
+        }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(RatingSummary, {
+            reviews: reviews,
+            summary: summary
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("ul", {
+            className: "scp-reviews",
+            children: reviews.map(function (review) {
+              return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(ReviewItem, {
+                review: review,
+                mine: review.name === viewerName
+              }, review.key);
+            })
+          })]
+        })]
       })]
-    }) : '']
+    }), roles.state === 'ready' && roles.items.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("section", {
+      className: "scp-panel scp-roles",
+      "aria-labelledby": "scp-roles-title",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        className: "scp-panel-head",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("h2", {
+          id: "scp-roles-title",
+          children: ["Open roles ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "scp-count",
+            children: roles.items.length
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_4__.Link, {
+          to: JOB_BOARD_PATH,
+          className: "scp-btn scp-btn-outline scp-btn-sm",
+          children: ["Browse all jobs ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(ChevronRightIcon, {})]
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("ul", {
+        className: "scp-role-list",
+        children: visibleRoles.map(function (job) {
+          var _job$id;
+          return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(RoleRow, {
+            job: job
+          }, (_job$id = job.id) !== null && _job$id !== void 0 ? _job$id : job.title);
+        })
+      }), hiddenRoles > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("p", {
+        className: "scp-more",
+        children: ["+ ", hiddenRoles, " more open ", hiddenRoles === 1 ? 'role' : 'roles', " on the", ' ', /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_4__.Link, {
+          to: JOB_BOARD_PATH,
+          children: "job board"
+        })]
+      })]
+    })]
   });
-};
+}
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (SingleCompany);
-
-/**
-
-{
-				location?.state?.company.feedback ?
-
-				<section>
-					<h3 className="text-two">Feedback</h3>
-					{
-						location?.state?.company.feedback?.map((_feedback, index) => (
-							<div key={_feedback.name} className="bj-font-cursive bj-border-prime bj-radius-10 my-4 p-4">
-
-								<div className="d-grid bj-col-3 justify-content-between">
-									<strong className="">{_feedback.name}</strong>
-									<div className="">
-										<svg version="1.0" id="Layer_1" width="16" height="16" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" enableBackground="new 0 0 64 64" xmlSpace="preserve" fill="#000000" stroke="#238a85" strokeWidth="1.6"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <path fill="#394240" d="M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478 M31.998,0 c-0.775,0-1.48,0.448-1.811,1.15l-8.815,18.778L1.698,22.935c-0.741,0.113-1.356,0.632-1.595,1.343 c-0.238,0.71-0.059,1.494,0.465,2.031l14.294,14.657L11.484,61.67c-0.124,0.756,0.195,1.517,0.822,1.957 c0.344,0.243,0.747,0.366,1.151,0.366c0.332,0,0.666-0.084,0.968-0.25l17.572-9.719l17.572,9.719 c0.302,0.166,0.636,0.25,0.968,0.25c0.404,0,0.808-0.123,1.151-0.366c0.627-0.44,0.946-1.201,0.822-1.957l-3.378-20.704 l14.294-14.657c0.523-0.537,0.703-1.321,0.465-2.031c-0.238-0.711-0.854-1.229-1.595-1.343l-19.674-3.006L33.809,1.15 C33.479,0.448,32.773,0,31.998,0L31.998,0z"></path> <path fill={_feedback?.rating > 0 ? '#238a85' : '#fff'} d="M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478"></path> </g> </g></svg>
-										<svg version="1.0" id="Layer_1" width="16" height="16" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" enableBackground="new 0 0 64 64" xmlSpace="preserve" fill="#000000" stroke="#238a85" strokeWidth="1.6"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <path fill="#394240" d="M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478 M31.998,0 c-0.775,0-1.48,0.448-1.811,1.15l-8.815,18.778L1.698,22.935c-0.741,0.113-1.356,0.632-1.595,1.343 c-0.238,0.71-0.059,1.494,0.465,2.031l14.294,14.657L11.484,61.67c-0.124,0.756,0.195,1.517,0.822,1.957 c0.344,0.243,0.747,0.366,1.151,0.366c0.332,0,0.666-0.084,0.968-0.25l17.572-9.719l17.572,9.719 c0.302,0.166,0.636,0.25,0.968,0.25c0.404,0,0.808-0.123,1.151-0.366c0.627-0.44,0.946-1.201,0.822-1.957l-3.378-20.704 l14.294-14.657c0.523-0.537,0.703-1.321,0.465-2.031c-0.238-0.711-0.854-1.229-1.595-1.343l-19.674-3.006L33.809,1.15 C33.479,0.448,32.773,0,31.998,0L31.998,0z"></path> <path fill={_feedback?.rating > 1 ? '#238a85' : '#fff'} d="M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478"></path> </g> </g></svg>
-										<svg version="1.0" id="Layer_1" width="16" height="16" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" enableBackground="new 0 0 64 64" xmlSpace="preserve" fill="#000000" stroke="#238a85" strokeWidth="1.6"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <path fill="#394240" d="M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478 M31.998,0 c-0.775,0-1.48,0.448-1.811,1.15l-8.815,18.778L1.698,22.935c-0.741,0.113-1.356,0.632-1.595,1.343 c-0.238,0.71-0.059,1.494,0.465,2.031l14.294,14.657L11.484,61.67c-0.124,0.756,0.195,1.517,0.822,1.957 c0.344,0.243,0.747,0.366,1.151,0.366c0.332,0,0.666-0.084,0.968-0.25l17.572-9.719l17.572,9.719 c0.302,0.166,0.636,0.25,0.968,0.25c0.404,0,0.808-0.123,1.151-0.366c0.627-0.44,0.946-1.201,0.822-1.957l-3.378-20.704 l14.294-14.657c0.523-0.537,0.703-1.321,0.465-2.031c-0.238-0.711-0.854-1.229-1.595-1.343l-19.674-3.006L33.809,1.15 C33.479,0.448,32.773,0,31.998,0L31.998,0z"></path> <path fill={_feedback?.rating > 2 ? '#238a85' : '#fff'} d="M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478"></path> </g> </g></svg>
-										<svg version="1.0" id="Layer_1" width="16" height="16" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" enableBackground="new 0 0 64 64" xmlSpace="preserve" fill="#000000" stroke="#238a85" strokeWidth="1.6"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <path fill="#394240" d="M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478 M31.998,0 c-0.775,0-1.48,0.448-1.811,1.15l-8.815,18.778L1.698,22.935c-0.741,0.113-1.356,0.632-1.595,1.343 c-0.238,0.71-0.059,1.494,0.465,2.031l14.294,14.657L11.484,61.67c-0.124,0.756,0.195,1.517,0.822,1.957 c0.344,0.243,0.747,0.366,1.151,0.366c0.332,0,0.666-0.084,0.968-0.25l17.572-9.719l17.572,9.719 c0.302,0.166,0.636,0.25,0.968,0.25c0.404,0,0.808-0.123,1.151-0.366c0.627-0.44,0.946-1.201,0.822-1.957l-3.378-20.704 l14.294-14.657c0.523-0.537,0.703-1.321,0.465-2.031c-0.238-0.711-0.854-1.229-1.595-1.343l-19.674-3.006L33.809,1.15 C33.479,0.448,32.773,0,31.998,0L31.998,0z"></path> <path fill={_feedback?.rating > 3 ? '#238a85' : '#fff'} d="M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478"></path> </g> </g></svg>
-										<svg version="1.0" id="Layer_1" width="16" height="16" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" enableBackground="new 0 0 64 64" xmlSpace="preserve" fill="#000000" stroke="#238a85" strokeWidth="1.6"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <path fill="#394240" d="M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478 M31.998,0 c-0.775,0-1.48,0.448-1.811,1.15l-8.815,18.778L1.698,22.935c-0.741,0.113-1.356,0.632-1.595,1.343 c-0.238,0.71-0.059,1.494,0.465,2.031l14.294,14.657L11.484,61.67c-0.124,0.756,0.195,1.517,0.822,1.957 c0.344,0.243,0.747,0.366,1.151,0.366c0.332,0,0.666-0.084,0.968-0.25l17.572-9.719l17.572,9.719 c0.302,0.166,0.636,0.25,0.968,0.25c0.404,0,0.808-0.123,1.151-0.366c0.627-0.44,0.946-1.201,0.822-1.957l-3.378-20.704 l14.294-14.657c0.523-0.537,0.703-1.321,0.465-2.031c-0.238-0.711-0.854-1.229-1.595-1.343l-19.674-3.006L33.809,1.15 C33.479,0.448,32.773,0,31.998,0L31.998,0z"></path> <path fill={_feedback?.rating > 4 ? '#238a85' : '#fff'} d="M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478"></path> </g> </g></svg>
-										
-									</div>
-									<div className="">
-										{new Date(_feedback?.created_at)?.toDateString()}
-									</div>
-								</div>
-
-								<p className="my-2 bj-w-66">{_feedback.comment}</p>
-							</div>
-						))
-					}
-
-				</section>
-
-				: 
-				<>
-					
-
-					{
-						!showFeedback ?
-						<div>
-							<div className="d-flex justify-content-between mb-3">
-								<h4>Feedback</h4>
-								<button className="btn bj-btn-secondary text-prime" onClick={() => {setShowFeedback(true)}}>Add Feedback</button>
-							</div>
-
-
-							<div className="mb-3 text-center">
-								<div>
-									<strong>No feedback yet!</strong>
-									<p>Be the first one to add a feedback by clicking the button below</p>
-								</div>
-								<div className="gorgeous-mt-8">
-									<svg className="gorgeous-empty-record" fill="#000000" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" viewBox="0 0 59.227 59.227" xmlSpace="preserve"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <g> <path d="M51.586,10.029c-0.333-0.475-0.897-0.689-1.449-0.607c-0.021-0.005-0.042-0.014-0.063-0.017L27.469,6.087 c-0.247-0.037-0.499-0.01-0.734,0.076L8.63,12.799c-0.008,0.003-0.015,0.008-0.023,0.011c-0.019,0.008-0.037,0.02-0.057,0.027 c-0.099,0.044-0.191,0.096-0.276,0.157c-0.026,0.019-0.051,0.038-0.077,0.059c-0.093,0.076-0.178,0.159-0.249,0.254 c-0.004,0.006-0.01,0.009-0.014,0.015L0.289,23.78c-0.293,0.401-0.369,0.923-0.202,1.391c0.167,0.469,0.556,0.823,1.038,0.947 l6.634,1.713v16.401c0,0.659,0.431,1.242,1.062,1.435l24.29,7.422c0.008,0.004,0.017,0.001,0.025,0.005 c0.13,0.036,0.266,0.059,0.402,0.06c0.003,0,0.007,0.002,0.011,0.002l0,0h0.001c0.143,0,0.283-0.026,0.423-0.067 c0.044-0.014,0.085-0.033,0.13-0.052c0.059-0.022,0.117-0.038,0.175-0.068l17.43-9.673c0.477-0.265,0.772-0.767,0.772-1.312 V25.586l5.896-2.83c0.397-0.19,0.69-0.547,0.802-0.973c0.111-0.427,0.03-0.88-0.223-1.241L51.586,10.029z M27.41,9.111 l17.644,2.59L33.35,17.143l-18.534-3.415L27.41,9.111z M9.801,15.854l21.237,3.914l-6.242,9.364l-20.78-5.365L9.801,15.854z M10.759,43.122V28.605l14.318,3.697c0.125,0.031,0.25,0.048,0.375,0.048c0.493,0,0.965-0.244,1.248-0.668l5.349-8.023v25.968 L10.759,43.122z M49.479,41.1l-14.431,8.007V25.414l2.635,5.599c0.171,0.361,0.479,0.641,0.854,0.773 c0.163,0.06,0.333,0.087,0.502,0.087c0.223,0,0.444-0.05,0.649-0.146l9.789-4.698L49.479,41.1L49.479,41.1z M39.755,28.368 l-4.207-8.938L49.85,12.78l5.634,8.037L39.755,28.368z"></path> </g> </g> </g></svg>
-								</div>
-							</div>
-						</div>
-						:
-
-						<section>
-
-							{
-								(!checkFeedback()?.includes(location.state?.user.name))
-								?
-								<>
-
-									
-
-									<div>
-										<div className="d-flex justify-content-between">
-											<label><strong>Your Feedback</strong></label>
-											<div style={{cursor: 'pointer'}} className="text-center">
-										  		<span onClick={() => {setFeedback({...feedback, rating: 1})}} style={{color: 'blue'}}>
-											  		<svg version="1.0" id="Layer_1" width="16" height="16" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" enableBackground="new 0 0 64 64" xmlSpace="preserve" fill="#000000" stroke="#238a85" strokeWidth="1.6"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <path fill="#394240" d="M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478 M31.998,0 c-0.775,0-1.48,0.448-1.811,1.15l-8.815,18.778L1.698,22.935c-0.741,0.113-1.356,0.632-1.595,1.343 c-0.238,0.71-0.059,1.494,0.465,2.031l14.294,14.657L11.484,61.67c-0.124,0.756,0.195,1.517,0.822,1.957 c0.344,0.243,0.747,0.366,1.151,0.366c0.332,0,0.666-0.084,0.968-0.25l17.572-9.719l17.572,9.719 c0.302,0.166,0.636,0.25,0.968,0.25c0.404,0,0.808-0.123,1.151-0.366c0.627-0.44,0.946-1.201,0.822-1.957l-3.378-20.704 l14.294-14.657c0.523-0.537,0.703-1.321,0.465-2.031c-0.238-0.711-0.854-1.229-1.595-1.343l-19.674-3.006L33.809,1.15 C33.479,0.448,32.773,0,31.998,0L31.998,0z"></path> <path fill={feedback.rating >=1 ? '#238a85' : '#fff'} d="M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478"></path> </g> </g></svg>
-												</span>
-
-
-												<span onClick={() => {setFeedback({...feedback, rating: 2})}} style={{color: 'blue'}}>
-											  		<svg version="1.0" id="Layer_1" width="16" height="16" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" enableBackground="new 0 0 64 64" xmlSpace="preserve" fill="#000000" stroke="#238a85" strokeWidth="1.6"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <path fill="#394240" d="M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478 M31.998,0 c-0.775,0-1.48,0.448-1.811,1.15l-8.815,18.778L1.698,22.935c-0.741,0.113-1.356,0.632-1.595,1.343 c-0.238,0.71-0.059,1.494,0.465,2.031l14.294,14.657L11.484,61.67c-0.124,0.756,0.195,1.517,0.822,1.957 c0.344,0.243,0.747,0.366,1.151,0.366c0.332,0,0.666-0.084,0.968-0.25l17.572-9.719l17.572,9.719 c0.302,0.166,0.636,0.25,0.968,0.25c0.404,0,0.808-0.123,1.151-0.366c0.627-0.44,0.946-1.201,0.822-1.957l-3.378-20.704 l14.294-14.657c0.523-0.537,0.703-1.321,0.465-2.031c-0.238-0.711-0.854-1.229-1.595-1.343l-19.674-3.006L33.809,1.15 C33.479,0.448,32.773,0,31.998,0L31.998,0z"></path> <path fill={feedback.rating >=2 ? '#238a85' : '#fff'} d="M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478"></path> </g> </g></svg>
-												</span>
-
-												<span onClick={() => {setFeedback({...feedback, rating: 3})}} style={{color: 'blue'}}>
-													<svg version="1.0" id="Layer_1" width="16" height="16" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" enableBackground="new 0 0 64 64" xmlSpace="preserve" fill="#000000" stroke="#238a85" strokeWidth="1.6"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <path fill="#394240" d="M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478 M31.998,0 c-0.775,0-1.48,0.448-1.811,1.15l-8.815,18.778L1.698,22.935c-0.741,0.113-1.356,0.632-1.595,1.343 c-0.238,0.71-0.059,1.494,0.465,2.031l14.294,14.657L11.484,61.67c-0.124,0.756,0.195,1.517,0.822,1.957 c0.344,0.243,0.747,0.366,1.151,0.366c0.332,0,0.666-0.084,0.968-0.25l17.572-9.719l17.572,9.719 c0.302,0.166,0.636,0.25,0.968,0.25c0.404,0,0.808-0.123,1.151-0.366c0.627-0.44,0.946-1.201,0.822-1.957l-3.378-20.704 l14.294-14.657c0.523-0.537,0.703-1.321,0.465-2.031c-0.238-0.711-0.854-1.229-1.595-1.343l-19.674-3.006L33.809,1.15 C33.479,0.448,32.773,0,31.998,0L31.998,0z"></path> <path fill={feedback.rating >=3? '#238a85' : '#fff'} d="M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478"></path> </g> </g></svg>
-												</span>
-
-												<span onClick={() => {setFeedback({...feedback, rating: 4})}} style={{color: 'blue'}}>
-											  		<svg version="1.0" id="Layer_1" width="16" height="16" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" enableBackground="new 0 0 64 64" xmlSpace="preserve" fill="#000000" stroke="#238a85" strokeWidth="1.6"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <path fill="#394240" d="M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478 M31.998,0 c-0.775,0-1.48,0.448-1.811,1.15l-8.815,18.778L1.698,22.935c-0.741,0.113-1.356,0.632-1.595,1.343 c-0.238,0.71-0.059,1.494,0.465,2.031l14.294,14.657L11.484,61.67c-0.124,0.756,0.195,1.517,0.822,1.957 c0.344,0.243,0.747,0.366,1.151,0.366c0.332,0,0.666-0.084,0.968-0.25l17.572-9.719l17.572,9.719 c0.302,0.166,0.636,0.25,0.968,0.25c0.404,0,0.808-0.123,1.151-0.366c0.627-0.44,0.946-1.201,0.822-1.957l-3.378-20.704 l14.294-14.657c0.523-0.537,0.703-1.321,0.465-2.031c-0.238-0.711-0.854-1.229-1.595-1.343l-19.674-3.006L33.809,1.15 C33.479,0.448,32.773,0,31.998,0L31.998,0z"></path> <path fill={feedback.rating >=4? '#238a85' : '#fff'} d="M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478"></path> </g> </g></svg>
-												</span>
-
-												<span onClick={() => {setFeedback({...feedback, rating: 5})}} style={{color: 'blue'}}>
-											  		<svg version="1.0" id="Layer_1" width="16" height="16" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" enableBackground="new 0 0 64 64" xmlSpace="preserve" fill="#000000" stroke="#238a85" strokeWidth="1.6"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <path fill="#394240" d="M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478 M31.998,0 c-0.775,0-1.48,0.448-1.811,1.15l-8.815,18.778L1.698,22.935c-0.741,0.113-1.356,0.632-1.595,1.343 c-0.238,0.71-0.059,1.494,0.465,2.031l14.294,14.657L11.484,61.67c-0.124,0.756,0.195,1.517,0.822,1.957 c0.344,0.243,0.747,0.366,1.151,0.366c0.332,0,0.666-0.084,0.968-0.25l17.572-9.719l17.572,9.719 c0.302,0.166,0.636,0.25,0.968,0.25c0.404,0,0.808-0.123,1.151-0.366c0.627-0.44,0.946-1.201,0.822-1.957l-3.378-20.704 l14.294-14.657c0.523-0.537,0.703-1.321,0.465-2.031c-0.238-0.711-0.854-1.229-1.595-1.343l-19.674-3.006L33.809,1.15 C33.479,0.448,32.773,0,31.998,0L31.998,0z"></path> <path fill={feedback.rating >=5 ? '#238a85' : '#fff'} d="M31.998,2.478c0.279,0,0.463,0.509,0.463,0.509l8.806,18.759l20.729,3.167l-14.999,15.38l3.541,21.701 l-18.54-10.254l-18.54,10.254l3.541-21.701L2,24.912l20.729-3.167l8.798-18.743C31.527,3.002,31.719,2.478,31.998,2.478"></path> </g> </g></svg>
-												</span>
-											</div>	
-										</div>
-
-
-										
-										<textarea type="text" name="title" rows="3" className="bj-input bg-one" onChange={(e) => {setFeedback({...feedback, comment: e.target.value, name: location.state?.user.name, created_at: new Date()})}} defaultValue={feedback.comment}></textarea>
-										<div className="text-end mb-3">
-											<button className="btn bj-btn-secondary text-prime" onClick={() => {addReview(location?.state?.company?.id)}}>Add Feedback</button>
-										</div>
-
-
-									</div>
-								</>
-								: ''
-							}
-						</section>
-					}
-				</>
-			}
-
-
-<section className="d-flex gap-3 bj-w-40 align-items-center">
-	<span className="bj-w-40 bj-border-img bj-radius-10">
-		
-	</span>
-	
-</section>
-
-
-
-
-
-
-
-				**/
 
 /***/ }),
 
