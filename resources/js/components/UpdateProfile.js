@@ -99,7 +99,7 @@ function UpdateProfile(props) {
 
         onSubmit: values => {
 
-          apiClient.put('http://127.0.0.1:8000/api/save-profile/', {
+          apiClient.put('/api/save-profile/', {
             address: formik.values.address,
             phoneNumber: formik.values.phoneNumber,
             summary: formik.values.summary,
@@ -115,7 +115,7 @@ function UpdateProfile(props) {
       });
 
   function saveProfile() {
-        apiClient.put('http://127.0.0.1:8000/api/save-profile/', {
+        apiClient.put('/api/save-profile/', {
             address: address,
             phoneNumber: phoneNumber,
             summary, summary,

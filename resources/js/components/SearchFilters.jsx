@@ -1,9 +1,6 @@
+
 import React from 'react';
 
-/**
- * Single source of truth for the filter shape. Shared by JobSearch (/search-new)
- * and ShowJob (/home) so both pages send the same parameters to the API.
- */
 export const DEFAULT_FILTERS = {
     search: '',
     job_type: '',
@@ -39,41 +36,71 @@ const SORT_OPTIONS = [
     { value: 'min_experience', label: 'Experience' },
 ];
 
-/**
- * Fully controlled by the parent (JobSearch / ShowJob). `onFiltersChange` receives the
- * complete next filters object and is only invoked from event handlers, so an
- * inline callback from the parent can never cause a re-render loop.
- */
 const SearchFilters = ({ filters, onFiltersChange }) => {
     const update = (key, value) => {
         onFiltersChange({ ...filters, [key]: value });
     };
 
     const clearFilters = () => {
-        // Spread first so parents may keep extra keys of their own in the filters object.
         onFiltersChange({ ...filters, ...DEFAULT_FILTERS });
     };
 
+    const activeFilterCount = [
+        filters.search,
+        filters.job_type,
+        filters.is_remote,
+        filters.experience,
+        filters.location,
+        filters.min_salary,
+        filters.max_salary,
+        filters.company_id,
+    ].filter(value => value !== '' && value !== null &&
+        value !== undefined && value !== false).length;
+
+    const hasActiveFilters = activeFilterCount > 0;
+
+    const fieldClass = (active) =>
+        `form-control ${active ? 'filter-active' : ''}`;
+
+    const selectClass = (active) =>
+        `form-select ${active ? 'filter-active' : ''}`;
+
     return (
-        <div className="card shadow-sm">
+        <div className="card shadow-sm search-filter-card">
+
             <div className="card-header bg-white d-flex justify-content-between align-items-center">
-                <h5 className="mb-0">Advanced Filters</h5>
+                <div className="d-flex align-items-center gap-2">
+                    <h5 className="mb-0">Advanced Filters</h5>
+
+                    {hasActiveFilters && (
+                        <span className="active-filter-count">
+                            {activeFilterCount}
+                        </span>
+                    )}
+                </div>
+
                 <button
                     type="button"
-                    className="btn btn-link btn-sm p-0 text-decoration-none"
+                    className={`btn btn-sm p-0 text-decoration-none clear-filters-btn ${
+                        hasActiveFilters ? 'has-active-filters' : ''
+                    }`}
                     onClick={clearFilters}
+                    disabled={!hasActiveFilters}
                 >
                     Clear Filters
                 </button>
             </div>
 
             <div className="card-body">
+
                 <div className="mb-3">
-                    <label htmlFor="filter-search" className="form-label">Search Keywords</label>
+                    <label htmlFor="filter-search" className="form-label">
+                        Search Keywords
+                    </label>
                     <input
                         id="filter-search"
                         type="text"
-                        className="form-control"
+                        className={fieldClass(Boolean(filters.search))}
                         placeholder="Job title, skills, or keywords..."
                         value={filters.search}
                         onChange={(e) => update('search', e.target.value)}
@@ -81,20 +108,26 @@ const SearchFilters = ({ filters, onFiltersChange }) => {
                 </div>
 
                 <div className="mb-3">
-                    <label htmlFor="filter-job-type" className="form-label">Job Type</label>
+                    <label htmlFor="filter-job-type" className="form-label">
+                        Job Type
+                    </label>
                     <select
                         id="filter-job-type"
-                        className="form-select"
+                        className={selectClass(Boolean(filters.job_type))}
                         value={filters.job_type}
                         onChange={(e) => update('job_type', e.target.value)}
                     >
-                        {JOB_TYPES.map((type) => (
-                            <option key={type.value} value={type.value}>{type.label}</option>
+                        {JOB_TYPES.map(type => (
+                            <option key={type.value} value={type.value}>
+                                {type.label}
+                            </option>
                         ))}
                     </select>
                 </div>
 
-                <div className="form-check mb-3">
+                <div className={`form-check mb-3 remote-filter ${
+                    filters.is_remote ? 'filter-check-active' : ''
+                }`}>
                     <input
                         id="filter-remote"
                         className="form-check-input"
@@ -108,25 +141,31 @@ const SearchFilters = ({ filters, onFiltersChange }) => {
                 </div>
 
                 <div className="mb-3">
-                    <label htmlFor="filter-experience" className="form-label">Experience Level</label>
+                    <label htmlFor="filter-experience" className="form-label">
+                        Experience Level
+                    </label>
                     <select
                         id="filter-experience"
-                        className="form-select"
+                        className={selectClass(Boolean(filters.experience))}
                         value={filters.experience}
                         onChange={(e) => update('experience', e.target.value)}
                     >
-                        {EXPERIENCE_LEVELS.map((level) => (
-                            <option key={level.value} value={level.value}>{level.label}</option>
+                        {EXPERIENCE_LEVELS.map(level => (
+                            <option key={level.value} value={level.value}>
+                                {level.label}
+                            </option>
                         ))}
                     </select>
                 </div>
 
                 <div className="mb-3">
-                    <label htmlFor="filter-location" className="form-label">Location</label>
+                    <label htmlFor="filter-location" className="form-label">
+                        Location
+                    </label>
                     <input
                         id="filter-location"
                         type="text"
-                        className="form-control"
+                        className={fieldClass(Boolean(filters.location))}
                         placeholder="City, state, or country..."
                         value={filters.location}
                         onChange={(e) => update('location', e.target.value)}
@@ -134,14 +173,16 @@ const SearchFilters = ({ filters, onFiltersChange }) => {
                 </div>
 
                 <div className="mb-3">
-                    <label htmlFor="filter-min-salary" className="form-label">Salary Range</label>
+                    <label htmlFor="filter-min-salary" className="form-label">
+                        Salary Range
+                    </label>
                     <div className="row g-2">
                         <div className="col-6">
                             <input
                                 id="filter-min-salary"
                                 type="number"
                                 min="0"
-                                className="form-control"
+                                className={fieldClass(Boolean(filters.min_salary))}
                                 placeholder="Min"
                                 aria-label="Minimum salary"
                                 value={filters.min_salary}
@@ -150,9 +191,10 @@ const SearchFilters = ({ filters, onFiltersChange }) => {
                         </div>
                         <div className="col-6">
                             <input
+                                id="filter-max-salary"
                                 type="number"
                                 min="0"
-                                className="form-control"
+                                className={fieldClass(Boolean(filters.max_salary))}
                                 placeholder="Max"
                                 aria-label="Maximum salary"
                                 value={filters.max_salary}
@@ -164,20 +206,27 @@ const SearchFilters = ({ filters, onFiltersChange }) => {
 
                 <div className="row g-2">
                     <div className="col-7">
-                        <label htmlFor="filter-sort-by" className="form-label">Sort By</label>
+                        <label htmlFor="filter-sort-by" className="form-label">
+                            Sort By
+                        </label>
                         <select
                             id="filter-sort-by"
                             className="form-select"
                             value={filters.sort_by}
                             onChange={(e) => update('sort_by', e.target.value)}
                         >
-                            {SORT_OPTIONS.map((option) => (
-                                <option key={option.value} value={option.value}>{option.label}</option>
+                            {SORT_OPTIONS.map(option => (
+                                <option key={option.value} value={option.value}>
+                                    {option.label}
+                                </option>
                             ))}
                         </select>
                     </div>
+
                     <div className="col-5">
-                        <label htmlFor="filter-sort-order" className="form-label">Order</label>
+                        <label htmlFor="filter-sort-order" className="form-label">
+                            Order
+                        </label>
                         <select
                             id="filter-sort-order"
                             className="form-select"
@@ -189,6 +238,7 @@ const SearchFilters = ({ filters, onFiltersChange }) => {
                         </select>
                     </div>
                 </div>
+
             </div>
         </div>
     );

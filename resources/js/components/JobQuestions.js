@@ -59,7 +59,7 @@ function JobQuestions() {
 
         onSubmit: values => {
 
-          apiClient.post('http://127.0.0.1:8000/api/apply/candidate/'+context.user_id + '/job/' + context.board_job_id, {
+          apiClient.post('/api/apply/candidate/'+context.user_id + '/job/' + context.board_job_id, {
                 ability_to_commute: formik.values.abilityToCommute,
                 salary_expectation: formik.values.salaryExpectation,
                 notice_period: formik.values.noticePeriod,
@@ -79,7 +79,7 @@ function JobQuestions() {
 
 	const saveData = () => {
 
-		apiClient.put('http://127.0.0.1:8000/api/apply/candidate/'+context.user_id + '/job/' + context.board_job_id, {
+		apiClient.put('/api/apply/candidate/'+context.user_id + '/job/' + context.board_job_id, {
 			ability_to_commute: abilityToCommute,
 			salary_expectation: salaryExpectation,
 			notice_period: noticePeriod,

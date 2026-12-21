@@ -5,7 +5,7 @@ const Faqs = (props) => {
 
 	const [role, setRole] = useState(-1);
 
-	apiClient.get('http://127.0.0.1:8000/api/get-user-role')
+	apiClient.get('/api/get-user-role')
 	.then((response) => {
 		console.log("ROLE")
 		console.log(response)

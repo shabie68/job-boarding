@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import apiClient from '../services/apiClient';
 
-const API_ROOT = 'http://127.0.0.1:8000/api';
+const API_ROOT = '/api';
 
 /** Cards per page. Filtering happens in the browser, so pagination is client-side too. */
 const COMPANIES_PER_PAGE = 9;

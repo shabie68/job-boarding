@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import apiClient from '../services/apiClient';
 
-const API_ROOT = 'http://127.0.0.1:8000/api';
+const API_ROOT = '/api';
 
 /** Role ids stored on the user (see Register.js). */
 const ROLE_LABELS = { 1: 'Recruiter', 2: 'Job seeker' };

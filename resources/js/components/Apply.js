@@ -43,7 +43,7 @@ function Apply(props) {
 
 
   const saveDefaultData = () => {
-    apiClient.post('http://127.0.0.1:8000/api/add-job-data', {
+    apiClient.post('/api/add-job-data', {
       jobId: location.state.job.id,
       company_id: location.state.job.company_id
     })
@@ -76,7 +76,7 @@ function Apply(props) {
         _method: 'put'
       };
 
-      apiClient.post('http://127.0.0.1:8000/api/apply/candidate/' + location.state.job.user_id + '/job/' + submission.board_job_id, data)
+      apiClient.post('/api/apply/candidate/' + location.state.job.user_id + '/job/' + submission.board_job_id, data)
         .then((response) => {
           props.updateJobContext({
             user_id: location.state.job.user_id,

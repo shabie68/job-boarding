@@ -7,7 +7,7 @@ function Experience() {
 
 	const saveData = () => {
 		navigate('/job-questions')
-		aplClient.post('http://127.0.0.1:8000/api/apply')
+		aplClient.post('/api/apply')
 		.then((response) => {
 			window.location = '/resume'
 		})

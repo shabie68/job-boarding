@@ -9459,7 +9459,7 @@ function AddCompany() {
       formData.append('locations', formik.values.locations);
       formData.append('contact_information', JSON.stringify(contactInformation));
       formData.append('_method', 'put');
-      _services_apiClient__WEBPACK_IMPORTED_MODULE_1__["default"].post('http://127.0.0.1:8000/api/company/store', formData).then(function (response) {
+      _services_apiClient__WEBPACK_IMPORTED_MODULE_1__["default"].post('/api/company/store', formData).then(function (response) {
         // window.location = '/companies'
         navigate('/companies', {
           state: {
@@ -9547,7 +9547,7 @@ function AddCompany() {
     formData.append('locations', locations);
     formData.append('contact_information', JSON.stringify(contactInformation));
     formData.append('_method', 'put');
-    _services_apiClient__WEBPACK_IMPORTED_MODULE_1__["default"].post('http://127.0.0.1:8000/api/company/store', formData).then(function (response) {
+    _services_apiClient__WEBPACK_IMPORTED_MODULE_1__["default"].post('/api/company/store', formData).then(function (response) {
       // window.location = '/companies'
       navigate('/companies', {
         state: {
@@ -9970,7 +9970,7 @@ function AddJob() {
         requirements: values.requirements,
         salary: values.salary
       };
-      fetch("http://127.0.0.1:8000/api/add-job", {
+      fetch("/api/add-job", {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -10298,7 +10298,7 @@ function Apply(props) {
     saveDefaultData();
   }, []);
   var saveDefaultData = function saveDefaultData() {
-    _services_apiClient__WEBPACK_IMPORTED_MODULE_1__["default"].post('http://127.0.0.1:8000/api/add-job-data', {
+    _services_apiClient__WEBPACK_IMPORTED_MODULE_1__["default"].post('/api/add-job-data', {
       jobId: location.state.job.id,
       company_id: location.state.job.company_id
     }).then(function (response) {
@@ -10328,7 +10328,7 @@ function Apply(props) {
         email: values.email,
         _method: 'put'
       };
-      _services_apiClient__WEBPACK_IMPORTED_MODULE_1__["default"].post('http://127.0.0.1:8000/api/apply/candidate/' + location.state.job.user_id + '/job/' + submission.board_job_id, data).then(function (response) {
+      _services_apiClient__WEBPACK_IMPORTED_MODULE_1__["default"].post('/api/apply/candidate/' + location.state.job.user_id + '/job/' + submission.board_job_id, data).then(function (response) {
         props.updateJobContext({
           user_id: location.state.job.user_id,
           board_job_id: submission.board_job_id,
@@ -10537,7 +10537,7 @@ var CandidateJobs = function CandidateJobs(props) {
     setSendMessages(function (prevMessages) {
       return [].concat(_toConsumableArray(prevMessages), [msg]);
     });
-    _services_apiClient__WEBPACK_IMPORTED_MODULE_1__["default"].post('http://127.0.0.1:8000/api/send-msg/', {
+    _services_apiClient__WEBPACK_IMPORTED_MODULE_1__["default"].post('/api/send-msg/', {
       id: company_id,
       message: msg
     }).then(function (res) {
@@ -10687,7 +10687,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
 
 
-var API_ROOT = 'http://127.0.0.1:8000/api';
+var API_ROOT = '/api';
 
 /** Cards per page. Filtering happens in the browser, so pagination is client-side too. */
 var COMPANIES_PER_PAGE = 9;
@@ -11958,7 +11958,7 @@ function Example() {
     setMessageContext(context);
   };
   var logout = function logout() {
-    _services_apiClient__WEBPACK_IMPORTED_MODULE_18__["default"].post('http://127.0.0.1:8000/logout').then(function (response) {
+    _services_apiClient__WEBPACK_IMPORTED_MODULE_18__["default"].post('/logout').then(function (response) {
       if (response.status === 204) {
         window.location = '/login';
       }
@@ -12106,7 +12106,7 @@ function Experience() {
   var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_2__.useNavigate)();
   var saveData = function saveData() {
     navigate('/job-questions');
-    aplClient.post('http://127.0.0.1:8000/api/apply').then(function (response) {
+    aplClient.post('/api/apply').then(function (response) {
       window.location = '/resume';
     })["catch"](function (error) {});
   };
@@ -12180,7 +12180,7 @@ var Faqs = function Faqs(props) {
     _useState2 = _slicedToArray(_useState, 2),
     role = _useState2[0],
     setRole = _useState2[1];
-  _services_apiClient__WEBPACK_IMPORTED_MODULE_0__["default"].get('http://127.0.0.1:8000/api/get-user-role').then(function (response) {
+  _services_apiClient__WEBPACK_IMPORTED_MODULE_0__["default"].get('/api/get-user-role').then(function (response) {
     console.log("ROLE");
     console.log(response);
     setRole(response.data.role);
@@ -12980,7 +12980,7 @@ function JobQuestions() {
     },
     validate: validate,
     onSubmit: function onSubmit(values) {
-      _services_apiClient__WEBPACK_IMPORTED_MODULE_2__["default"].post('http://127.0.0.1:8000/api/apply/candidate/' + context.user_id + '/job/' + context.board_job_id, {
+      _services_apiClient__WEBPACK_IMPORTED_MODULE_2__["default"].post('/api/apply/candidate/' + context.user_id + '/job/' + context.board_job_id, {
         ability_to_commute: formik.values.abilityToCommute,
         salary_expectation: formik.values.salaryExpectation,
         notice_period: formik.values.noticePeriod,
@@ -12994,7 +12994,7 @@ function JobQuestions() {
     }
   });
   var saveData = function saveData() {
-    _services_apiClient__WEBPACK_IMPORTED_MODULE_2__["default"].put('http://127.0.0.1:8000/api/apply/candidate/' + context.user_id + '/job/' + context.board_job_id, {
+    _services_apiClient__WEBPACK_IMPORTED_MODULE_2__["default"].put('/api/apply/candidate/' + context.user_id + '/job/' + context.board_job_id, {
       ability_to_commute: abilityToCommute,
       salary_expectation: salaryExpectation,
       notice_period: noticePeriod,
@@ -13359,8 +13359,8 @@ var Login = function Login(props) {
     setError(false);
     setLoading(true);
     e.preventDefault();
-    axios__WEBPACK_IMPORTED_MODULE_1___default().get('http://127.0.0.1:8000/sanctum/csrf-cookie').then(function (response) {
-      _services_apiClient__WEBPACK_IMPORTED_MODULE_3__["default"].post('http://127.0.0.1:8000/login', {
+    axios__WEBPACK_IMPORTED_MODULE_1___default().get('/sanctum/csrf-cookie').then(function (response) {
+      _services_apiClient__WEBPACK_IMPORTED_MODULE_3__["default"].post('/login', {
         email: email,
         password: password
       }).then(function (response) {
@@ -13623,7 +13623,7 @@ function _arrayWithHoles(arr) { if (Array.isArray(arr)) return arr; }
 
 
 
-var API_ROOT = 'http://127.0.0.1:8000/api';
+var API_ROOT = '/api';
 
 /** Role ids stored on the user (see Register.js). */
 var ROLE_LABELS = {
@@ -14458,7 +14458,7 @@ var RecruiterJobs = function RecruiterJobs(props) {
       console.log(_submission.board_job.id == submission.board_job.id ? submission.board_job.title : 'not is not');
       return _submission.id != submission.id && _submission.board_job.id == submission.board_job.id;
     });
-    _services_apiClient__WEBPACK_IMPORTED_MODULE_1__["default"].post('http://127.0.0.1:8000/api/accept/submission/' + submission.id, {
+    _services_apiClient__WEBPACK_IMPORTED_MODULE_1__["default"].post('/api/accept/submission/' + submission.id, {
       id: submission.user_id,
       message: 'Congraturlations! You have been selected for the job ' + submission.board_job.title,
       rejectedSubmissions: rejectedSubmissions
@@ -14474,7 +14474,7 @@ var RecruiterJobs = function RecruiterJobs(props) {
     setReceivedMessages(function (prevMessages) {
       return [].concat(_toConsumableArray(prevMessages), [context.message]);
     });
-    _services_apiClient__WEBPACK_IMPORTED_MODULE_1__["default"].post('http://127.0.0.1:8000/api/send-msg', {
+    _services_apiClient__WEBPACK_IMPORTED_MODULE_1__["default"].post('/api/send-msg', {
       id: context === null || context === void 0 ? void 0 : context.user_id,
       message: msg
     }).then(function () {
@@ -14712,9 +14712,9 @@ var Register = function Register(props) {
   };
   var handleSubmit = function handleSubmit(e) {
     e.preventDefault();
-    axios__WEBPACK_IMPORTED_MODULE_1___default().get('http://127.0.0.1:8000/sanctum/csrf-cookie').then(function (response) {
+    axios__WEBPACK_IMPORTED_MODULE_1___default().get('/sanctum/csrf-cookie').then(function (response) {
       setLoading(true);
-      _services_apiClient__WEBPACK_IMPORTED_MODULE_3__["default"].post('http://127.0.0.1:8000/register', {
+      _services_apiClient__WEBPACK_IMPORTED_MODULE_3__["default"].post('/register', {
         name: name,
         email: email,
         password: password,
@@ -15123,7 +15123,7 @@ function Resume(props) {
     formData.append('resume', resume);
     formData.append('submission', JSON.stringify(context.submission));
     formData.append('_method', 'put');
-    _services_apiClient__WEBPACK_IMPORTED_MODULE_1__["default"].post('http://127.0.0.1:8000/api/apply/candidate/' + context.user_id + '/job/' + context.board_job_id, formData).then(function (response) {
+    _services_apiClient__WEBPACK_IMPORTED_MODULE_1__["default"].post('/api/apply/candidate/' + context.user_id + '/job/' + context.board_job_id, formData).then(function (response) {
       props.updateJobContext({
         user_id: response.data.submission.user_id,
         board_job_id: response.data.submission.board_job_id,
@@ -15147,7 +15147,7 @@ function Resume(props) {
       //   _method: 'put'
       // };
 
-      // apiClient.post('http://127.0.0.1:8000/api/apply/candidate/' + location.state.job.user_id + '/job/' + submission.board_job_id, data)
+      // apiClient.post('/api/apply/candidate/' + location.state.job.user_id + '/job/' + submission.board_job_id, data)
       //   .then((response) => {
       //     props.updateJobContext({
       //       user_id: location.state.job.user_id,
@@ -15164,7 +15164,7 @@ function Resume(props) {
       formData.append('resume', values.resume);
       formData.append('submission', JSON.stringify(context.submission));
       formData.append('_method', 'put');
-      _services_apiClient__WEBPACK_IMPORTED_MODULE_1__["default"].post('http://127.0.0.1:8000/api/apply/candidate/' + context.user_id + '/job/' + context.board_job_id, formData).then(function (response) {
+      _services_apiClient__WEBPACK_IMPORTED_MODULE_1__["default"].post('/api/apply/candidate/' + context.user_id + '/job/' + context.board_job_id, formData).then(function (response) {
         props.updateJobContext({
           user_id: response.data.submission.user_id,
           board_job_id: response.data.submission.board_job_id,
@@ -15292,11 +15292,6 @@ function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" 
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 
 
-/**
- * Single source of truth for the filter shape. Shared by JobSearch (/search-new)
- * and ShowJob (/home) so both pages send the same parameters to the API.
- */
-
 var DEFAULT_FILTERS = {
   search: '',
   job_type: '',
@@ -15351,12 +15346,6 @@ var SORT_OPTIONS = [{
   value: 'min_experience',
   label: 'Experience'
 }];
-
-/**
- * Fully controlled by the parent (JobSearch / ShowJob). `onFiltersChange` receives the
- * complete next filters object and is only invoked from event handlers, so an
- * inline callback from the parent can never cause a re-render loop.
- */
 var SearchFilters = function SearchFilters(_ref) {
   var filters = _ref.filters,
     onFiltersChange = _ref.onFiltersChange;
@@ -15364,20 +15353,36 @@ var SearchFilters = function SearchFilters(_ref) {
     onFiltersChange(_objectSpread(_objectSpread({}, filters), {}, _defineProperty({}, key, value)));
   };
   var clearFilters = function clearFilters() {
-    // Spread first so parents may keep extra keys of their own in the filters object.
     onFiltersChange(_objectSpread(_objectSpread({}, filters), DEFAULT_FILTERS));
   };
+  var activeFilterCount = [filters.search, filters.job_type, filters.is_remote, filters.experience, filters.location, filters.min_salary, filters.max_salary, filters.company_id].filter(function (value) {
+    return value !== '' && value !== null && value !== undefined && value !== false;
+  }).length;
+  var hasActiveFilters = activeFilterCount > 0;
+  var fieldClass = function fieldClass(active) {
+    return "form-control ".concat(active ? 'filter-active' : '');
+  };
+  var selectClass = function selectClass(active) {
+    return "form-select ".concat(active ? 'filter-active' : '');
+  };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
-    className: "card shadow-sm",
+    className: "card shadow-sm search-filter-card",
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
       className: "card-header bg-white d-flex justify-content-between align-items-center",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h5", {
-        className: "mb-0",
-        children: "Advanced Filters"
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+        className: "d-flex align-items-center gap-2",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h5", {
+          className: "mb-0",
+          children: "Advanced Filters"
+        }), hasActiveFilters && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+          className: "active-filter-count",
+          children: activeFilterCount
+        })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("button", {
         type: "button",
-        className: "btn btn-link btn-sm p-0 text-decoration-none",
+        className: "btn btn-sm p-0 text-decoration-none clear-filters-btn ".concat(hasActiveFilters ? 'has-active-filters' : ''),
         onClick: clearFilters,
+        disabled: !hasActiveFilters,
         children: "Clear Filters"
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
@@ -15391,7 +15396,7 @@ var SearchFilters = function SearchFilters(_ref) {
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("input", {
           id: "filter-search",
           type: "text",
-          className: "form-control",
+          className: fieldClass(Boolean(filters.search)),
           placeholder: "Job title, skills, or keywords...",
           value: filters.search,
           onChange: function onChange(e) {
@@ -15406,7 +15411,7 @@ var SearchFilters = function SearchFilters(_ref) {
           children: "Job Type"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("select", {
           id: "filter-job-type",
-          className: "form-select",
+          className: selectClass(Boolean(filters.job_type)),
           value: filters.job_type,
           onChange: function onChange(e) {
             return update('job_type', e.target.value);
@@ -15419,7 +15424,7 @@ var SearchFilters = function SearchFilters(_ref) {
           })
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
-        className: "form-check mb-3",
+        className: "form-check mb-3 remote-filter ".concat(filters.is_remote ? 'filter-check-active' : ''),
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("input", {
           id: "filter-remote",
           className: "form-check-input",
@@ -15441,7 +15446,7 @@ var SearchFilters = function SearchFilters(_ref) {
           children: "Experience Level"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("select", {
           id: "filter-experience",
-          className: "form-select",
+          className: selectClass(Boolean(filters.experience)),
           value: filters.experience,
           onChange: function onChange(e) {
             return update('experience', e.target.value);
@@ -15462,7 +15467,7 @@ var SearchFilters = function SearchFilters(_ref) {
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("input", {
           id: "filter-location",
           type: "text",
-          className: "form-control",
+          className: fieldClass(Boolean(filters.location)),
           placeholder: "City, state, or country...",
           value: filters.location,
           onChange: function onChange(e) {
@@ -15483,7 +15488,7 @@ var SearchFilters = function SearchFilters(_ref) {
               id: "filter-min-salary",
               type: "number",
               min: "0",
-              className: "form-control",
+              className: fieldClass(Boolean(filters.min_salary)),
               placeholder: "Min",
               "aria-label": "Minimum salary",
               value: filters.min_salary,
@@ -15494,9 +15499,10 @@ var SearchFilters = function SearchFilters(_ref) {
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
             className: "col-6",
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("input", {
+              id: "filter-max-salary",
               type: "number",
               min: "0",
-              className: "form-control",
+              className: fieldClass(Boolean(filters.max_salary)),
               placeholder: "Max",
               "aria-label": "Maximum salary",
               value: filters.max_salary,
@@ -15911,81 +15917,90 @@ function ShowJob(props) {
     _useState20 = _slicedToArray(_useState19, 2),
     candidates = _useState20[0],
     setCandidates = _useState20[1];
-  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
+      total: 0,
+      perPage: 10,
+      from: null,
+      to: null
+    }),
     _useState22 = _slicedToArray(_useState21, 2),
-    jobs = _useState22[0],
-    setJobs = _useState22[1];
-  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
+    pagination = _useState22[0],
+    setPagination = _useState22[1];
+  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState24 = _slicedToArray(_useState23, 2),
-    role = _useState24[0],
-    setRole = _useState24[1];
-  var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    jobs = _useState24[0],
+    setJobs = _useState24[1];
+  var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
     _useState26 = _slicedToArray(_useState25, 2),
-    job = _useState26[0],
-    setJob = _useState26[1];
-  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    role = _useState26[0],
+    setRole = _useState26[1];
+  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
     _useState28 = _slicedToArray(_useState27, 2),
-    addJob = _useState28[0],
-    setAddJob = _useState28[1];
-  var _useState29 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    job = _useState28[0],
+    setJob = _useState28[1];
+  var _useState29 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState30 = _slicedToArray(_useState29, 2),
-    jobTitleInput = _useState30[0],
-    setJobTitleInput = _useState30[1];
+    addJob = _useState30[0],
+    setAddJob = _useState30[1];
   var _useState31 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState32 = _slicedToArray(_useState31, 2),
-    jobTypeInput = _useState32[0],
-    setJobTypeInput = _useState32[1];
-  var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
+    jobTitleInput = _useState32[0],
+    setJobTitleInput = _useState32[1];
+  var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState34 = _slicedToArray(_useState33, 2),
-    currentPage = _useState34[0],
-    setCurrentPage = _useState34[1];
+    jobTypeInput = _useState34[0],
+    setJobTypeInput = _useState34[1];
   var _useState35 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
     _useState36 = _slicedToArray(_useState35, 2),
-    lastPage = _useState36[0],
-    setLastPage = _useState36[1];
-  var _useState37 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(),
+    currentPage = _useState36[0],
+    setCurrentPage = _useState36[1];
+  var _useState37 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
     _useState38 = _slicedToArray(_useState37, 2),
-    company = _useState38[0],
-    setCompany = _useState38[1];
-  var _useState39 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    lastPage = _useState38[0],
+    setLastPage = _useState38[1];
+  var _useState39 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(),
     _useState40 = _slicedToArray(_useState39, 2),
-    users = _useState40[0],
-    setUsers = _useState40[1];
-  var _useState41 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(-1),
+    company = _useState40[0],
+    setCompany = _useState40[1];
+  var _useState41 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState42 = _slicedToArray(_useState41, 2),
-    companyId = _useState42[0],
-    setCompanyId = _useState42[1];
+    users = _useState42[0],
+    setUsers = _useState42[1];
+  var _useState43 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(-1),
+    _useState44 = _slicedToArray(_useState43, 2),
+    companyId = _useState44[0],
+    setCompanyId = _useState44[1];
 
   // Advanced search (SearchFilters component). `filters` updates on every keystroke,
   // `debouncedFilters` 400 ms later – only the latter triggers an API request.
-  var _useState43 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(_SearchFilters__WEBPACK_IMPORTED_MODULE_2__.DEFAULT_FILTERS),
-    _useState44 = _slicedToArray(_useState43, 2),
-    filters = _useState44[0],
-    setFilters = _useState44[1];
   var _useState45 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(_SearchFilters__WEBPACK_IMPORTED_MODULE_2__.DEFAULT_FILTERS),
     _useState46 = _slicedToArray(_useState45, 2),
-    debouncedFilters = _useState46[0],
-    setDebouncedFilters = _useState46[1];
-  var _useState47 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
+    filters = _useState46[0],
+    setFilters = _useState46[1];
+  var _useState47 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(_SearchFilters__WEBPACK_IMPORTED_MODULE_2__.DEFAULT_FILTERS),
     _useState48 = _slicedToArray(_useState47, 2),
-    selectedUser = _useState48[0],
-    setSelectedUser = _useState48[1];
-  var _useState49 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(-1),
+    debouncedFilters = _useState48[0],
+    setDebouncedFilters = _useState48[1];
+  var _useState49 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
     _useState50 = _slicedToArray(_useState49, 2),
-    authenticatedUser = _useState50[0],
-    setAuthenticatedUser = _useState50[1];
-  var _useState51 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    selectedUser = _useState50[0],
+    setSelectedUser = _useState50[1];
+  var _useState51 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(-1),
     _useState52 = _slicedToArray(_useState51, 2),
-    message = _useState52[0],
-    setMessage = _useState52[1];
-  var _useState53 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    authenticatedUser = _useState52[0],
+    setAuthenticatedUser = _useState52[1];
+  var _useState53 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState54 = _slicedToArray(_useState53, 2),
-    companies = _useState54[0],
-    setCompanies = _useState54[1];
+    message = _useState54[0],
+    setMessage = _useState54[1];
   var _useState55 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState56 = _slicedToArray(_useState55, 2),
-    submissions = _useState56[0],
-    setSubmissions = _useState56[1];
+    companies = _useState56[0],
+    setCompanies = _useState56[1];
+  var _useState57 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState58 = _slicedToArray(_useState57, 2),
+    submissions = _useState58[0],
+    setSubmissions = _useState58[1];
   var msgContext = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_contexts_MessageContext__WEBPACK_IMPORTED_MODULE_4__["default"]);
   var messages = [];
   var value = "; ".concat(document.cookie);
@@ -16011,7 +16026,7 @@ function ShowJob(props) {
     return channel;
   };
   function startChat() {
-    _services_apiClient__WEBPACK_IMPORTED_MODULE_3__["default"].post('http://127.0.0.1:8000/api/start-chat/', {
+    _services_apiClient__WEBPACK_IMPORTED_MODULE_3__["default"].post('/api/start-chat/', {
       id: selectedUser,
       message: message
     }).then(function (data) {
@@ -16052,7 +16067,7 @@ function ShowJob(props) {
         params.set(key, String(value));
       }
     });
-    return 'http://127.0.0.1:8000/api/show-jobs?' + params.toString();
+    return '/api/show-jobs?' + params.toString();
   };
   function getJobs() {
     var isActive = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : function () {
@@ -16074,14 +16089,21 @@ function ShowJob(props) {
     });
   }
   function applyJobsResponse(data) {
-    var _data$startupCompanie, _data$jobs$data, _data$jobs, _data$jobs$last_page, _data$jobs2, _jobList$;
+    var _data$startupCompanie, _data$jobs$data, _data$jobs, _data$jobs$last_page, _data$jobs2, _data$jobs$total, _data$jobs3, _data$jobs$per_page, _data$jobs4, _data$jobs$from, _data$jobs5, _data$jobs$to, _data$jobs6, _jobList$;
     setRole(data.role);
     if ((data === null || data === void 0 || (_data$startupCompanie = data.startupCompanies) === null || _data$startupCompanie === void 0 ? void 0 : _data$startupCompanie.length) < 1) {
       return;
     }
     var jobList = (_data$jobs$data = (_data$jobs = data.jobs) === null || _data$jobs === void 0 ? void 0 : _data$jobs.data) !== null && _data$jobs$data !== void 0 ? _data$jobs$data : [];
+    console.log('Sample job data:', jobList[0]);
     setJobs(jobList);
     setLastPage((_data$jobs$last_page = (_data$jobs2 = data.jobs) === null || _data$jobs2 === void 0 ? void 0 : _data$jobs2.last_page) !== null && _data$jobs$last_page !== void 0 ? _data$jobs$last_page : 1);
+    setPagination({
+      total: (_data$jobs$total = (_data$jobs3 = data.jobs) === null || _data$jobs3 === void 0 ? void 0 : _data$jobs3.total) !== null && _data$jobs$total !== void 0 ? _data$jobs$total : 0,
+      perPage: (_data$jobs$per_page = (_data$jobs4 = data.jobs) === null || _data$jobs4 === void 0 ? void 0 : _data$jobs4.per_page) !== null && _data$jobs$per_page !== void 0 ? _data$jobs$per_page : 10,
+      from: (_data$jobs$from = (_data$jobs5 = data.jobs) === null || _data$jobs5 === void 0 ? void 0 : _data$jobs5.from) !== null && _data$jobs$from !== void 0 ? _data$jobs$from : null,
+      to: (_data$jobs$to = (_data$jobs6 = data.jobs) === null || _data$jobs6 === void 0 ? void 0 : _data$jobs6.to) !== null && _data$jobs$to !== void 0 ? _data$jobs$to : null
+    });
     setJob((_jobList$ = jobList[0]) !== null && _jobList$ !== void 0 ? _jobList$ : null);
     setCompanyId(data.company_id);
     setCompany(data.company);
@@ -16248,14 +16270,14 @@ function ShowJob(props) {
         while (1) switch (_context.prev = _context.next) {
           case 0:
             _context.next = 2;
-            return fetch('http://127.0.0.1:8000/api/single-job/' + id);
+            return fetch('/api/single-job/' + id);
           case 2:
             response = _context.sent;
             _context.next = 5;
             return response.json();
           case 5:
             _job = _context.sent;
-            _services_apiClient__WEBPACK_IMPORTED_MODULE_3__["default"].get('http://127.0.0.1:8000/api/single-job/' + id).then(function (response) {
+            _services_apiClient__WEBPACK_IMPORTED_MODULE_3__["default"].get('/api/single-job/' + id).then(function (response) {
               var _document$querySelect2, _document$querySelect3, _document$querySelect4;
               setJob(response.data.job);
               // document.querySelector('.jb-single-job')?.classList.remove('d-sm-none')
@@ -16292,7 +16314,7 @@ function ShowJob(props) {
         message: message
       }]);
     });
-    _services_apiClient__WEBPACK_IMPORTED_MODULE_3__["default"].post('http://127.0.0.1:8000/api/send-msg', {
+    _services_apiClient__WEBPACK_IMPORTED_MODULE_3__["default"].post('/api/send-msg', {
       id: Number(company_id),
       message: message
     }).then(function (res) {
@@ -16315,11 +16337,11 @@ function ShowJob(props) {
         children: "Find your perfect job with advanced filters"
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
-      className: "my-4",
+      className: "my-4 job-search-layout",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
-        className: "row g-3",
+        className: "row g-4 align-items-start",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
-          className: "col-lg-3",
+          className: "col-12 col-lg-3 job-filter-column",
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_SearchFilters__WEBPACK_IMPORTED_MODULE_2__["default"], {
             filters: filters,
             onFiltersChange: handleFiltersChange
@@ -16373,92 +16395,128 @@ function ShowJob(props) {
                       children: "Loading jobs\u2026"
                     })
                   })
-                }), !loading && jobs.length === 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
-                  className: "text-center py-4 text-muted",
-                  children: "No jobs match your filters. Try clearing some filters."
-                }), jobs.map(function (_job) {
-                  var _job$company, _job$company2;
-                  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
-                    className: "card bg-one mb-3 ".concat((job === null || job === void 0 ? void 0 : job.id) === _job.id ? "bj-border" : ""),
-                    style: {
-                      cursor: 'pointer'
-                    },
+                }), !loading && jobs.length === 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
+                  className: "job-empty-state",
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
+                    className: "job-empty-icon",
+                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("i", {
+                      className: "bi bi-search"
+                    })
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("h5", {
+                    children: "No jobs found"
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("p", {
+                    children: "We couldn't find any jobs matching your search. Try adjusting your filters or start a fresh search."
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("button", {
+                    type: "button",
+                    className: "job-empty-clear-btn",
                     onClick: function onClick() {
-                      getJob(_job.id);
+                      return setFilters(_SearchFilters__WEBPACK_IMPORTED_MODULE_2__.DEFAULT_FILTERS);
                     },
-                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
-                      className: "card-header",
-                      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
-                        className: "d-flex justify-content-between",
-                        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("h3", {
-                          className: "",
-                          children: _job.title
-                        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("img", {
-                          src: '/uploads/images/' + ((_job$company = _job.company) === null || _job$company === void 0 ? void 0 : _job$company.logo),
-                          className: "bj-w-10"
-                        })]
-                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("strong", {
-                        children: _job === null || _job === void 0 || (_job$company2 = _job.company) === null || _job$company2 === void 0 ? void 0 : _job$company2.title
-                      })]
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
+                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("i", {
+                      className: "bi bi-arrow-counterclockwise me-2"
+                    }), "Clear All Filters"]
+                  })]
+                }), jobs.map(function (_job) {
+                  var _job$company, _job$company2, _job$company3, _job$company4, _job$description;
+                  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
+                    className: "card bg-one mb-3 job-listing-card ".concat((job === null || job === void 0 ? void 0 : job.id) === _job.id ? "bj-border" : ""),
+                    onClick: function onClick() {
+                      return getJob(_job.id);
+                    },
+                    role: "button",
+                    tabIndex: 0,
+                    onKeyDown: function onKeyDown(e) {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        getJob(_job.id);
+                      }
+                    },
+                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
                       className: "card-body",
-                      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
-                        dangerouslySetInnerHTML: {
-                          __html: _job === null || _job === void 0 ? void 0 : _job.description
-                        }
-                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
-                        dangerouslySetInnerHTML: {
-                          __html: _job === null || _job === void 0 ? void 0 : _job.responsibilities
-                        }
-                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
-                        dangerouslySetInnerHTML: {
-                          __html: _job === null || _job === void 0 ? void 0 : _job.requirements
-                        }
+                      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
+                        className: "d-flex align-items-start gap-3 mb-3",
+                        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
+                          className: "job-company-logo",
+                          children: (_job$company = _job.company) !== null && _job$company !== void 0 && _job$company.logo ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("img", {
+                            src: '/uploads/images/' + _job.company.logo,
+                            alt: ((_job$company2 = _job.company) === null || _job$company2 === void 0 ? void 0 : _job$company2.title) || 'Company'
+                          }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("span", {
+                            children: ((_job$company3 = _job.company) === null || _job$company3 === void 0 || (_job$company3 = _job$company3.title) === null || _job$company3 === void 0 ? void 0 : _job$company3.charAt(0)) || 'C'
+                          })
+                        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
+                          className: "flex-grow-1 min-w-0",
+                          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("h5", {
+                            className: "job-card-title mb-1",
+                            children: _job.title
+                          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
+                            className: "job-company-name",
+                            children: ((_job$company4 = _job.company) === null || _job$company4 === void 0 ? void 0 : _job$company4.title) || 'Company not specified'
+                          })]
+                        })]
+                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
+                        className: "d-flex flex-wrap gap-2 mb-3",
+                        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("span", {
+                          className: "job-meta",
+                          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("i", {
+                            className: "bi bi-briefcase me-1"
+                          }), _job.job_type || _job.type || 'Not specified']
+                        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("span", {
+                          className: "job-meta",
+                          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("i", {
+                            className: "bi bi-geo-alt me-1"
+                          }), _job.is_remote ? 'Remote' : _job.location || 'Not specified']
+                        }), _job.min_experience !== null && _job.min_experience !== undefined && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("span", {
+                          className: "job-meta",
+                          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("i", {
+                            className: "bi bi-clock me-1"
+                          }), _job.min_experience, _job.max_experience !== null && _job.max_experience !== undefined ? "\u2013".concat(_job.max_experience) : '+', " years"]
+                        })]
+                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("p", {
+                        className: "job-card-description mb-3",
+                        children: (_job$description = _job.description) === null || _job$description === void 0 ? void 0 : _job$description.replace(/<[^>]*>/g, '').trim()
+                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
+                        className: "d-flex justify-content-between align-items-center",
+                        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("strong", {
+                          className: "job-card-salary",
+                          children: _job.salary ? "PKR ".concat(Number(_job.salary).toLocaleString()) : 'Salary not specified'
+                        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("small", {
+                          className: "text-muted",
+                          children: _job.created_at ? new Date(_job.created_at).toLocaleDateString() : ''
+                        })]
                       })]
-                    })]
+                    })
                   }, "job-" + _job.id);
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
-                  className: "d-flex gap-2 align-items-center",
-                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("button", {
-                    className: "btn bj-btn-prime btn-link",
-                    onClick: prev,
-                    disabled: currentPage <= 1,
-                    style: {
-                      border: '1px solid lightslategrey'
-                    },
-                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("svg", {
-                      xmlns: "http://www.w3.org/2000/svg",
-                      width: "16",
-                      height: "16",
-                      fill: "currentColor",
-                      className: "bi bi-chevron-left",
-                      viewBox: "0 0 16 16",
-                      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("path", {
-                        fillRule: "evenodd",
-                        d: "M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"
+                  className: "job-pagination",
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
+                    className: "job-pagination-info",
+                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("strong", {
+                      children: pagination.total
+                    }), " jobs found", pagination.total > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("span", {
+                      children: ["Showing ", pagination.from, "\u2013", pagination.to, " of ", pagination.total]
+                    })]
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
+                    className: "job-pagination-controls",
+                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("button", {
+                      className: "job-page-btn",
+                      onClick: prev,
+                      disabled: currentPage <= 1,
+                      "aria-label": "Previous page",
+                      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("i", {
+                        className: "bi bi-chevron-left"
                       })
-                    })
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("span", {
-                    children: ["Showing page ", currentPage, " of ", lastPage]
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("button", {
-                    className: "btn bj-btn-prime btn-link",
-                    onClick: next,
-                    disabled: currentPage >= lastPage,
-                    style: {
-                      border: '1px solid lightslategrey'
-                    },
-                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("svg", {
-                      xmlns: "http://www.w3.org/2000/svg",
-                      width: "16",
-                      height: "16",
-                      fill: "currentColor",
-                      className: "bi bi-chevron-right",
-                      viewBox: "0 0 16 16",
-                      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("path", {
-                        fillRule: "evenodd",
-                        d: "M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"
+                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("span", {
+                      className: "job-page-number",
+                      children: [currentPage, " / ", lastPage]
+                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("button", {
+                      className: "job-page-btn",
+                      onClick: next,
+                      disabled: currentPage >= lastPage,
+                      "aria-label": "Next page",
+                      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("i", {
+                        className: "bi bi-chevron-right"
                       })
-                    })
+                    })]
                   })]
                 })]
               }), job ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.Fragment, {
@@ -17136,7 +17194,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
 
 
 
-var API_ROOT = 'http://127.0.0.1:8000/api';
+var API_ROOT = '/api';
 
 /** The job board route. Jobs have no page of their own, so open roles link here. */
 var JOB_BOARD_PATH = '/home';
@@ -18427,129 +18485,162 @@ function _arrayWithHoles(arr) { if (Array.isArray(arr)) return arr; }
 
 
 function SingleJob(props) {
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState2 = _slicedToArray(_useState, 2),
+    appliedJobs = _useState2[0],
+    setAppliedJobs = _useState2[1];
   function handleNavigation() {
     var _document$querySelect, _document$querySelect2, _document$querySelect3;
     (_document$querySelect = document.querySelector('.jb-single-job')) === null || _document$querySelect === void 0 || _document$querySelect.classList.add('bj-d-sm-none');
     (_document$querySelect2 = document.querySelector('.jb-jobs')) === null || _document$querySelect2 === void 0 || _document$querySelect2.classList.remove('jb-all-jobs');
     (_document$querySelect3 = document.querySelector('.jb-add-job-btn')) === null || _document$querySelect3 === void 0 || _document$querySelect3.classList.remove('bj-d-sm-none');
   }
-  var _react$useState = react__WEBPACK_IMPORTED_MODULE_0___default().useState([]),
-    _react$useState2 = _slicedToArray(_react$useState, 2),
-    appliedJobs = _react$useState2[0],
-    setAppliedJobs = _react$useState2[1];
-  var checkForAppliedJobs = function checkForAppliedJobs() {
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
     var _props$submissions;
-    var total = (_props$submissions = props.submissions) === null || _props$submissions === void 0 ? void 0 : _props$submissions.filter(function (submission) {
+    var total = ((_props$submissions = props.submissions) === null || _props$submissions === void 0 ? void 0 : _props$submissions.filter(function (submission) {
       return submission.user_id == props.authenticatedUser && submission.board_job_id == props.job.id;
-    });
+    })) || [];
     setAppliedJobs(total);
-  };
-  react__WEBPACK_IMPORTED_MODULE_0___default().useEffect(function () {
-    checkForAppliedJobs();
-  }, [props.job]);
+  }, [props.submissions, props.authenticatedUser, props.job]);
+  var hasApplied = appliedJobs.length > 0;
+  var isOwnJob = props.authenticatedUser == props.job.user_id;
+  var isCandidate = props.role == 2;
+  var experience = props.job.min_experience !== null && props.job.min_experience !== undefined ? "".concat(props.job.min_experience).concat(props.job.max_experience !== null && props.job.max_experience !== undefined ? "\u2013".concat(props.job.max_experience) : '+', " years") : 'Not specified';
+  var postedDate = props.job.created_at ? new Date(props.job.created_at).toLocaleDateString() : 'Recently';
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
     className: "jb-single-job w-lg-50 bj-d-sm-none d-lg-block",
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
       onClick: handleNavigation,
       className: "mb-3 jb-back-btn jb-back-sm-btn bj-gap-8",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("svg", {
-        style: {
-          color: 'black'
-        },
-        xmlns: "http://www.w3.org/2000/svg",
-        width: "24",
-        height: "24",
-        fill: "currentColor",
-        className: "bi bi-arrow-left-circle-fill",
-        viewBox: "0 0 16 16",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
-          d: "M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0m3.5 7.5a.5.5 0 0 1 0 1H5.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L5.707 7.5z"
-        })
+      role: "button",
+      tabIndex: 0,
+      onKeyDown: function onKeyDown(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleNavigation();
+        }
+      },
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("i", {
+        className: "bi bi-arrow-left-circle-fill"
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("strong", {
-        children: "Go back"
+        children: "Go back to jobs"
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
-      className: "d-lg-block position-sticky end-0",
+      className: "position-sticky",
       style: {
         top: '80px',
         alignSelf: 'flex-start'
       },
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
-        className: "card bg-one gorgeous-b-dashed",
+        className: "card bg-one job-detail-card",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
-          className: "card-header",
+          className: "card-body job-detail-header",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
-            className: "",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h3", {
-              children: props === null || props === void 0 ? void 0 : props.job.title
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("strong", {
-              children: props.company
+            className: "d-flex justify-content-between align-items-start gap-3",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+                className: "job-detail-label",
+                children: "JOB DETAILS"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h3", {
+                className: "job-detail-title mt-2",
+                children: props.job.title
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+                className: "job-detail-company",
+                children: props.company || 'Company'
+              })]
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+              className: "job-detail-icon",
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("i", {
+                className: "bi bi-briefcase"
+              })
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
-            className: "d-flex",
+            className: "d-flex flex-wrap gap-2 mt-3",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("span", {
+              className: "job-detail-badge",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("i", {
+                className: "bi bi-geo-alt"
+              }), props.job.is_remote ? 'Remote' : props.job.location || 'Location not specified']
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("span", {
+              className: "job-detail-badge",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("i", {
+                className: "bi bi-clock"
+              }), props.job.job_type || props.job.type || 'Not specified']
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("span", {
+              className: "job-detail-badge",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("i", {
+                className: "bi bi-briefcase"
+              }), experience]
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+            className: "job-detail-apply-row mt-4",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("strong", {
-                  children: props === null || props === void 0 ? void 0 : props.job.location
-                })
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("strong", {
-                  children: props === null || props === void 0 ? void 0 : props.job.job_type
-                })
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("small", {
+                className: "text-muted",
+                children: "Salary"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h4", {
+                className: "job-detail-salary mb-0",
+                children: props.job.salary ? "PKR ".concat(Number(props.job.salary).toLocaleString()) : 'Not specified'
               })]
-            }), (appliedJobs === null || appliedJobs === void 0 ? void 0 : appliedJobs.length) < 1 && props.authenticatedUser != props.job.user_id && props.role == 2 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
-              className: "ms-auto",
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_2__.Link, {
-                to: "/apply",
-                state: {
-                  job: props.job
-                },
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("button", {
-                  className: "btn bj-btn-prime text-prime",
-                  children: "Apply"
-                })
-              })
-            }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
-              className: "ms-auto",
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("button", {
-                className: "btn bj-btn-prime text-prime",
-                disabled: true,
-                children: props.role > 1 ? 'Applied' : 'Apply'
-              })
+            }), isCandidate && !isOwnJob && !hasApplied ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_2__.Link, {
+              to: "/apply",
+              state: {
+                job: props.job
+              },
+              className: "btn bj-btn-prime text-prime job-apply-btn",
+              children: ["Apply Now", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("i", {
+                className: "bi bi-arrow-right ms-2"
+              })]
+            }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("button", {
+              className: "btn bj-btn-prime text-prime job-apply-btn",
+              disabled: true,
+              children: hasApplied ? 'Already Applied' : 'Apply'
             })]
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
-          className: "card-body bg-one overflow-auto position-sticky",
-          style: {
-            height: '400px'
-          },
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
-            dangerouslySetInnerHTML: {
-              __html: props.job.description
-            }
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
-            dangerouslySetInnerHTML: {
-              __html: props.job.responsibilities
-            }
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
-            dangerouslySetInnerHTML: {
-              __html: props.job.requirements
-            }
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("span", {
-            children: [" Salary:", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("b", {
-              children: [" ", props === null || props === void 0 ? void 0 : props.job.salary, " "]
+          className: "card-body job-detail-content",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+            className: "job-detail-posted mb-4",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("i", {
+              className: "bi bi-calendar3 me-2"
+            }), "Posted on ", postedDate]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("section", {
+            className: "job-detail-section",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("h5", {
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("i", {
+                className: "bi bi-file-text me-2"
+              }), "Job Description"]
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+              className: "job-detail-html",
+              dangerouslySetInnerHTML: {
+                __html: props.job.description || ''
+              }
             })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("br", {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("span", {
-            children: ["Ability to ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("b", {
-              children: "relocate"
+          }), props.job.responsibilities && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("section", {
+            className: "job-detail-section",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("h5", {
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("i", {
+                className: "bi bi-list-check me-2"
+              }), "Responsibilities"]
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+              className: "job-detail-html",
+              dangerouslySetInnerHTML: {
+                __html: props.job.responsibilities
+              }
+            })]
+          }), props.job.requirements && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("section", {
+            className: "job-detail-section",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("h5", {
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("i", {
+                className: "bi bi-check2-circle me-2"
+              }), "Requirements"]
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+              className: "job-detail-html",
+              dangerouslySetInnerHTML: {
+                __html: props.job.requirements
+              }
             })]
           })]
-        }), appliedJobs === null || appliedJobs === void 0 ? void 0 : appliedJobs.map(function (jo) {
-          return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("p", {
-              children: jo.title
-            })
-          }, jo.id);
         })]
       })
     })]
@@ -18676,7 +18767,7 @@ function UpdateProfile(props) {
     },
     validate: validate,
     onSubmit: function onSubmit(values) {
-      _services_apiClient__WEBPACK_IMPORTED_MODULE_1__["default"].put('http://127.0.0.1:8000/api/save-profile/', {
+      _services_apiClient__WEBPACK_IMPORTED_MODULE_1__["default"].put('/api/save-profile/', {
         address: formik.values.address,
         phoneNumber: formik.values.phoneNumber,
         summary: formik.values.summary,
@@ -18692,7 +18783,7 @@ function UpdateProfile(props) {
     }
   });
   function saveProfile() {
-    _services_apiClient__WEBPACK_IMPORTED_MODULE_1__["default"].put('http://127.0.0.1:8000/api/save-profile/', _defineProperty(_defineProperty(_defineProperty({
+    _services_apiClient__WEBPACK_IMPORTED_MODULE_1__["default"].put('/api/save-profile/', _defineProperty(_defineProperty(_defineProperty({
       address: address,
       phoneNumber: phoneNumber,
       summary: summary
@@ -18971,7 +19062,7 @@ var YourJob = function YourJob(props) {
     lastPage = _useState10[0],
     setLastPage = _useState10[1];
   var getSubmissions = function getSubmissions() {
-    _services_apiClient__WEBPACK_IMPORTED_MODULE_2__["default"].get("http://127.0.0.1:8000/api/get-submissions?page=".concat(currentPage)).then(function (response) {
+    _services_apiClient__WEBPACK_IMPORTED_MODULE_2__["default"].get("/api/get-submissions?page=".concat(currentPage)).then(function (response) {
       setRole(response.data.role);
       setJobSubmissions(response.data.submissions.data);
       setNextPage(response.data.submissions.next_page_url);
@@ -19890,7 +19981,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_0__);
 
 var apiClient = axios__WEBPACK_IMPORTED_MODULE_0___default().create({
-  baseURL: 'http://127.0.0.1:8000',
+  baseURL: window.location.origin,
   withCredentials: true
 });
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (apiClient);

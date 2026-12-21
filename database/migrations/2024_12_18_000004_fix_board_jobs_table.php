@@ -1,37 +1,33 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\DB;
 
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * Populate missing search indexes for existing jobs.
      */
     public function up(): void
     {
-        // Add missing columns with appropriate defaults
-        Schema::table('board_jobs', function (Blueprint $table) {
-            $table->boolean('status')->default(true)->after('salary');
-            $table->string('search_index')->nullable()->after('status');
-        });
-
-        // Update existing records to have proper values
-        DB::table('board_jobs')->update([
-            'status' => true,
-            'search_index' => DB::raw('CONCAT(title, " ", description)')
-        ]);
+        DB::table('board_jobs')
+            ->where(function ($query) {
+                $query->whereNull('search_index')
+                    ->orWhere('search_index', '');
+            })
+            ->update([
+                'search_index' => DB::raw(
+                    "CONCAT(COALESCE(title, ''), ' ', COALESCE(description, ''))"
+                ),
+            ]);
     }
 
     /**
-     * Reverse the migrations.
+     * No destructive rollback: preserve existing search data.
      */
     public function down(): void
     {
-        Schema::table('board_jobs', function (Blueprint $table) {
-            $table->dropColumn(['status', 'search_index']);
-        });
+        // Intentionally left empty.
     }
 };

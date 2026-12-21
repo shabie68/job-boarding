@@ -28,7 +28,7 @@ const RecruiterJobs = (props) => {
 			return _submission.id != submission.id && _submission.board_job.id == submission.board_job.id
 		})
 
-		apiClient.post('http://127.0.0.1:8000/api/accept/submission/' + submission.id, {
+		apiClient.post('/api/accept/submission/' + submission.id, {
 			id: submission.user_id,
 			message: 'Congraturlations! You have been selected for the job ' + submission.board_job.title,
 			rejectedSubmissions: rejectedSubmissions
@@ -45,7 +45,7 @@ const RecruiterJobs = (props) => {
 	const sendMessage = () => {
 		setSendMessages((prevMessages) => [...prevMessages, msg])
 		setReceivedMessages((prevMessages) => [...prevMessages, context.message])
-		apiClient.post('http://127.0.0.1:8000/api/send-msg', {
+		apiClient.post('/api/send-msg', {
 			id: context?.user_id,
 			message: msg
 		})

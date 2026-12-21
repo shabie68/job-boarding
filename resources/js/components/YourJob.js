@@ -20,7 +20,7 @@ const YourJob = (props) => {
 
 
 	const getSubmissions = () => {
-		 apiClient.get(`http://127.0.0.1:8000/api/get-submissions?page=${currentPage}` )
+		 apiClient.get(`/api/get-submissions?page=${currentPage}` )
 		 .then((response) => {
 		 	setRole(response.data.role)
 		 	setJobSubmissions(response.data.submissions.data)

@@ -30,11 +30,15 @@ class CompanyController extends Controller
     
         $logo = null;
 
-        if($request->file('logo')) {
-            $destinationPath = 'uploads\images';
+        if ($request->hasFile('logo')) {
+            $destinationPath = public_path('uploads/images');
+
+            if (!is_dir($destinationPath)) {
+                mkdir($destinationPath, 0755, true);
+            }
+
             $logo = $request->file('logo')->getClientOriginalName();
-            $request->file('logo')->move(public_path($destinationPath), $logo);  
-             
+            $request->file('logo')->move($destinationPath, $logo);
         }
 
     	$company = Company::create([

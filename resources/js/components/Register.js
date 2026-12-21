@@ -28,10 +28,10 @@ const Register = (props) => {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        axios.get('http://127.0.0.1:8000/sanctum/csrf-cookie')
+        axios.get('/sanctum/csrf-cookie')
 	    .then(response => {
             setLoading(true)
-	        apiClient.post('http://127.0.0.1:8000/register', {
+	        apiClient.post('/register', {
 	        	name: name,
 	            email: email,
 	            password: password,

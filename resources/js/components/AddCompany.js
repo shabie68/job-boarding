@@ -101,7 +101,7 @@ function AddCompany() {
 	    formData.append('locations', formik.values.locations)
 	    formData.append('contact_information', JSON.stringify(contactInformation))
 	    formData.append('_method', 'put')
-		apiClient.post('http://127.0.0.1:8000/api/company/store', formData)
+		apiClient.post('/api/company/store', formData)
 		.then((response) => {
 			// window.location = '/companies'
 			navigate('/companies', {
@@ -176,7 +176,7 @@ function AddCompany() {
 	    formData.append('contact_information', JSON.stringify(contactInformation))
 	    formData.append('_method', 'put')
 
-		apiClient.post('http://127.0.0.1:8000/api/company/store', formData)
+		apiClient.post('/api/company/store', formData)
 		.then((response) => {
 			// window.location = '/companies'
 			navigate('/companies', {

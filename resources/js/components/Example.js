@@ -82,7 +82,7 @@ function Example() {
     }
     
     const logout = () => {
-        apiClient.post('http://127.0.0.1:8000/logout').then(response => {
+        apiClient.post('/logout').then(response => {
             if (response.status === 204) {
                 window.location = '/login'
             }

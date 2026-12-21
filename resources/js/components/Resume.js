@@ -47,7 +47,7 @@ function Resume(props) {
 	    formData.append('_method', 'put')
 
 
-		apiClient.post('http://127.0.0.1:8000/api/apply/candidate/'+context.user_id + '/job/' + context.board_job_id, formData)
+		apiClient.post('/api/apply/candidate/'+context.user_id + '/job/' + context.board_job_id, formData)
 		.then((response) => {
 			props.updateJobContext({user_id: response.data.submission.user_id, board_job_id: response.data.submission.board_job_id, submission: response.data.submission})
 			navigate('/job-questions' )
@@ -74,7 +74,7 @@ function Resume(props) {
 	      // };
 
 
-	      // apiClient.post('http://127.0.0.1:8000/api/apply/candidate/' + location.state.job.user_id + '/job/' + submission.board_job_id, data)
+	      // apiClient.post('/api/apply/candidate/' + location.state.job.user_id + '/job/' + submission.board_job_id, data)
 	      //   .then((response) => {
 	      //     props.updateJobContext({
 	      //       user_id: location.state.job.user_id,
@@ -94,7 +94,7 @@ function Resume(props) {
 		    formData.append('_method', 'put')
 
 
-			apiClient.post('http://127.0.0.1:8000/api/apply/candidate/'+context.user_id + '/job/' + context.board_job_id, formData)
+			apiClient.post('/api/apply/candidate/'+context.user_id + '/job/' + context.board_job_id, formData)
 			.then((response) => {
 				props.updateJobContext({user_id: response.data.submission.user_id, board_job_id: response.data.submission.board_job_id, submission: response.data.submission})
 				navigate('/job-questions' )

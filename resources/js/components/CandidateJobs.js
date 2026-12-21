@@ -22,7 +22,7 @@ const CandidateJobs = (props) => {
 	const sendMessage = (company_id) => {
 
 		setSendMessages((prevMessages) => [...prevMessages, msg])
-		apiClient.post('http://127.0.0.1:8000/api/send-msg/', {
+		apiClient.post('/api/send-msg/', {
           id: company_id,
           message: msg
          })

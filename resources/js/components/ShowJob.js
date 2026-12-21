@@ -29,6 +29,13 @@ function ShowJob(props) {
     }
     ])
 
+    const [pagination, setPagination] = useState({
+        total: 0,
+        perPage: 10,
+        from: null,
+        to: null,
+    });
+
     const [jobs, setJobs] = useState([]);
     const [role, setRole] = useState(0);
 
@@ -84,7 +91,7 @@ function ShowJob(props) {
 
       function startChat() {
 
-         apiClient.post('http://127.0.0.1:8000/api/start-chat/', {
+         apiClient.post('/api/start-chat/', {
           id: selectedUser,
           message: message
          })
@@ -126,7 +133,7 @@ function ShowJob(props) {
             }
         });
 
-        return 'http://127.0.0.1:8000/api/show-jobs?' + params.toString();
+        return '/api/show-jobs?' + params.toString();
     };
 
   
@@ -160,9 +167,17 @@ function ShowJob(props) {
         }
 
         const jobList = data.jobs?.data ?? [];
+        console.log('Sample job data:', jobList[0]);
 
         setJobs(jobList);
         setLastPage(data.jobs?.last_page ?? 1);
+
+        setPagination({
+            total: data.jobs?.total ?? 0,
+            perPage: data.jobs?.per_page ?? 10,
+            from: data.jobs?.from ?? null,
+            to: data.jobs?.to ?? null,
+        });
         setJob(jobList[0] ?? null);
         setCompanyId(data.company_id);
         setCompany(data.company);
@@ -300,10 +315,10 @@ function ShowJob(props) {
 
     async function getJob(id) {
 
-        const response = await fetch('http://127.0.0.1:8000/api/single-job/'+id);
+        const response = await fetch('/api/single-job/'+id);
         const _job = await response.json();
 
-        apiClient.get('http://127.0.0.1:8000/api/single-job/'+id)
+        apiClient.get('/api/single-job/'+id)
         .then(function(response) {
             setJob(response.data.job)
             // document.querySelector('.jb-single-job')?.classList.remove('d-sm-none')
@@ -330,7 +345,7 @@ function ShowJob(props) {
       setReceivedMessages((prevMessages) => [...prevMessages, message])
       // props.updateMessageContext((prevMessages) => [...prevMessages, message])
       props.updateMessageContext((prevObj) => [...prevObj, {senderName: 'You', message: message}])
-      apiClient.post('http://127.0.0.1:8000/api/send-msg', {
+      apiClient.post('/api/send-msg', {
           id: Number(company_id),
           message: message
          })
@@ -357,12 +372,16 @@ function ShowJob(props) {
               <p>Find your perfect job with advanced filters</p>
             </div>
 
-            <div className="my-4">
-              <div className="row g-3">
-                {/* Advanced search – shared SearchFilters component (also used on /search-new) */}
-                <div className="col-lg-3">
-                  <SearchFilters filters={filters} onFiltersChange={handleFiltersChange} />
-                </div>
+            <div className="my-4 job-search-layout">
+              <div className="row g-4 align-items-start">
+
+                  {/* Advanced Filters */}
+                  <div className="col-12 col-lg-3 job-filter-column">
+                      <SearchFilters
+                          filters={filters}
+                          onFiltersChange={handleFiltersChange}
+                      />
+                  </div>
 
                 <div className="col-lg-9">
               <div>
@@ -413,55 +432,154 @@ function ShowJob(props) {
                           )}
 
                           {!loading && jobs.length === 0 && (
-                            <div className="text-center py-4 text-muted">
-                              No jobs match your filters. Try clearing some filters.
+                            <div className="job-empty-state">
+                                <div className="job-empty-icon">
+                                    <i className="bi bi-search"></i>
+                                </div>
+
+                                <h5>No jobs found</h5>
+
+                                <p>
+                                    We couldn't find any jobs matching your search.
+                                    Try adjusting your filters or start a fresh search.
+                                </p>
+
+                                <button
+                                    type="button"
+                                    className="job-empty-clear-btn"
+                                    onClick={() => setFilters(DEFAULT_FILTERS)}
+                                >
+                                    <i className="bi bi-arrow-counterclockwise me-2"></i>
+                                    Clear All Filters
+                                </button>
                             </div>
-                          )}
+                        )}
 
                           {jobs.map(_job => (
 
-                             <div className={`card bg-one mb-3 ${job?.id === _job.id ? "bj-border" : ""}`}  key={"job-"+_job.id} style={{cursor: 'pointer'}}
-                             onClick={()=> {getJob(_job.id)}}>
-                              <div className="card-header">
-                                  
-                                  <div className="d-flex justify-content-between">
-                                    <h3 className="">{_job.title}</h3>
-                                    <img src={'/uploads/images/' + _job.company?.logo} className="bj-w-10" />
-                                  </div>
-                                  <strong>{_job?.company?.title}</strong>
-                              </div>
 
-                               <div className="card-body">
-                                   
+<div
+    className={`card bg-one mb-3 job-listing-card ${
+        job?.id === _job.id ? "bj-border" : ""
+    }`}
+    key={"job-" + _job.id}
+    onClick={() => getJob(_job.id)}
+    role="button"
+    tabIndex={0}
+    onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            getJob(_job.id);
+        }
+    }}
+>
+    <div className="card-body">
+        <div className="d-flex align-items-start gap-3 mb-3">
+            <div className="job-company-logo">
+                {_job.company?.logo ? (
+                    <img
+                        src={'/uploads/images/' + _job.company.logo}
+                        alt={_job.company?.title || 'Company'}
+                    />
+                ) : (
+                    <span>
+                        {_job.company?.title?.charAt(0) || 'C'}
+                    </span>
+                )}
+            </div>
 
-                                  <div dangerouslySetInnerHTML={{__html: _job?.description}}></div>
+            <div className="flex-grow-1 min-w-0">
+                <h5 className="job-card-title mb-1">
+                    {_job.title}
+                </h5>
+                <div className="job-company-name">
+                    {_job.company?.title || 'Company not specified'}
+                </div>
+            </div>
+        </div>
 
-                                  <div dangerouslySetInnerHTML={{__html: _job?.responsibilities}} />
+        <div className="d-flex flex-wrap gap-2 mb-3">
+            <span className="job-meta">
+                <i className="bi bi-briefcase me-1"></i>
+                {_job.job_type || _job.type || 'Not specified'}
+            </span>
 
-                                  <div dangerouslySetInnerHTML={{__html: _job?.requirements}} />
-                               </div>
-                           </div>
+            <span className="job-meta">
+                <i className="bi bi-geo-alt me-1"></i>
+                {_job.is_remote ? 'Remote' : (_job.location || 'Not specified')}
+            </span>
+
+            {(_job.min_experience !== null &&
+              _job.min_experience !== undefined) && (
+                <span className="job-meta">
+                    <i className="bi bi-clock me-1"></i>
+                    {_job.min_experience}
+                    {_job.max_experience !== null &&
+                     _job.max_experience !== undefined
+                        ? `–${_job.max_experience}`
+                        : '+'} years
+                </span>
+            )}
+        </div>
+
+        <p className="job-card-description mb-3">
+            {_job.description?.replace(/<[^>]*>/g, '').trim()}
+        </p>
+
+        <div className="d-flex justify-content-between align-items-center">
+            <strong className="job-card-salary">
+                {_job.salary
+                    ? `PKR ${Number(_job.salary).toLocaleString()}`
+                    : 'Salary not specified'}
+            </strong>
+
+            <small className="text-muted">
+                {_job.created_at
+                    ? new Date(_job.created_at).toLocaleDateString()
+                    : ''}
+            </small>
+        </div>
+    </div>
+</div>
+
                            ))}
 
 
-                           <div className="d-flex gap-2 align-items-center">
-                             <button className="btn bj-btn-prime btn-link"  onClick={prev} disabled={currentPage <= 1} style={{border: '1px solid lightslategrey'}}>
+                           <div className="job-pagination">
+    <div className="job-pagination-info">
+        <strong>{pagination.total}</strong> jobs found
 
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" className="bi bi-chevron-left" viewBox="0 0 16 16">
-                                <path fillRule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"/>
-                              </svg>
-                             </button>
+        {pagination.total > 0 && (
+            <span>
+                Showing {pagination.from}–{pagination.to} of {pagination.total}
+            </span>
+        )}
+    </div>
 
-                             <span>
-                              Showing page {currentPage} of {lastPage}
-                             </span>
+    <div className="job-pagination-controls">
+        <button
+            className="job-page-btn"
+            onClick={prev}
+            disabled={currentPage <= 1}
+            aria-label="Previous page"
+        >
+            <i className="bi bi-chevron-left"></i>
+        </button>
 
-                            <button className="btn bj-btn-prime btn-link" onClick={next} disabled={currentPage >= lastPage} style={{border: '1px solid lightslategrey'}}>
-                              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" className="bi bi-chevron-right" viewBox="0 0 16 16">
-                                <path fillRule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/>
-                              </svg>
-                            </button>
-                          </div>
+        <span className="job-page-number">
+            {currentPage} / {lastPage}
+        </span>
+
+        <button
+            className="job-page-btn"
+            onClick={next}
+            disabled={currentPage >= lastPage}
+            aria-label="Next page"
+        >
+            <i className="bi bi-chevron-right"></i>
+        </button>
+    </div>
+</div>
                        </div>
 
                       {job ?

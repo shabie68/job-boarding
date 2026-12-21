@@ -62,7 +62,7 @@ function ShowJobOptimized(props) {
   const sendMessage = useCallback((recipientId) => {
     if (!recipientId || !msgContext?.message) return;
     
-    apiClient.post('http://127.0.0.1:8000/api/send-message/', {
+    apiClient.post('/api/send-message/', {
       id: recipientId,
       message: msgContext.message
     }).then(() => {

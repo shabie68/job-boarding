@@ -19,9 +19,9 @@ const Login = (props) => {
         setError(false)
         setLoading(true)
         e.preventDefault();
-        axios.get('http://127.0.0.1:8000/sanctum/csrf-cookie')
+        axios.get('/sanctum/csrf-cookie')
 	    .then(response => {
-	        apiClient.post('http://127.0.0.1:8000/login', {
+	        apiClient.post('/login', {
 	            email: email,
 	            password: password
 	        })
