@@ -23,6 +23,7 @@ class BoardJobController extends Controller
             'location' => 'required|string|max:255',
             'type' => 'required|string|max:255',
             'responsibilities' => 'required|string',
+            'category' => 'required|string|max:100',
             'requirements' => 'required|string',
             'salary' => 'required|numeric',
         ]);
@@ -32,6 +33,7 @@ class BoardJobController extends Controller
             "company_id" => auth()->user()->company->id,
     		"title" => $request->title,
     		"description" => $request->description,
+            "category" => $request->category,
     		"location" => $request->location,
     		"type" => $request->type,
     		"responsibilities" => $request->responsibilities,

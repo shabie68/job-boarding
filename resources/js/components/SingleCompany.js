@@ -1384,46 +1384,107 @@ function RoleRow({ job }) {
 
 /* ------------------------------------------------------------------- page */
 
+
 function SingleCompany() {
     const navigate = useNavigate();
     const { id } = useParams();
     const location = useLocation();
 
-    // The company (and the signed-in user) are passed by the companies list through router
-    // state, so the page renders instantly. Opening the URL directly has no state.
-    const company = location.state?.company ?? null;
-    const viewerName = typeof location.state?.user?.name === 'string' ? location.state.user.name : '';
+    // Use router state for instant navigation, provided it matches the URL.
+    const initialCompany =
+        String(location.state?.company?.id) === String(id)
+            ? location.state.company
+            : null;
 
-    const [reviews, setReviews] = useState(() => normalizeReviews(company?.feedback));
+    const [company, setCompany] = useState(initialCompany);
+    const [companyLoading, setCompanyLoading] = useState(!initialCompany);
+
+    const viewerName =
+        typeof location.state?.user?.name === 'string'
+            ? location.state.user.name
+            : '';
+
+    const [reviews, setReviews] = useState(() =>
+        normalizeReviews(initialCompany?.feedback)
+    );
     const [showForm, setShowForm] = useState(false);
     const [myRating, setMyRating] = useState(0);
     const [comment, setComment] = useState('');
     const [formError, setFormError] = useState('');
     const [submitting, setSubmitting] = useState(false);
-    const [toast, setToast] = useState(null); // { type: 'success' | 'error', text }
+    const [toast, setToast] = useState(null);
     const [logoFailed, setLogoFailed] = useState(false);
-    const [roles, setRoles] = useState({ state: 'idle', items: [] }); // idle | loading | ready | error
+    const [roles, setRoles] = useState({ state: 'idle', items: [] });
 
     const companyId = company?.id;
 
+    // Load company details when opened directly or refreshed.
+    useEffect(() => {
+        if (String(company?.id) === String(id)) {
+            setCompanyLoading(false);
+            return undefined;
+        }
+
+        let cancelled = false;
+
+        setCompany(null);
+        setCompanyLoading(true);
+        setReviews([]);
+        setRoles({ state: 'idle', items: [] });
+
+        apiClient
+            .get(`${API_ROOT}/company/show-company/${id}`)
+            .then((response) => {
+                if (cancelled) return;
+
+                const fetchedCompany = response.data.company;
+
+                setCompany(fetchedCompany);
+                setReviews(normalizeReviews(fetchedCompany?.feedback));
+                setLogoFailed(false);
+                setCompanyLoading(false);
+            })
+            .catch(() => {
+                if (cancelled) return;
+
+                setCompany(null);
+                setCompanyLoading(false);
+            });
+
+        return () => {
+            cancelled = true;
+        };
+    }, [id, company?.id]);
+
+    // Automatically dismiss notifications.
     useEffect(() => {
         if (!toast) return undefined;
+
         const timer = setTimeout(() => setToast(null), 5000);
         return () => clearTimeout(timer);
     }, [toast]);
 
-    // Active job posts for this company. Best effort: the page works without them.
+    // Active job posts for this company. Best effort.
     useEffect(() => {
         if (!companyId) return undefined;
+
         let cancelled = false;
         setRoles({ state: 'loading', items: [] });
 
-        fetchAllPages(`${API_ROOT}/jobs/search`, { company_id: companyId, per_page: 50 }, (body) => body.jobs)
+        fetchAllPages(
+            `${API_ROOT}/jobs/search`,
+            { company_id: companyId, per_page: 50 },
+            (body) => body.jobs
+        )
             .then((items) => {
-                if (!cancelled) setRoles({ state: 'ready', items });
+                if (!cancelled) {
+                    setRoles({ state: 'ready', items });
+                }
             })
             .catch(() => {
-                if (!cancelled) setRoles({ state: 'error', items: [] });
+                if (!cancelled) {
+                    setRoles({ state: 'error', items: [] });
+                }
             });
 
         return () => {
@@ -1432,7 +1493,21 @@ function SingleCompany() {
     }, [companyId]);
 
     const summary = useMemo(() => ratingSummary(reviews), [reviews]);
-    const contact = useMemo(() => contactDetails(company?.contact_information), [company]);
+    const contact = useMemo(
+        () => contactDetails(company?.contact_information),
+        [company]
+    );
+
+    if (companyLoading) {
+        return (
+            <div className="scp-page">
+                <style>{PAGE_CSS}</style>
+                <div className="scp-missing">
+                    <p>Loading company details...</p>
+                </div>
+            </div>
+        );
+    }
 
     if (!company) {
         return (
@@ -1442,8 +1517,7 @@ function SingleCompany() {
                     <span className="scp-missing-icon"><BuildingIcon /></span>
                     <h1>We couldn&rsquo;t find that company</h1>
                     <p>
-                        This page is opened from the companies list, so a refresh or a direct link can&rsquo;t
-                        load the company on its own. Go back to the list and open the company again.
+                        This company may no longer exist or the link may be incorrect.
                     </p>
                     <Link to="/companies" className="scp-btn scp-btn-primary">
                         <ChevronLeftIcon /> Back to companies
@@ -1453,13 +1527,21 @@ function SingleCompany() {
         );
     }
 
-    const hasReviewed = Boolean(viewerName) && reviews.some((review) => review.name === viewerName);
+    const hasReviewed = Boolean(viewerName) &&
+        reviews.some((review) => review.name === viewerName);
+
     const canReview = Boolean(viewerName) && !hasReviewed;
     const website = websiteHref(company.website);
     const industry = industryLabel(company.industry);
-    const description = typeof company.description === 'string' ? company.description : '';
+    const description = typeof company.description === 'string'
+        ? company.description
+        : '';
+
     const employees =
-        company.total_employees != null && company.total_employees !== '' ? company.total_employees : null;
+        company.total_employees != null && company.total_employees !== ''
+            ? company.total_employees
+            : null;
+
     const visibleRoles = roles.items.slice(0, ROLES_SHOWN);
     const hiddenRoles = roles.items.length - visibleRoles.length;
 
@@ -1485,10 +1567,12 @@ function SingleCompany() {
         if (submitting) return;
 
         const text = comment.trim();
+
         if (myRating < 1) {
             setFormError('Please choose a star rating before posting your review.');
             return;
         }
+
         if (!text) {
             setFormError('Please write a few words about your experience.');
             return;
@@ -1497,7 +1581,13 @@ function SingleCompany() {
         setFormError('');
         setSubmitting(true);
 
-        const review = { rating: myRating, comment: text, name: viewerName, created_at: new Date().toISOString() };
+        const review = {
+            rating: myRating,
+            comment: text,
+            name: viewerName,
+            created_at: new Date().toISOString()
+        };
+
         const formData = new FormData();
         formData.append('feedback', JSON.stringify(review));
         formData.append('_method', 'put');
@@ -1505,12 +1595,22 @@ function SingleCompany() {
         apiClient
             .post(`${API_ROOT}/company/add-review/${company.id ?? id}`, formData)
             .then(() => {
-                setReviews((previous) => normalizeReviews([...previous, review]));
-                setToast({ type: 'success', text: 'Thanks! Your review has been posted.' });
+                setReviews((previous) =>
+                    normalizeReviews([...previous, review])
+                );
+
+                setToast({
+                    type: 'success',
+                    text: 'Thanks! Your review has been posted.'
+                });
+
                 cancelForm();
             })
             .catch(() => {
-                setToast({ type: 'error', text: 'We couldn’t post your review. Please try again in a moment.' });
+                setToast({
+                    type: 'error',
+                    text: 'We couldn’t post your review. Please try again in a moment.'
+                });
             })
             .finally(() => setSubmitting(false));
     };
@@ -1530,7 +1630,12 @@ function SingleCompany() {
                 >
                     {toast.type === 'error' ? <AlertIcon /> : <CheckCircleIcon />}
                     <span className="scp-alert-text">{toast.text}</span>
-                    <button type="button" className="scp-alert-close" aria-label="Dismiss" onClick={() => setToast(null)}>
+                    <button
+                        type="button"
+                        className="scp-alert-close"
+                        aria-label="Dismiss"
+                        onClick={() => setToast(null)}
+                    >
                         <DismissIcon />
                     </button>
                 </div>
@@ -1541,31 +1646,52 @@ function SingleCompany() {
                     <div className="scp-hero-head">
                         <div className="scp-logo" aria-hidden="true">
                             {company.logo && !logoFailed ? (
-                                <img src={`/uploads/images/${company.logo}`} alt="" onError={() => setLogoFailed(true)} />
+                                <img
+                                    src={`/uploads/images/${company.logo}`}
+                                    alt=""
+                                    onError={() => setLogoFailed(true)}
+                                />
                             ) : (
                                 (company.title || '?').charAt(0).toUpperCase()
                             )}
                         </div>
+
                         <div className="scp-hero-title">
-                            {industry && <span className="scp-industry">{industry}</span>}
-                            <h1 id="scp-company-name" className="scp-title">{company.title}</h1>
+                            {industry && (
+                                <span className="scp-industry">{industry}</span>
+                            )}
+
+                            <h1 id="scp-company-name" className="scp-title">
+                                {company.title}
+                            </h1>
+
                             {summary ? (
                                 <div className="scp-hero-rating">
                                     <Stars value={summary.average} size={15} />
                                     <strong>{summary.average.toFixed(1)}</strong>
-                                    <span>· {summary.count} {summary.count === 1 ? 'review' : 'reviews'}</span>
+                                    <span>
+                                        · {summary.count} {summary.count === 1 ? 'review' : 'reviews'}
+                                    </span>
                                 </div>
                             ) : (
-                                <div className="scp-hero-rating is-empty">No reviews yet</div>
+                                <div className="scp-hero-rating is-empty">
+                                    No reviews yet
+                                </div>
                             )}
                         </div>
                     </div>
 
                     <h2 className="scp-section-label">Who we are</h2>
+
                     {description ? (
-                        <div className="scp-desc" dangerouslySetInnerHTML={{ __html: description }} />
+                        <div
+                            className="scp-desc"
+                            dangerouslySetInnerHTML={{ __html: description }}
+                        />
                     ) : (
-                        <p className="scp-desc-empty">This company has not added a description yet.</p>
+                        <p className="scp-desc-empty">
+                            This company has not added a description yet.
+                        </p>
                     )}
                 </div>
 
@@ -1573,25 +1699,27 @@ function SingleCompany() {
                     <FactTile icon={<UsersIcon size={18} />} label="Total employees">
                         {employees != null ? employees : <span className="scp-muted">Not specified</span>}
                     </FactTile>
+
                     <FactTile icon={<MapPinIcon size={18} />} label="Location">
-                        {company.locations ? company.locations : <span className="scp-muted">Not specified</span>}
+                        {company.locations || <span className="scp-muted">Not specified</span>}
                     </FactTile>
+
                     <FactTile icon={<BriefcaseIcon size={18} />} label="Industry">
-                        {industry ? industry : <span className="scp-muted">Not specified</span>}
+                        {industry || <span className="scp-muted">Not specified</span>}
                     </FactTile>
+
                     {roles.state !== 'error' && (
                         <FactTile icon={<BuildingIcon size={18} />} label="Open roles">
                             {roles.state === 'ready' ? (
-                                roles.items.length > 0 ? (
-                                    `${roles.items.length} open ${roles.items.length === 1 ? 'role' : 'roles'}`
-                                ) : (
-                                    <span className="scp-muted">None right now</span>
-                                )
+                                roles.items.length > 0
+                                    ? `${roles.items.length} open ${roles.items.length === 1 ? 'role' : 'roles'}`
+                                    : <span className="scp-muted">None right now</span>
                             ) : (
                                 <span className="scp-skel" aria-label="Loading open roles" />
                             )}
                         </FactTile>
                     )}
+
                     {website && (
                         <FactTile full icon={<GlobeIcon size={18} />} label="Website">
                             <a href={website} target="_blank" rel="noopener noreferrer">
@@ -1599,11 +1727,13 @@ function SingleCompany() {
                             </a>
                         </FactTile>
                     )}
+
                     {contact.email && (
                         <FactTile full icon={<MailIcon size={18} />} label="Contact email">
                             <a href={`mailto:${contact.email}`}>{contact.email}</a>
                         </FactTile>
                     )}
+
                     {contact.phone && (
                         <FactTile full icon={<PhoneIcon size={18} />} label="Phone">
                             <a href={`tel:${phoneHref(contact.phone)}`}>{contact.phone}</a>
@@ -1616,8 +1746,13 @@ function SingleCompany() {
                 <section className="scp-panel" aria-labelledby="scp-feedback-title">
                     <div className="scp-panel-head">
                         <h2 id="scp-feedback-title">Feedback</h2>
+
                         {canReview && !showForm && (
-                            <button type="button" className="scp-btn scp-btn-primary scp-btn-sm" onClick={openForm}>
+                            <button
+                                type="button"
+                                className="scp-btn scp-btn-primary scp-btn-sm"
+                                onClick={openForm}
+                            >
                                 <PlusIcon /> Write a review
                             </button>
                         )}
@@ -1634,8 +1769,9 @@ function SingleCompany() {
                         <div className="scp-reviewed">
                             <CheckCircleIcon />
                             <span>
-                                <strong>Thanks, {firstNameOf(viewerName)}!</strong> You&rsquo;ve already reviewed{' '}
-                                {company.title}. Your review is in the Reviews panel.
+                                <strong>Thanks, {firstNameOf(viewerName)}!</strong>
+                                {' '}You&rsquo;ve already reviewed {company.title}.
+                                Your review is in the Reviews panel.
                             </span>
                         </div>
                     )}
@@ -1645,10 +1781,14 @@ function SingleCompany() {
                             <span className="scp-prompt-icon"><ChatIcon size={26} /></span>
                             <h3>Share your experience</h3>
                             <p>
-                                Worked with {company.title}? Rate the company and tell others what to expect. Reviews
-                                are checked by the company, so keep them fair and accurate.
+                                Worked with {company.title}? Rate the company and tell others what to expect.
+                                Reviews are checked by the company, so keep them fair and accurate.
                             </p>
-                            <button type="button" className="scp-btn scp-btn-primary" onClick={openForm}>
+                            <button
+                                type="button"
+                                className="scp-btn scp-btn-primary"
+                                onClick={openForm}
+                            >
                                 <PlusIcon /> Write a review
                             </button>
                         </div>
@@ -1667,8 +1807,11 @@ function SingleCompany() {
                                     }}
                                 />
                             </div>
+
                             <div>
-                                <label className="scp-form-label" htmlFor="scp-comment">Your review</label>
+                                <label className="scp-form-label" htmlFor="scp-comment">
+                                    Your review
+                                </label>
                                 <textarea
                                     id="scp-comment"
                                     className="scp-textarea"
@@ -1682,19 +1825,31 @@ function SingleCompany() {
                                         if (formError) setFormError('');
                                     }}
                                 />
-                                <span className="scp-counter">{comment.length}/{COMMENT_MAX_LENGTH}</span>
+                                <span className="scp-counter">
+                                    {comment.length}/{COMMENT_MAX_LENGTH}
+                                </span>
                             </div>
-                            {formError && <p className="scp-error-text" role="alert">{formError}</p>}
+
+                            {formError && (
+                                <p className="scp-error-text" role="alert">{formError}</p>
+                            )}
+
                             <div className="scp-form-actions">
-                                <button type="submit" className="scp-btn scp-btn-primary" disabled={submitting}>
+                                <button
+                                    type="submit"
+                                    className="scp-btn scp-btn-primary"
+                                    disabled={submitting}
+                                >
                                     {submitting ? (
                                         <>
-                                            <span className="scp-spinner" aria-hidden="true" /> Posting…
+                                            <span className="scp-spinner" aria-hidden="true" />
+                                            Posting…
                                         </>
                                     ) : (
                                         'Post review'
                                     )}
                                 </button>
+
                                 <button
                                     type="button"
                                     className="scp-btn scp-btn-ghost"
@@ -1711,7 +1866,9 @@ function SingleCompany() {
                 <section className="scp-panel" aria-labelledby="scp-reviews-title">
                     <div className="scp-panel-head">
                         <h2 id="scp-reviews-title">
-                            Reviews {reviews.length > 0 && <span className="scp-count">{reviews.length}</span>}
+                            Reviews {reviews.length > 0 && (
+                                <span className="scp-count">{reviews.length}</span>
+                            )}
                         </h2>
                     </div>
 
@@ -1719,14 +1876,21 @@ function SingleCompany() {
                         <div className="scp-empty">
                             <span className="scp-empty-icon"><ChatIcon size={26} /></span>
                             <h3>No reviews yet</h3>
-                            <p>There are no reviews for this company yet. Be the first to share your experience.</p>
+                            <p>
+                                There are no reviews for this company yet.
+                                Be the first to share your experience.
+                            </p>
                         </div>
                     ) : (
                         <>
                             <RatingSummary reviews={reviews} summary={summary} />
                             <ul className="scp-reviews">
                                 {reviews.map((review) => (
-                                    <ReviewItem key={review.key} review={review} mine={review.name === viewerName} />
+                                    <ReviewItem
+                                        key={review.key}
+                                        review={review}
+                                        mine={review.name === viewerName}
+                                    />
                                 ))}
                             </ul>
                         </>
@@ -1740,15 +1904,18 @@ function SingleCompany() {
                         <h2 id="scp-roles-title">
                             Open roles <span className="scp-count">{roles.items.length}</span>
                         </h2>
+
                         <Link to={JOB_BOARD_PATH} className="scp-btn scp-btn-outline scp-btn-sm">
                             Browse all jobs <ChevronRightIcon />
                         </Link>
                     </div>
+
                     <ul className="scp-role-list">
                         {visibleRoles.map((job) => (
                             <RoleRow key={job.id ?? job.title} job={job} />
                         ))}
                     </ul>
+
                     {hiddenRoles > 0 && (
                         <p className="scp-more">
                             + {hiddenRoles} more open {hiddenRoles === 1 ? 'role' : 'roles'} on the{' '}
@@ -1760,5 +1927,6 @@ function SingleCompany() {
         </div>
     );
 }
+
 
 export default SingleCompany;

@@ -13,7 +13,7 @@ class JobController extends Controller
      */
     public function index(Request $request)
     {
-        $query = BoardJob::with('company', 'skills')->where('status', 'active');
+        $query = BoardJob::with('company')->where('status', 1);
         
         // Search functionality
         if ($request->has('search')) {
@@ -45,7 +45,13 @@ class JobController extends Controller
         $jobs = $query->latest()->paginate(10);
         
         // Get unique categories for filter dropdown
-        $categories = BoardJob::distinct()->pluck('category')->filter()->sort();
+        $categories = BoardJob::where('status', 1)
+                        ->whereNotNull('category')
+                        ->where('category', '<>', '')
+                        ->distinct()
+                        ->pluck('category')
+                        ->sort()
+                        ->values();
         
         return view('jobs.index', compact('jobs', 'categories'));
     }

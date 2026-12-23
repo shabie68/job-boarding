@@ -50,6 +50,8 @@ Route::get('jobs/filters', [App\Http\Controllers\AdvancedSearchController::class
 
 Route::group(['prefix' => 'company', 'as' => 'company'], function() {
 	Route::get('show-companies', [\App\Http\Controllers\CompanyController::class, 'show'])->name('show.company');
+	Route::get('show-company/{id}', [\App\Http\Controllers\CompanyController::class, 'showCompany'])
+    ->name('show.single.company');
 	Route::put('/store', [\App\Http\Controllers\CompanyController::class, 'store'])->name('add.company');
 	Route::put('add-review/{id}', [\App\Http\Controllers\CompanyController::class, 'addReview'])->name('review.company');
 });

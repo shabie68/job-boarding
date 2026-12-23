@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Models\BoardJob;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -13,8 +15,23 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+// Route::get('/', function () {
+//     return view('welcome');
+// });
+
+
 Route::get('/', function () {
-    return view('welcome');
+    $categories = BoardJob::query()
+        ->where('status', 1)
+        ->whereNotNull('category')
+        ->where('category', '<>', '')
+        ->select('category')
+        ->selectRaw('COUNT(*) as jobs_count')
+        ->groupBy('category')
+        ->orderBy('category')
+        ->get();
+
+    return view('welcome', compact('categories'));
 });
 
 
@@ -23,7 +40,9 @@ Route::get('test', function () {
     event(new App\Events\StatusLiked('Someone'));
     return "Event has been sent!";
 });
-
+Route::get('/companies/{any?}', function () {
+    return view('home');
+})->where('any', '.*');
 
 Auth::routes();
 

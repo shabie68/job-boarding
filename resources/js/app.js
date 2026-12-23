@@ -9,6 +9,7 @@ import Login from './components/Login'
 import Register from './components/Register'
 import ShowJobFixed from './components/ShowJobFixed'
 import JobSearch from './components/JobSearch'
+import { BrowserRouter } from 'react-router-dom';
 
 const container = document.getElementById('app');
 
@@ -29,5 +30,10 @@ if (container) {
     }
     
     const root = createRoot(container);
-    root.render(componentToRender);
+
+    root.render(
+        <BrowserRouter>
+            {componentToRender}
+        </BrowserRouter>
+    );
 }

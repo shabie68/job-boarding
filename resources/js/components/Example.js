@@ -1,8 +1,8 @@
 import React from 'react';
 import {useEffect, useState} from 'react'
-import { BrowserRouter, Routes, Link, Route, useLocation } from "react-router-dom";
 import { useMenuToggle } from '../hooks/useMenuToggle';
 import { HomeIcon, CompaniesIcon, ProfileIcon, YourJobsIcon, LogoutIcon, MenuIcon, CloseIcon } from './Icons';
+import { Routes, Link, Route, useLocation } from "react-router-dom";
 import ShowJob from './ShowJob'
 import AddJob from './AddJob'
 import Apply from './Apply'
@@ -52,11 +52,11 @@ function AppRoutes({ user, updateMessageContext, updateJobContext, closeMenu }) 
                 <Route path="/apply" element={<Apply user={user} updateJobContext={updateJobContext} />} />
                 <Route path="/resume" element={<Resume user={user} updateJobContext={updateJobContext} />} />
                 <Route path="/experience" element={<Experience user={user} />} />
-                <Route path="/job-questions" element={<JobQuestions user={user} updateJobContext={updateJobContext} />} /> 
-                <Route path="/user-profile" element={<Profile closeMenu={closeMenu}/>} /> 
-                <Route path="/update-profile" element={<UpdateProfile closeMenu={closeMenu} />} /> 
-                <Route path="/your-jobs" element={<YourJob updateJobContext={updateJobContext} closeMenu={closeMenu} />} /> 
-                <Route path="/companies/show-company/:id" element={<SingleCompany />} /> 
+                <Route path="/job-questions" element={<JobQuestions user={user} updateJobContext={updateJobContext} />} />
+                <Route path="/user-profile" element={<Profile closeMenu={closeMenu}/>} />
+                <Route path="/update-profile" element={<UpdateProfile closeMenu={closeMenu} />} />
+                <Route path="/your-jobs" element={<YourJob updateJobContext={updateJobContext} closeMenu={closeMenu} />} />
+                <Route path="/companies/show-company/:id" element={<SingleCompany />} />
                 <Route path="/about-us" element={<Aboutme closeMenu={closeMenu} />} />
                 <Route path="/contact-us" element={<Contact closeMenu={closeMenu} />} />
                 <Route path="/faqs" element={<Faqs closeMenu={closeMenu} />} />
@@ -70,7 +70,7 @@ function Example() {
     const [user, setUser] = useState(null)
     const [boardJob, setBoardJob] = useState({user_id: null, board_job_id: null, submission: null, message: null});
     const [messageContext, setMessageContext] = useState([])
-    
+
     const { isMenuOpen, showMenu, closeMenu } = useMenuToggle();
 
     const updateJobContext = (newContextValue) => {
@@ -80,7 +80,7 @@ function Example() {
     const updateMessageContext = (context) => {
         setMessageContext(context)
     }
-    
+
     const logout = () => {
         apiClient.post('/logout').then(response => {
             if (response.status === 204) {
@@ -101,14 +101,13 @@ function Example() {
     }, [])
 
     return (
-        <BoardJobContext.Provider value={boardJob} >
+        <BoardJobContext.Provider value={boardJob}>
             <MessageContext.Provider value={messageContext}>
-                <BrowserRouter>
                     <div className={`gorgeous-position d-flex bj-gradient-footer w-100 top-0 bj-px-16 mb-3 text-light menubar-links bj-space-between bj-align-items-center ${isMenuOpen ? 'menu-open' : ''}`}>
                         <a href="/home" className="bj-place-self-start">
                             <strong className="bj-font-logo text-prime">Gorgeous</strong>
-                        </a>                 
-                        
+                        </a>
+
                         <div className="bj-back-mb bj-text-align bj-d-responsive bj-menubar-selector d-md-flex flex-column">
                             <span><HomeIcon /></span>
                             <Link className="text-decoration-none text-light" to="/home">Home</Link>
@@ -118,7 +117,7 @@ function Example() {
                             <span><CompaniesIcon /></span>
                             <Link className="text-decoration-none text-light" to="/companies">Companies</Link>
                         </div>
-                        
+
                         <div className="bj-back-mb bj-text-align bj-d-responsive bj-menubar-selector d-md-flex flex-column">
                             <span><ProfileIcon /></span>
                             <Link className="text-decoration-none text-light" to="/user-profile">Profile</Link>
@@ -128,7 +127,7 @@ function Example() {
                             <span><YourJobsIcon /></span>
                             <Link className="text-decoration-none text-light" to="/your-jobs">Your jobs</Link>
                         </div>
-                        
+
                         <div className="bj-back-mb bj-d-responsive bj-text-align bj-menubar-selector d-md-flex flex-column">
                             <span><LogoutIcon /></span>
                             <div onClick={logout} className=" text-light" style={{ cursor: 'pointer'}}>
@@ -144,7 +143,7 @@ function Example() {
                             <CloseIcon />
                         </span>
                     </div>
-                
+
                     <AppRoutes user={user} updateMessageContext={updateMessageContext} updateJobContext={updateJobContext} closeMenu={closeMenu} />
 
                     <section className="bj-gradient-footer gorgeous-footer bj-p-10 bj-footer position-relative w-100 bottom-0">
@@ -161,8 +160,7 @@ function Example() {
                             ©2024 Gorgeous All Rights Reserved
                         </div>
                     </section>
-                </BrowserRouter>
-            </MessageContext.Provider>
+                </MessageContext.Provider>
         </BoardJobContext.Provider>
     );
 }

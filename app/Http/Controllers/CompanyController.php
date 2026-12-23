@@ -9,25 +9,40 @@ use Illuminate\Http\JsonResponse;
 
 class CompanyController extends Controller
 {
-    
-    public function show(): JsonResponse {
 
-    	$companies = Company::paginate(1);
-        $hasCompany = false;
-        if(auth()->user()->company) {
-            $hasCompany = true;
+    public function show(): JsonResponse
+    {
+        $companies = Company::latest()->paginate(12);
+
+        $user = auth()->user();
+
+        $hasCompany = $user ? $user->company()->exists() : false;
+
+        return response()->json([
+            "companies" => $companies,
+            "user" => $user,
+            "role" => $user?->role,
+            "hasCompany" => $hasCompany
+        ]);
+    }
+
+    public function showCompany($id): JsonResponse
+    {
+        $company = Company::find($id);
+
+        if (!$company) {
+            return response()->json([
+                'message' => 'Company not found.',
+            ], 404);
         }
 
-    	return response()->json([
-    		"companies" => $companies,
-            "user" => auth()->user(),
-            "role" => auth()->user()->role,
-            "hasCompany" => $hasCompany
-    	]);
+        return response()->json([
+            'company' => $company,
+        ]);
     }
 
     public function store(Request $request): JsonResponse {
-    
+
         $logo = null;
 
         if ($request->hasFile('logo')) {
@@ -60,7 +75,7 @@ class CompanyController extends Controller
     }
 
     public function addReview(Request $request, $id) {
-       
+
         $company = Company::find($id);
 
         $feedback = $company->feedback;
@@ -68,7 +83,7 @@ class CompanyController extends Controller
         if(!$feedback) {
             $feedback = [];
         }
-        
+
         $feedback[] = json_decode($request->feedback, true);
 
         $company->update([
@@ -80,11 +95,24 @@ class CompanyController extends Controller
         ]);
     }
 
-    public function getRecentCompanies(): JsonResponse {
 
-        $companies = Company::limit(3)->get();
+    public function getRecentCompanies(): JsonResponse
+    {
+        $companies = Company::query()
+            ->latest()
+            ->limit(3)
+            ->get([
+                'id',
+                'title',
+                'logo',
+                'description',
+                'locations',
+                'industry',
+            ]);
+
         return response()->json([
-            "companies" => $companies
+            'companies' => $companies,
         ]);
     }
+
 }

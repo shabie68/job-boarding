@@ -1,927 +1,2076 @@
+
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>Laravel</title>
+    <title>Laravel</title>
 
-        <!-- Fonts -->
-        <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-        
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 
-        <!-- Styles -->
-        <style>
-            /*! normalize.css v8.0.1 | MIT License | github.com/necolas/normalize.css */html{line-height:1.15;-webkit-text-size-adjust:100%}body{margin:0}a{background-color:transparent}[hidden]{display:none}html{font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;line-height:1.5}*,:after,:before{box-sizing:border-box;border:0 solid #e2e8f0}a{color:inherit;text-decoration:inherit}svg,video{display:block;vertical-align:middle}video{max-width:100%;height:auto}.bg-white{--bg-opacity:1;background-color:#fff;background-color:rgba(255,255,255,var(--bg-opacity))}.bg-gray-100{--bg-opacity:1;background-color:#f7fafc;background-color:rgba(247,250,252,var(--bg-opacity))}.border-gray-200{--border-opacity:1;border-color:#edf2f7;border-color:rgba(237,242,247,var(--border-opacity))}.border-t{border-top-width:1px}.flex{display:flex}.grid{display:grid}.hidden{display:none}.items-center{align-items:center}.justify-center{justify-content:center}.font-semibold{font-weight:600}.h-5{height:1.25rem}.h-8{height:2rem}.h-16{height:4rem}.text-sm{font-size:.875rem}.text-lg{font-size:1.125rem}.leading-7{line-height:1.75rem}.mx-auto{margin-left:auto;margin-right:auto}.ml-1{margin-left:.25rem}.mt-2{margin-top:.5rem}.mr-2{margin-right:.5rem}.ml-2{margin-left:.5rem}.mt-4{margin-top:1rem}.ml-4{margin-left:1rem}.mt-8{margin-top:2rem}.ml-12{margin-left:3rem}.-mt-px{margin-top:-1px}.max-w-6xl{max-width:72rem}.min-h-screen{min-height:100vh}.overflow-hidden{overflow:hidden}.p-6{padding:1.5rem}.py-4{padding-top:1rem;padding-bottom:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.pt-8{padding-top:2rem}.fixed{position:fixed}.relative{position:relative}.top-0{top:0}.right-0{right:0}.shadow{box-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px 0 rgba(0,0,0,.06)}.text-center{text-align:center}.text-gray-200{--text-opacity:1;color:#edf2f7;color:rgba(237,242,247,var(--text-opacity))}.text-gray-300{--text-opacity:1;color:#e2e8f0;color:rgba(226,232,240,var(--text-opacity))}.text-gray-400{--text-opacity:1;color:#cbd5e0;color:rgba(203,213,224,var(--text-opacity))}.text-gray-500{--text-opacity:1;color:#a0aec0;color:rgba(160,174,192,var(--text-opacity))}.text-gray-600{--text-opacity:1;color:#718096;color:rgba(113,128,150,var(--text-opacity))}.text-gray-700{--text-opacity:1;color:#4a5568;color:rgba(74,85,104,var(--text-opacity))}.text-gray-900{--text-opacity:1;color:#1a202c;color:rgba(26,32,44,var(--text-opacity))}.underline{text-decoration:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.w-5{width:1.25rem}.w-8{width:2rem}.w-auto{width:auto}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}@media (min-width:640px){.sm\:rounded-lg{border-radius:.5rem}.sm\:block{display:block}.sm\:items-center{align-items:center}.sm\:justify-start{justify-content:flex-start}.sm\:justify-between{justify-content:space-between}.sm\:h-20{height:5rem}.sm\:ml-0{margin-left:0}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:pt-0{padding-top:0}.sm\:text-left{text-align:left}.sm\:text-right{text-align:right}}@media (min-width:768px){.md\:border-t-0{border-top-width:0}.md\:border-l{border-left-width:1px}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (min-width:1024px){.lg\:px-8{padding-left:2rem;padding-right:2rem}}@media (prefers-color-scheme:dark){.dark\:bg-gray-800{--bg-opacity:1;background-color:#2d3748;background-color:rgba(45,55,72,var(--bg-opacity))}.dark\:bg-gray-900{--bg-opacity:1;background-color:#1a202c;background-color:rgba(26,32,44,var(--bg-opacity))}.dark\:border-gray-700{--border-opacity:1;border-color:#4a5568;border-color:rgba(74,85,104,var(--border-opacity))}.dark\:text-white{--text-opacity:1;color:#fff;color:rgba(255,255,255,var(--text-opacity))}.dark\:text-gray-400{--text-opacity:1;color:#cbd5e0;color:rgba(203,213,224,var(--text-opacity))}}
-        </style>
+    <!-- Styles -->
+    <style>
+        /*! normalize.css v8.0.1 | MIT License | github.com/necolas/normalize.css */
+        html{line-height:1.15;-webkit-text-size-adjust:100%}
+        body{margin:0}
+        a{background-color:transparent}
+        [hidden]{display:none}
+        html{font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;line-height:1.5}
+        *,:after,:before{box-sizing:border-box;border:0 solid #e2e8f0}
+        a{color:inherit;text-decoration:inherit}
+        svg,video{display:block;vertical-align:middle}
+        video{max-width:100%;height:auto}
+        .bg-white{--bg-opacity:1;background-color:#fff;background-color:rgba(255,255,255,var(--bg-opacity))}
+        .bg-gray-100{--bg-opacity:1;background-color:#f7fafc;background-color:rgba(247,250,252,var(--bg-opacity))}
+        .border-gray-200{--border-opacity:1;border-color:#edf2f7;border-color:rgba(237,242,247,var(--border-opacity))}
+        .border-t{border-top-width:1px}
+        .flex{display:flex}
+        .grid{display:grid}
+        .hidden{display:none}
+        .items-center{align-items:center}
+        .justify-center{justify-content:center}
+        .font-semibold{font-weight:600}
+        .h-5{height:1.25rem}
+        .h-8{height:2rem}
+        .h-16{height:4rem}
+        .text-sm{font-size:.875rem}
+        .text-lg{font-size:1.125rem}
+        .leading-7{line-height:1.75rem}
+        .mx-auto{margin-left:auto;margin-right:auto}
+        .ml-1{margin-left:.25rem}
+        .mt-2{margin-top:.5rem}
+        .mr-2{margin-right:.5rem}
+        .ml-2{margin-left:.5rem}
+        .mt-4{margin-top:1rem}
+        .ml-4{margin-left:1rem}
+        .mt-8{margin-top:2rem}
+        .ml-12{margin-left:3rem}
+        .-mt-px{margin-top:-1px}
+        .max-w-6xl{max-width:72rem}
+        .min-h-screen{min-height:100vh}
+        .overflow-hidden{overflow:hidden}
+        .p-6{padding:1.5rem}
+        .py-4{padding-top:1rem;padding-bottom:1rem}
+        .px-6{padding-left:1.5rem;padding-right:1.5rem}
+        .pt-8{padding-top:2rem}
+        .fixed{position:fixed}
+        .relative{position:relative}
+        .top-0{top:0}
+        .right-0{right:0}
+        .shadow{box-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px 0 rgba(0,0,0,.06)}
+        .text-center{text-align:center}
+        .text-gray-200{--text-opacity:1;color:#edf2f7;color:rgba(237,242,247,var(--text-opacity))}
+        .text-gray-300{--text-opacity:1;color:#e2e8f0;color:rgba(226,232,240,var(--text-opacity))}
+        .text-gray-400{--text-opacity:1;color:#cbd5e0;color:rgba(203,213,224,var(--text-opacity))}
+        .text-gray-500{--text-opacity:1;color:#a0aec0;color:rgba(160,174,192,var(--text-opacity))}
+        .text-gray-600{--text-opacity:1;color:#718096;color:rgba(113,128,150,var(--text-opacity))}
+        .text-gray-700{--text-opacity:1;color:#4a5568;color:rgba(74,85,104,var(--text-opacity))}
+        .text-gray-900{--text-opacity:1;color:#1a202c;color:rgba(26,32,44,var(--text-opacity))}
+        .underline{text-decoration:underline}
+        .antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+        .w-5{width:1.25rem}
+        .w-8{width:2rem}
+        .w-auto{width:auto}
+        .grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}
 
-        <style>
-            body {
-                font-family: 'Nunito';
+        @media (min-width:640px){
+            .sm\:rounded-lg{border-radius:.5rem}
+            .sm\:block{display:block}
+            .sm\:items-center{align-items:center}
+            .sm\:justify-start{justify-content:flex-start}
+            .sm\:justify-between{justify-content:space-between}
+            .sm\:h-20{height:5rem}
+            .sm\:ml-0{margin-left:0}
+            .sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}
+            .sm\:pt-0{padding-top:0}
+            .sm\:text-left{text-align:left}
+            .sm\:text-right{text-align:right}
+        }
+
+        @media (min-width:768px){
+            .md\:border-t-0{border-top-width:0}
+            .md\:border-l{border-left-width:1px}
+            .md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+        }
+
+        @media (min-width:1024px){
+            .lg\:px-8{padding-left:2rem;padding-right:2rem}
+        }
+
+        @media (prefers-color-scheme:dark){
+            .dark\:bg-gray-800{--bg-opacity:1;background-color:#2d3748;background-color:rgba(45,55,72,var(--bg-opacity))}
+            .dark\:bg-gray-900{--bg-opacity:1;background-color:#1a202c;background-color:rgba(26,32,44,var(--bg-opacity))}
+            .dark\:border-gray-700{--border-opacity:1;border-color:#4a5568;border-color:rgba(74,85,104,var(--border-opacity))}
+            .dark\:text-white{--text-opacity:1;color:#fff;color:rgba(255,255,255,var(--text-opacity))}
+            .dark\:text-gray-400{--text-opacity:1;color:#cbd5e0;color:rgba(203,213,224,var(--text-opacity))}
+        }
+    </style>
+
+    <style>
+        body {
+            font-family: 'Nunito';
+        }
+
+        .bj-bg-one {
+            background: #fbfff6;
+        }
+
+        .bj-end {
+            display: flex;
+            justify-content: end;
+        }
+
+        .bj-header-img {
+            height: 225px;
+            flex-direction: column;
+            justify-content: end;
+            color: #fbfff6;
+            position: relative;
+            z-index: 3;
+        }
+
+        .bj-gradient {
+            background: linear-gradient(45deg, #238a85, #4f4a47);
+        }
+
+        .bj-header-img button {
+            font-weight: bold;
+        }
+
+        .bj-btn {
+            padding: 10px 20px;
+            border-width: 1px;
+            border-style: #dee2e6;
+            border-radius: 0.375rem;
+            border-color: #8f1d1d00;
+        }
+
+        .bj-text-prime {
+            color: #fbfff6;
+        }
+
+        .bj-btn-prime {
+            background: #99902c;
+            color: #fbfff6;
+        }
+
+        .bg-three {
+            background-color: #238a85;
+        }
+
+        .bg-secondary {
+            background-color: #99902c;
+        }
+
+        .bj-text-secondary {
+            color: #4f4a47;
+        }
+
+        .bg-two {
+            background: #4f4a47;
+        }
+
+        .bj-p-10 {
+            padding: 10px;
+        }
+
+        .bj-font-logo {
+            font-size: 36px;
+        }
+
+        .gorgeous-flex {
+            display: flex;
+        }
+
+        .bj-slider {
+            justify-content: space-evenly;
+        }
+
+        .bj-justify-between {
+            justify-content: space-between;
+        }
+
+        .bj-img-container {
+            background-repeat: no-repeat;
+            background-size: 100%;
+            border-radius: 10px;
+        }
+
+        .bj-talent-container[data-idx="1"] div {
+            background-image: url('images/health.jpg');
+        }
+
+        .bj-talent-container[data-idx="2"] div {
+            background-image: url('images/marketing.jpg');
+        }
+
+        .bj-talent-container[data-idx="3"] div {
+            background-image: url('images/accounting.jpg');
+        }
+
+        .bj-talent-container[data-idx="4"] div {
+            background-image: url('images/hr.jpg');
+        }
+
+        .bj-talent-container[data-idx="5"] div {
+            background-image: url('images/programming.jpg');
+        }
+
+        .bj-talent-container[data-idx="6"] div {
+            background-image: url('images/project-management.jpg');
+        }
+
+        .bj-talent-container[data-idx="7"] div {
+            background-image: url('images/ui_ux.jpg');
+        }
+
+        .bj-talent-container[data-idx="8"] div {
+            background-image: url('images/data_science.jpg');
+        }
+
+        .bj-talent-container[data-idx="9"] div {
+            background-image: url('images/job.jpg');
+        }
+
+        .bj-items-center {
+            align-items: center;
+        }
+
+        .bj-content-evenly {
+            justify-content: space-evenly;
+        }
+
+        .bj-vertical-middle {
+            vertical-align: middle;
+        }
+
+        .bj-my-4 {
+            margin: 20px 0;
+        }
+
+        #bj-next-btn svg path {
+            fill: none;
+        }
+
+        #bj-next-btn:hover svg path {
+            fill: #99902c;
+        }
+
+        #bj-prev-btn svg path {
+            fill: none;
+        }
+
+        #bj-prev-btn:hover svg path {
+            fill: #99902c;
+        }
+
+        .bj-cursor {
+            cursor: pointer;
+        }
+
+        .slide-right {
+            transform: translateX(100%);
+        }
+
+        .slide-left {
+            transform: translateX(-100%);
+        }
+
+        .bj-justify-end {
+            justify-content: end;
+        }
+
+        .bj-justify-center {
+            justify-content: center;
+        }
+
+        .bj-align-center {
+            align-items: center;
+        }
+
+        .bj-border-line {
+            height: 2px;
+            background-color: #238a85;
+        }
+
+        .bj-talent-container {
+            transition: all 0.3s ease-in-out 0.2s;
+        }
+
+        .bj-text-three {
+            color: #238a85;
+        }
+
+        .bj-font-size-18 {
+            font-size: 18px;
+        }
+
+        .bj-margin-32 {
+            margin-bottom: 32px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .bj-border-radius {
+            border-radius: 10px;
+        }
+
+        .bj-justify-evenly {
+            justify-content: space-evenly;
+        }
+
+        .gorgeous-justify-between {
+            justify-content: space-between;
+        }
+
+        .bj-w-25 {
+            width: 25%;
+        }
+
+        .bj-w-50 {
+            width: 50%;
+        }
+
+        .bj-w-100 {
+            width: 100%;
+        }
+
+        .gorgeous-m {
+            margin: 0 0 8px 0;
+        }
+
+        .gorgeous-observe {
+            visibility: hidden;
+        }
+
+        .gorgeous-animate {
+            visibility: visible;
+            animation: scaleVertical 2s 1;
+        }
+
+        .gorgeous-scaleX {
+            animation: scaleHorizontalPositive 2s 1;
+        }
+
+        .gorgeous-scalex {
+            animation: scaleHorizontalNegative 2s 1;
+        }
+
+        .slider-wrapper {
+            margin-bottom: 32px;
+        }
+
+        .gorgeous-company-img {
+            width: 40%;
+        }
+
+        .gorgeous-mt-24 {
+            margin-top: 24px;
+        }
+
+        .gorgeous-mt-32 {
+            margin-top: 32px;
+        }
+
+        .gorgeous-section-divider {
+            display: flex;
+            justify-content: space-between;
+            color: #4f4a47;
+        }
+
+        .gorgeous-mb-16 {
+            margin-bottom: 16px;
+        }
+
+        .gorgeous-mb-32 {
+            margin-bottom: 32px;
+        }
+
+        .gorgeous-company-header {
+            display: flex;
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .gorgeous-company-title {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+        }
+
+        .gorgeous-company-desc {
+            width: 80%;
+        }
+
+        .gorgeous-company-title p {
+            margin: 0;
+        }
+
+        .gorgeous-nav-link {
+            color: white;
+            font-weight: 700;
+            border: 2px solid;
+            padding: 8px;
+            border-radius: 10px;
+        }
+
+        .gorgeous-text-end {
+            text-align: end;
+        }
+
+        .gorgeous-menu {
+            background: linear-gradient(150deg, #238a85, #4f4a47);
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            z-index: 3;
+            padding: 20px;
+        }
+
+        .gorgeous-z-10 {
+            position: relative;
+            z-index: 10;
+        }
+
+        .gorgeous-cursor {
+            cursor: pointer;
+        }
+
+        @media(min-width: 100px) {
+            .gorgeous-r-w {
+                width: 100%;
             }
 
-            .bj-bg-one {
-                background: #fbfff6;
-            }
-
-            .bj-end {
+            .gorgeous-display {
                 display: flex;
-                justify-content: end;
+                flex-direction: row-reverse;
+                gap: 16px;
             }
 
-            .bj-header-img {
-                height: 225px;
-                flex-direction: column;
-                justify-content: end;
-                color: #fbfff6;
-                position: relative;
-                z-index: 3
+            .gorgeous-img-w {
+                width: 40%;
             }
 
-            .bj-gradient {
-                background: linear-gradient(45deg, #238a85, #4f4a47);
+            .gorgeous-px {
+                padding: 0;
+                align-self: start;
             }
 
-
-            .bj-header-img button {
-                font-weight: bold
+            .gorgeous-img-w img {
+                width: 100%;
             }
 
-            .bj-btn {
-                padding: 10px 20px;
-                border-width: 1px;
-                border-style: #dee2e6;
-                border-radius: 0.375rem;
-                border-color: #8f1d1d00;
+            .gorgeous-desc {
+                margin: auto;
+                width: 100%;
             }
 
-            .bj-text-prime {
-                color: #fbfff6;
-            }
-
-            .bj-btn-prime {
-                background: #99902c;
-                color: #fbfff6;
-            }
-
-            .bg-three {
-                background-color: #238a85;
-            }
-
-            .bg-secondary {
-                background-color: #99902c;
-            }
-
-
-            .bj-text-secondary {
-                color: #4f4a47;
-            }
-
-            .bg-two {
-                background: #4f4a47;
-            }
-
-            .bj-p-10 {
-                padding: 10px
-            }
-
-            .bj-font-logo {
-                font-size: 36px;
-            }
-
-            .gorgeous-flex {
-                display: flex;
-            }
-
-            .bj-slider {
-                justify-content: space-evenly;
-
-            }
-
-            .bj-justify-between {
-                justify-content: space-between;
+            .gorgeous-mt-16 {
+                margin-top: 16px;
             }
 
             .bj-img-container {
-                background-repeat: no-repeat;
-                background-size: 100%; 
-                border-radius: 10px;
-
-            }
-
-            .bj-talent-container[data-idx="1"] div {
-                background-image: url('images/health.jpg');
-            }
-
-            .bj-talent-container[data-idx="2"] div {
-                background-image: url('images/marketing.jpg');
-            }
-
-            .bj-talent-container[data-idx="3"] div {
-                background-image: url('images/accounting.jpg');
-            }
-
-            .bj-talent-container[data-idx="4"] div {
-                background-image: url('images/hr.jpg');
-            }
-
-            .bj-talent-container[data-idx="5"] div {
-                background-image: url('images/programming.jpg');
-            }
-
-            .bj-talent-container[data-idx="6"] div {
-                background-image: url('images/project-management.jpg');
-            }
-
-
-            .bj-talent-container[data-idx="7"]  div{
-                background-image: url('images/ui_ux.jpg');
-            }
-
-            .bj-talent-container[data-idx="8"] div {
-                background-image: url('images/data_science.jpg');
-            }
-
-            .bj-talent-container[data-idx="9"] div {
-                background-image: url('images/job.jpg');
-            }
-
-            .bj-items-center {
-                align-items: center;
-            }
-
-            .bj-content-evenly {
-                justify-content: space-evenly
-            }
-
-            .bj-vertical-middle {
-                vertical-align: middle;
-            }
-
-            .bj-my-4 {
-                margin: 20px 0;
-            }
-
-            #bj-next-btn svg path {
-                fill: none;
-            }
-            #bj-next-btn:hover svg path {
-                fill: #99902c;
-            }
-
-            #bj-prev-btn svg path {
-                fill: none;
-            }
-            #bj-prev-btn:hover svg path {
-                fill: #99902c
-            }
-
-            .bj-cursor {
-                cursor: pointer
-            }
-
-            .slide-right {
-                transform: translateX(100%);
-            }
-
-            .slide-left {
-                transform: translateX(-100%);
-            }
-
-            .bj-justify-end {
-                justify-content: end;
-
-            }
-
-            .bj-justify-center {
-                justify-content: center;
-            }
-
-            .bj-align-center{
-                align-items: center;
-            }
-
-            .bj-border-line {
-                height: 2px;
-                background-color: #238a85;
+                width: 100px;
+                height: 100px;
             }
 
             .bj-talent-container {
-                transition: all 0.3s ease-in-out 0.2s
+                width: 100px;
+                height: 100px;
             }
 
-            .bj-text-three {
-                color: #238a85;
+            .bj-border-line {
+                width: 12.5%;
             }
 
-            .bj-font-size-18{
-                font-size: 18px
+            .gorgeous-border {
+                width: 75%;
+                text-align: center;
             }
 
-            .bj-margin-32 {
-                margin-bottom: 32px;
-
+            .gorgeous-px-4 {
+                padding: 0 20px;
             }
 
-            li {
-                margin-bottom: 8px;
+            .gorgeous-company-logo {
+                width: 25%;
             }
 
-            .bj-border-radius {
-                border-radius: 10px
+            .bj-header-img {
+                padding: 16px 20px;
+            }
+        }
+
+        @media(min-width: 768px) {
+            .bj-img-container {
+                width: 150px;
+                height: 150px;
             }
 
-            .bj-justify-evenly {
-                justify-content: space-evenly;
+            .bj-talent-container {
+                width: 150px;
+                height: 150px;
             }
 
-            .gorgeous-justify-between {
-                justify-content: space-between;
+            .bj-border-line {
+                width: 30%;
             }
 
-            .bj-w-25 {
-                width: 25%
+            .gorgeous-px-4 {
+                padding: 0 60px;
             }
 
-            .bj-w-50 {
-                width: 50%
+            .gorgeous-company-logo {
+                width: 15%;
             }
 
-            .bj-w-100 {
-                width: 100%
+            .gorgeous-img-w {
+                width: 25%;
             }
 
-         /*   .gorgeous-home-img {
-                aspect-ratio: 2;
-            }*/
+            .bj-header-img {
+                padding: 20px 60px;
+            }
+        }
 
-            .gorgeous-m {
-                margin: 0 0 8px 0
+        @media(min-width: 992px) {
+            .gorgeous-r-w {
+                width: 50%;
             }
 
-            .gorgeous-observe {
-                visibility: hidden;
-
-            }
-
-            .gorgeous-animate {
-                visibility: visible;
-                animation: scaleVertical 2s 1;
-            }
-
-            .gorgeous-scaleX {
-                animation: scaleHorizontalPositive 2s 1;
-            }
-
-            .gorgeous-scalex {
-                animation: scaleHorizontalNegative 2s 1;
-            }
-
-            .slider-wrapper {
-                margin-bottom: 32px
-            }
-
-            .gorgeous-company-img {
-                width: 40%
-            }
-
-            .gorgeous-mt-24 {
-                margin-top: 24px
-            }
-
-            .gorgeous-section-divider {
+            .gorgeous-display {
                 display: flex;
-                justify-content: space-between;
-                color: #4f4a47;
+                flex-direction: row;
+                gap: 0;
             }
 
-            .gorgeous-mb-16 {
-                margin-bottom: 16px
+            .gorgeous-img-w {
+                width: 20%;
             }
 
-            .gorgeous-company-header {
-                display: flex;
+            .gorgeous-px {
+                align-self: start;
+            }
+
+            .gorgeous-img-w img {
                 width: 100%;
-                justify-content: space-between;
             }
 
-            
-
-            .gorgeous-company-title {
-                display: flex;
-                justify-content: space-between;
-                margin-top: 8px;
+            .gorgeous-desc {
+                margin: 0 0 16px 0;
+                width: 85%;
             }
 
-            .gorgeous-company-desc {
-                width: 80%
+            .gorgeous-mt-16 {
+                margin-top: 16px;
             }
 
-            .gorgeous-company-title p {
-                margin: 0
+            .bj-img-container {
+                width: 200px;
+                height: 200px;
             }
 
-            .gorgeous-nav-link {
-                color: white;
-                font-weight: 700;
-                border: 2px solid;
-                padding: 8px;
-                border-radius: 10px
+            .bj-talent-container {
+                width: 200px;
+                height: 200px;
             }
 
-            .gorgeous-text-end {
-                text-align: end
+            .gorgeous-px-30 {
+                padding: 0 30px;
             }
 
-            .gorgeous-menu {
-                background: linear-gradient(150deg, #238a85, #4f4a47);
-                position: fixed;
-                top: 0;
-                right: 0;
+            .gorgeous-px-4 {
+                padding: 0 80px;
+            }
+
+            .bj-header-img {
+                padding: 20px 80px;
+            }
+        }
+
+        @keyframes scaleVertical {
+            0% {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleHorizontalPositive {
+            0% {
+                opacity: 0;
+                transform: translateX(50%);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleHorizontalNegative {
+            0% {
+                opacity: 0;
+                transform: translateX(-75%);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Homepage hero and navigation */
+
+        .bj-home-hero {
+            position: relative;
+            overflow: hidden;
+            min-height: 510px;
+            color: #fbfff6;
+            background: linear-gradient(120deg, #238a85 0%, #356e69 48%, #4f4a47 100%);
+        }
+
+        .bj-home-nav {
+            position: relative;
+            z-index: 5;
+            width: 100%;
+            min-height: 76px;
+            padding: 15px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            border-bottom: 1px solid rgba(255,255,255,.14);
+        }
+
+        .bj-home-brand {
+            color: #fff;
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -.8px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .bj-home-brand span {
+            color: #d6c85c;
+        }
+
+        .bj-home-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .bj-home-links a {
+            color: rgba(255,255,255,.88);
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color .2s ease;
+        }
+
+        .bj-home-links a:hover {
+            color: #e3d66d;
+        }
+
+        .bj-home-auth {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .bj-nav-login,
+        .bj-nav-register {
+            padding: 9px 17px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: .2s ease;
+        }
+
+        .bj-nav-login {
+            color: #fff;
+            border: 1px solid rgba(255,255,255,.65);
+        }
+
+        .bj-nav-login:hover {
+            color: #fff;
+            background: rgba(255,255,255,.12);
+        }
+
+        .bj-nav-register {
+            color: #4f4a47;
+            background: #d6c85c;
+            border: 1px solid #d6c85c;
+        }
+
+        .bj-nav-register:hover {
+            color: #4f4a47;
+            background: #e5d978;
+        }
+
+        .bj-hero-content {
+            width: 100%;
+            max-width: 1250px;
+            min-height: 430px;
+            margin: auto;
+            padding: 65px 35px 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 55px;
+        }
+
+        .bj-hero-text {
+            flex: 1 1 55%;
+            max-width: 650px;
+        }
+
+        .bj-hero-eyebrow {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 8px 13px;
+            border: 1px solid rgba(255,255,255,.28);
+            border-radius: 30px;
+            color: #f0e69a;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .bj-hero-text h1 {
+            margin: 0 0 20px;
+            color: #fff;
+            font-size: clamp(38px, 5vw, 59px);
+            font-weight: 800;
+            line-height: 1.13;
+            letter-spacing: -1.8px;
+        }
+
+        .bj-hero-text h1 span {
+            color: #e0d36c;
+        }
+
+        .bj-hero-text > p {
+            max-width: 550px;
+            margin-bottom: 28px;
+            color: rgba(255,255,255,.82);
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .bj-hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+        }
+
+        .bj-hero-primary,
+        .bj-hero-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 13px;
+            min-height: 48px;
+            padding: 12px 21px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: .2s ease;
+        }
+
+        .bj-hero-primary {
+            color: #4f4a47;
+            background: #d6c85c;
+        }
+
+        .bj-hero-primary:hover {
+            color: #4f4a47;
+            background: #e7d979;
+            transform: translateY(-2px);
+        }
+
+        .bj-hero-primary span {
+            font-size: 19px;
+        }
+
+        .bj-hero-secondary {
+            color: #fff;
+            border: 1px solid rgba(255,255,255,.55);
+        }
+
+        .bj-hero-secondary:hover {
+            color: #fff;
+            background: rgba(255,255,255,.12);
+        }
+
+        .bj-hero-note {
+            margin-top: 25px;
+            color: rgba(255,255,255,.7);
+            font-size: 12px;
+        }
+
+        .bj-hero-visual {
+            position: relative;
+            flex: 0 1 390px;
+            min-width: 280px;
+            min-height: 290px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bj-hero-visual-card {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 350px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,.35);
+            border-radius: 17px;
+            background: rgba(255,255,255,.12);
+            box-shadow: 0 25px 65px rgba(0,0,0,.18);
+            backdrop-filter: blur(12px);
+        }
+
+        .bj-hero-card-top {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: rgba(255,255,255,.75);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+        }
+
+        .bj-hero-card-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #d6c85c;
+        }
+
+        .bj-hero-card-icon {
+            width: 58px;
+            height: 58px;
+            margin: 35px 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 13px;
+            color: #4f4a47;
+            background: #d6c85c;
+            font-size: 33px;
+            font-weight: 700;
+        }
+
+        .bj-hero-visual-card h3 {
+            color: #fff;
+            font-size: 25px;
+            font-weight: 800;
+            line-height: 1.35;
+        }
+
+        .bj-hero-visual-card p {
+            margin-top: 10px;
+            color: rgba(255,255,255,.75);
+            font-size: 13px;
+        }
+
+        .bj-hero-card-line {
+            height: 1px;
+            margin: 25px 0 15px;
+            background: rgba(255,255,255,.2);
+        }
+
+        .bj-hero-card-bottom {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            color: rgba(255,255,255,.7);
+            font-size: 11px;
+        }
+
+        .bj-hero-card-bottom strong {
+            color: #e0d36c;
+        }
+
+        .bj-hero-decoration {
+            position: absolute;
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 50%;
+        }
+
+        .bj-hero-decoration-one {
+            width: 300px;
+            height: 300px;
+        }
+
+        .bj-hero-decoration-two {
+            width: 230px;
+            height: 230px;
+        }
+
+        @media (max-width: 767.98px) {
+            .bj-home-nav {
+                padding: 15px 20px;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .bj-home-brand {
+                font-size: 22px;
+            }
+
+            .bj-home-links {
+                order: 3;
                 width: 100%;
-                z-index: 3;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 12px 20px;
+            }
+
+            .bj-home-links a {
+                font-size: 12px;
+            }
+
+            .bj-home-auth {
+                gap: 7px;
+            }
+
+            .bj-nav-login,
+            .bj-nav-register {
+                padding: 8px 11px;
+                font-size: 12px;
+            }
+
+            .bj-hero-content {
+                min-height: auto;
+                padding: 55px 22px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 35px;
+            }
+
+            .bj-hero-text {
+                max-width: none;
+            }
+
+            .bj-hero-text h1 {
+                font-size: clamp(37px, 9vw, 48px);
+            }
+
+            .bj-hero-text > p {
+                font-size: 14px;
+            }
+
+            .bj-hero-visual {
+                width: 100%;
+                min-width: 0;
+                min-height: 270px;
+            }
+
+            .bj-hero-visual-card {
+                max-width: 340px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .bj-home-nav {
+                justify-content: center;
+            }
+
+            .bj-home-auth {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .bj-hero-actions {
+                flex-direction: column;
+            }
+
+            .bj-hero-actions a {
+                width: 100%;
+            }
+        }
+
+        /* Recently Registered Companies */
+
+        .bj-companies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 250px));
+            justify-content: center;
+            gap: 24px;
+        }
+
+        .bj-company-card {
+            width: 100%;
+            min-height: 280px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 24px;
+            background: #ffffff;
+            border: 1px solid #E5EBE8;
+            border-radius: 16px;
+            transition: all 0.25s ease;
+            min-width: 0;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.035);
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .bj-company-card:hover {
+        transform: translateY(-5px);
+        border-color: #008F91;
+        box-shadow: 0 12px 28px rgba(0, 143, 145, 0.12);
+        }
+
+        .bj-company-logo {
+            width: 64px;
+            height: 64px;
+            min-width: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f7fffe;
+            border: 1px solid #E5EBE8;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .bj-company-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 8px;
+        }
+
+
+        .bj-company-logo-fallback {
+            font-size: 28px;
+            font-weight: 700;
+            color: #008F91;
+        }
+
+        .bj-company-content {
+            width: 100%;
+            min-width: 0;
+        }
+
+        .bj-company-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333333;
+            margin: 0 0 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .bj-company-description {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #666666;
+            margin: 0 0 14px;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            overflow: hidden;
+        }
+
+        .bj-company-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 9px;
+            font-size: 13px;
+            color: #666666;
+            overflow-wrap: anywhere;
+        }
+
+        .bj-company-meta-icon {
+            color: #008F91;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+
+        .bj-company-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: auto;
+            padding-top: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #008F91;
+        }
+
+        .bj-company-card:hover .bj-company-link {
+            gap: 11px;
+        }
+
+        .bj-company-link {
+            transition: gap 0.2s ease;
+        }
+
+        .bj-companies-loading {
+            color: #777;
+            font-size: 14px;
+            padding: 20px 0;
+        }
+
+        @media (max-width: 991px) {
+            .bj-companies-grid {
+                grid-template-columns: repeat(2, minmax(0, 250px));
+                gap: 24px;
+            }
+        }
+
+        @media (max-width: 575px) {
+            .bj-companies-grid {
+                grid-template-columns: repeat(1, minmax(0, 250px));
+                gap: 20px;
+            }
+
+            .bj-company-card {
+                min-height: 260px;
                 padding: 20px;
             }
 
-            .gorgeous-z-10 {
-                position: relative;
-                z-index: 10;
+            .bj-company-logo {
+                width: 56px;
+                height: 56px;
+                min-width: 56px;
             }
 
-            .gorgeous-cursor {
-                cursor: pointer;
+            .bj-company-title {
+                font-size: 16px;
+            }
+        }
+
+        /* Homepage Features */
+
+        .bj-features-section {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 24px;
+        }
+
+
+        .bj-features-heading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 22px;
+            margin-bottom: 32px;
+            color: #4f4a47;
+        }
+
+        .bj-features-heading span {
+            flex: 1;
+            max-width: 240px;
+            height: 2px;
+            background: #238a85;
+        }
+
+        .bj-features-heading h2 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        .bj-feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .bj-feature-row {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            padding: 32px;
+            background: #FFFFFF;
+            border: 1px solid #E5EBE8;
+            border-radius: 18px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.035);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            margin-bottom: 32px;
+        }
+
+
+        .bj-feature-row:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(0, 143, 145, 0.12);
+        }
+
+        .bj-feature-row-reverse .bj-feature-image {
+            order: 2;
+        }
+
+        .bj-feature-row-reverse .bj-feature-content {
+            order: 1;
+        }
+
+        .bj-feature-image,
+        .bj-feature-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .bj-feature-image {
+            flex: 0 0 280px;
+            width: 280px;
+            height: 205px;
+            overflow: hidden;
+            border-radius: 14px;
+        }
+
+        .bj-feature-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+
+        .bj-feature-content {
+            min-width: 0;
+        }
+
+        .bj-feature-number {
+            display: inline-block;
+            margin-bottom: 9px;
+            color: #238a85;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+        }
+
+        .bj-feature-content h3 {
+            margin: 0 0 12px;
+            color: #4f4a47;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .bj-feature-content p {
+            margin: 0 0 14px;
+            color: #6e716f;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .bj-feature-content ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .bj-feature-content li {
+            margin-bottom: 6px;
+            color: #555;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 767px) {
+            .bj-features-section {
+                margin: 40px auto;
+                padding: 0 18px;
             }
 
-            @media(min-width: 100px) {
-                .gorgeous-r-w {
-                    width: 100%
-                }
-
-                .gorgeous-display {
-                    display: flex;
-                    flex-direction: row-reverse;
-                    gap: 16px;
-                }
-                .gorgeous-img-w {
-                    width: 40%
-                }
-
-                .gorgeous-px {
-                    padding: 0;
-                    align-self: start
-                }
-                
-                .gorgeous-img-w img {
-                    width: 100%
-                }
-
-                .gorgeous-desc {
-                    margin: auto;
-                    width: 100%
-                }
-
-                .gorgeous-mt-16 {
-                    margin-top: 16px
-                }
-
-                .bj-img-container {
-                    width: 100px;
-                    height: 100px;
-                }
-
-                .bj-talent-container {
-                    width: 100px;
-                    height: 100px;
-                }
-
-                .bj-border-line {
-                    width: 12.5%;
-                }
-
-                .gorgeous-border {
-                    width: 75%;
-                    text-align: center;
-                }
-
-                .gorgeous-px-4 {
-                    padding: 0 20px;
-                }
-
-                .gorgeous-company-logo {
-                    width: 25%
-                }
-
-                .bj-header-img {
-                    padding: 16px 20px;
-                }
+            .bj-features-heading {
+                gap: 12px;
+                margin-bottom: 24px;
             }
 
-
-            @media(min-width: 768px) {
-                .bj-img-container {
-                    width: 150px;
-                    height: 150px;
-                }  
-
-                .bj-talent-container {
-                    width: 150px; 
-                    height: 150px;
-                } 
-
-                .bj-border-line {
-                    width: 30%
-                }
-
-                .gorgeous-px-4 {
-                    padding: 0 60px;
-                }
-
-                .gorgeous-company-logo {
-                    width: 15%
-                }
-
-                .gorgeous-img-w {
-                    width: 25%
-                }
-
-                .bj-header-img {
-                    padding: 20px 60px
-                }
-
+            .bj-features-heading h2 {
+                font-size: 22px;
+                white-space: normal;
             }
 
-            @media(min-width: 992px) {
-                .gorgeous-r-w {
-                    width: 50%
-                }
-
-                .gorgeous-display {
-                    display: flex;
-                    flex-direction: row;
-                    gap: 0;
-                }
-
-                .gorgeous-img-w {
-                    width: 20%
-                }
-
-                .gorgeous-px {
-                    align-self: start
-                }
-
-                .gorgeous-img-w img {
-                    width: 100%
-                }
-
-                .gorgeous-desc {
-                    margin: 0 0 16px 0;
-                    width: 85%
-                }
-
-                .gorgeous-mt-16 {
-                    margin-top: 16px
-                }
-
-                .bj-img-container {
-                    width: 200px;
-                    height: 200px;
-                }
-
-                .bj-talent-container {
-                    width: 200px; 
-                    height: 200px;
-                }
-
-                .gorgeous-px-30 {
-                    padding: 0 30px;
-                }
-
-                .gorgeous-px-4 {
-                    padding: 0 80px;
-                }
-
-                .bj-header-img {
-                    padding: 20px 80px
-                }
+            .bj-feature-list {
+                gap: 24px;
             }
 
-            @keyframes scaleVertical {
-                0% {
-                    opacity: 0;
-                    transform: translateY(50px);
-                }
-
-                100% {
-                    opacity: 1;
-                    transform: translateY(0);
-                }
+            .bj-feature-row {
+                flex-direction: column;
+                padding: 20px;
+                gap: 24px;
+                border-radius: 14px;
             }
 
-
-            @keyframes scaleHorizontalPositive {
-                0% {
-                    opacity: 0;
-                    transform: translateX(50%)
-                }
-                100% {
-                    opacity: 1;
-                    transform: translateX(0)
-                }
+            .bj-feature-row-reverse .bj-feature-image,
+            .bj-feature-row-reverse .bj-feature-content {
+                order: initial;
             }
 
-            @keyframes scaleHorizontalNegative {
-                0% {
-                    opacity: 0;
-                    transform: translateX(-75%)
-                }
-                100% {
-                    opacity: 1;
-                    transform: translateX(0)
-                }
+            .bj-feature-image {
+                height: 180px;
+                width: 100%;
             }
 
-        </style>
+            .bj-feature-content h3 {
+                font-size: 20px;
+            }
+        }
 
-        
-    </head>
-    <body class="antialiased bj-bg-one bj-text-prime">
-        <div class="relative items-top justify-center min-h-screen sm:items-center sm:pt-0">
 
-            <section class="my-4 bj-gradient bj-header-img">
 
+
+        /* ========================================
+        JOB CATEGORIES SECTION
+        ======================================== */
+
+        .bj-category-section {
+            padding: 85px 5%;
+            background: #FAFFF5;
+            overflow: hidden;
+            padding-top: 45px;
+
+        }
+
+        .bj-category-heading {
+            text-align: center;
+            margin-bottom: 42px;
+        }
+
+        .bj-category-heading > span {
+            display: inline-block;
+            color: #008F91;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .bj-category-heading h2 {
+            color: #333333;
+            font-size: 34px;
+            font-weight: 700;
+            margin: 0 0 12px;
+        }
+
+        .bj-category-heading p {
+            color: #666666;
+            font-size: 15px;
+            margin: 0;
+        }
+
+        .bj-category-slider {
+            position: relative;
+            max-width: 650px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .bj-category-track {
+            display: flex;
+            gap: 22px;
+            width: 100%;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            padding: 10px 3px 20px;
+            justify-content: center;
+            flex: 1;
+            width: auto;
+        }
+
+        .bj-category-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .bj-category-card {
+            position: relative;
+            min-width: 0;
+            background: #FFFFFF;
+            border: 1px solid #E5EBE8;
+            border-radius: 16px;
+            padding: 14px;
+            text-decoration: none;
+            color: inherit;
+            scroll-snap-align: start;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            flex: 0 0 252px;
+        }
+
+        .bj-category-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(0, 143, 145, 0.12);
+            border-color: #B8DEDA;
+        }
+
+        .bj-category-image {
+            width: 100%;
+            height: 155px;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #F1F7F4;
+        }
+
+        .bj-category-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .bj-category-card:hover .bj-category-image img {
+            transform: scale(1.06);
+        }
+
+        .bj-category-info {
+            padding: 17px 30px 8px 2px;
+        }
+
+        .bj-category-info h3 {
+            color: #333333;
+            font-size: 17px;
+            font-weight: 700;
+            margin: 0 0 7px;
+        }
+
+        .bj-category-info p {
+            color: #666666;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .bj-category-arrow {
+            position: absolute;
+            right: 17px;
+            bottom: 25px;
+            color: #008F91;
+            font-size: 21px;
+            transition: transform 0.2s ease;
+        }
+
+        .bj-category-card:hover .bj-category-arrow {
+            transform: translateX(4px);
+        }
+
+        .bj-category-nav {
+            flex: 0 0 42px;
+            width: 42px;
+            height: 42px;
+            border: 1px solid #DCE9E5;
+            border-radius: 50%;
+            background: #FFFFFF;
+            color: #008F91;
+            font-size: 21px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .bj-category-nav:hover {
+            background: #008F91;
+            color: #FFFFFF;
+            border-color: #008F91;
+        }
+
+        @media (max-width: 991px) {
+            .bj-category-card {
+                flex-basis: calc((100% - 22px) / 2);
+            }
+
+            .bj-category-section {
+                padding: 65px 4%;
+            }
+        }
+
+        @media (max-width: 575px) {
+            .bj-category-section {
+                padding: 55px 20px;
+            }
+
+            .bj-category-heading h2 {
+                font-size: 27px;
+            }
+
+            .bj-category-heading p {
+                font-size: 14px;
+            }
+
+            .bj-category-slider {
+                gap: 8px;
+            }
+
+            .bj-category-nav {
+                flex-basis: 34px;
+                width: 34px;
+                height: 34px;
+                font-size: 18px;
+            }
+
+            .bj-category-card {
+                flex-basis: 100%;
+            }
+
+            .bj-category-image {
+                height: 180px;
+            }
+        }
+
+        .bj-section-description {
+            max-width: 700px;
+            margin: 16px auto 40px;
+            color: #666666;
+            font-size: 16px;
+            line-height: 1.7;
+            text-align: center;
+            font-weight: 400;
+        }
+
+
+        @media (max-width: 575px) {
+            .bj-section-description {
+                font-size: 14px;
+                line-height: 1.6;
+                margin: 12px auto 28px;
+                padding: 0 10px;
+            }
+        }
+
+        .bj-companies-section {
+            max-width: 1220px;
+            margin: 70px auto;
+            padding: 0 24px;
+        }
+
+    </style>
+</head>
+
+<body class="antialiased bj-bg-one bj-text-prime">
+    <div class="relative items-top justify-center min-h-screen sm:items-center sm:pt-0">
+
+        <!-- Homepage Hero -->
+        <section class="bj-home-hero">
+            <header class="bj-home-nav">
+                <a href="/" class="bj-home-brand">Board<span>Job</span></a>
+
+                <nav class="bj-home-links">
+                    <a href="/search-new">Find Jobs</a>
+                    <a href="/about-us">About</a>
+                    <a href="/contact-us">Contact</a>
+                    <a href="/faqs">FAQs</a>
+                </nav>
+
+                <div class="bj-home-auth">
                     @if (Route::has('login'))
-                    <div class="gorgeous-text-end px-6 py-4 sm:block gorgeous-menu">
                         @auth
-                            <a href="{{ url('home') }}" class="gorgeous-nav-link text-sm gorgeous-z-10">Home</a>
+                            <a href="{{ url('home') }}" class="bj-nav-login">Dashboard</a>
                         @else
-                            <a href="{{ route('login') }}" class="gorgeous-nav-link text-sm gorgeous-z-10">Log In</a>
+                            <a href="{{ route('login') }}" class="bj-nav-login">Log In</a>
 
                             @if (Route::has('register'))
-                                <a href="{{ route('register') }}" class="gorgeous-nav-link ml-4 text-sm gorgeous-z-10">Register</a>
+                                <a href="{{ route('register') }}" class="bj-nav-register">Register</a>
                             @endif
+                        @endauth
+                    @endif
+                </div>
+            </header>
+
+            <div class="bj-hero-content">
+                <div class="bj-hero-text">
+                    <span class="bj-hero-eyebrow">
+                        YOUR NEXT OPPORTUNITY STARTS HERE
+                    </span>
+
+                    <h1>
+                        Find the right job.<br/>
+                        <span>Build your future.</span>
+                    </h1>
+
+                    <p>
+                        Discover opportunities that match your skills, connect
+                        with employers, and take the next step in your career.
+                    </p>
+
+                    <div class="bj-hero-actions">
+                        <a href="/search-new" class="bj-hero-primary">
+                            Explore Jobs <span>→</span>
+                        </a>
+
+                        @if (Route::has('register'))
+                            <a href="{{ route('register') }}" class="bj-hero-secondary">
+                                Create an Account
+                            </a>
                         @endif
                     </div>
-                @endif
 
-                <div class="gorgeous-z-10">
-                    <div>
-                        <h2>Gorgeous</h2>
-                        <h3>Find the suitable jobs in remote, on site and hybrid</h3>
+                    <div class="bj-hero-note">
+                        Find opportunities across remote, onsite and hybrid roles.
                     </div>
-                    
-                    <span><a href="login"><button class="gorgeous-cursor bj-font-size-18 bj-btn bg-secondary bj-text-prime">Get Started</button></a></span> 
-                </div>       
+                </div>
+
+                <div class="bj-hero-visual">
+                    <div class="bj-hero-decoration bj-hero-decoration-one"></div>
+                    <div class="bj-hero-decoration bj-hero-decoration-two"></div>
+
+                    <div class="bj-hero-visual-card">
+                        <div class="bj-hero-card-top">
+                            <span class="bj-hero-card-dot"></span>
+                            <span>CAREER OPPORTUNITIES</span>
+                        </div>
+
+                        <div class="bj-hero-card-icon">↗</div>
+
+                        <h3>Your skills deserve<br/>the right opportunity.</h3>
+
+                        <p>Discover. Connect. Grow.</p>
+
+                        <div class="bj-hero-card-line"></div>
+
+                        <div class="bj-hero-card-bottom">
+                            <span>Find your next chapter</span>
+                            <strong>BoardJob</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div>
+            <section class="text-start gorgeous-px-4 bj-text-secondary">
+                <div>
+
+                    <!-- Recently Registered Companies -->
+                    <section class="gorgeous-mt-32 bj-companies-section ">
+                        <div class="gorgeous-flex bj-content-evenly bj-align-center bj-text-secondary">
+                            <span class="bj-border-line"></span>
+                            <h2 class="gorgeous-border">Recently registered companies</h2>
+
+                            <span class="bj-border-line"></span>
+                        </div>
+
+                        <p class="bj-section-description">
+                                Discover companies joining BoardJob and explore the organizations
+                                creating new career opportunities.
+                            </p>
+
+                        <div class="gorgeous-companies-container bj-companies-grid">
+                            <div class="bj-companies-loading">
+                                Loading companies...
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Features -->
+                    <section class="bj-features-section gorgeous-mb-32">
+                        <div class="bj-features-heading">
+                            <span></span>
+                            <h2>Features that we offer</h2>
+                            <span></span>
+                        </div>
+
+                        <p class="bj-section-description">
+                            Everything you need to discover opportunities, connect with recruiters,
+                            and take the next step in your career.
+                        </p>
+
+                        <div class="bj-feature-list">
+
+                            <!-- Feature 1 -->
+                            <article class="bj-feature-row">
+                                <div class="bj-feature-image">
+                                    <img
+                                        src="images/js.jpg"
+                                        alt="Searching and applying for jobs"
+                                        loading="lazy"
+                                    >
+                                </div>
+
+                                <div class="bj-feature-content">
+                                    <span class="bj-feature-number">01 / JOB SEARCH</span>
+
+                                    <h3>Find and apply to jobs</h3>
+
+                                    <p>
+                                        Discover opportunities that match your skills
+                                        and take the next step in your career.
+                                    </p>
+
+                                    <ul>
+                                        <li>Search and filter relevant job opportunities</li>
+                                        <li>Apply to jobs in just a few steps</li>
+                                        <li>Track your application status</li>
+                                    </ul>
+                                </div>
+                            </article>
+
+                            <!-- Feature 2 -->
+                            <article class="bj-feature-row bj-feature-row-reverse">
+                                <div class="bj-feature-image">
+                                    <img
+                                        src="images/message.jpg"
+                                        alt="Messaging with recruiters"
+                                        loading="lazy"
+                                    >
+                                </div>
+
+                                <div class="bj-feature-content">
+                                    <span class="bj-feature-number">02 / COMMUNICATION</span>
+
+                                    <h3>Connect with recruiters</h3>
+
+                                    <p>
+                                        Stay connected with recruiters and communicate
+                                        about your job applications.
+                                    </p>
+
+                                    <ul>
+                                        <li>Chat directly with recruiters</li>
+                                        <li>Ask questions about opportunities</li>
+                                        <li>Keep conversations in one place</li>
+                                    </ul>
+                                </div>
+                            </article>
+
+                            <!-- Feature 3 -->
+                            <article class="bj-feature-row">
+                                <div class="bj-feature-image">
+                                    <img
+                                        src="images/feedback.jpg"
+                                        alt="Company reviews and feedback"
+                                        loading="lazy"
+                                    >
+                                </div>
+
+                                <div class="bj-feature-content">
+                                    <span class="bj-feature-number">03 / COMPANY INSIGHTS</span>
+
+                                    <h3>Explore company reviews</h3>
+
+                                    <p>
+                                        Learn from workplace experiences shared by people
+                                        and make more informed career decisions.
+                                    </p>
+
+                                    <ul>
+                                        <li>Read employee experiences and feedback</li>
+                                        <li>Understand workplace culture</li>
+                                        <li>Compare insights before applying</li>
+                                    </ul>
+                                </div>
+                            </article>
+
+                        </div>
+                    </section>
+
+                </div>
             </section>
 
-            <div>
-                <section class="text-start gorgeous-px-4 bj-text-secondary">
-                    <div class="">
+            @php
+                $categoryImages = [
+                    'Programming' => 'images/programming.jpg',
+                    'Design' => 'images/ui_ux.jpg',
+                    'Health' => 'images/health.jpg',
+                    'Marketing' => 'images/marketing.jpg',
+                    'Accounting' => 'images/accounting.jpg',
+                    'Human Resource' => 'images/hr.jpg',
+                    'Project Management' => 'images/project-management.jpg',
+                    'Data Science' => 'images/data_science.jpg',
+                ];
+            @endphp
 
+            <!-- Job Categories -->
 
-                        <section class="gorgeous-mt-24">
+            <!-- Job Categories -->
+            <section class="bj-category-section">
+                <div class="bj-category-heading">
+                    <span>EXPLORE OPPORTUNITIES</span>
+                    <h2>Explore Jobs by Category</h2>
+                    <p>Discover opportunities across different professional fields.</p>
+                </div>
 
-                            <div class="gorgeous-flex bj-content-evenly bj-align-center bj-text-secondary">
-                                <span class="bj-border-line "></span>
-                                <h4 class="gorgeous-border">Recently registered companies</h4>
-                                <span class="bj-border-line"></span>
-                            </div>
+                <div class="bj-category-slider">
+                    <button type="button" class="bj-category-nav bj-category-prev" aria-label="Previous categories">
+                        &#8592;
+                    </button>
 
-                            <div class="gorgeous-companies-container">
+                    <div class="bj-category-track" id="bj-category-track">
+                        @foreach($categories as $category)
+                            @php
+                                $image = $categoryImages[$category->category] ?? 'images/job.jpg';
+                            @endphp
 
-                            </div>
-                            
-                        </section>
-
-                        <section>
-                            
-                            <div class="gorgeous-flex bj-content-evenly bj-align-center bj-text-secondary">
-                                <span class="bj-border-line "></span>
-                                <h4 class="gorgeous-border">Features that we offers</h4>
-                                <span class="bj-border-line"></span>
-                            </div>
-
-                            <div class="bj-margin-32 gorgeous-display gorgeous-justify-between bj-items-center gorgeous-desc">
-                                
-                                <div class="gorgeous-img-w gorgeous-px">
-                                    <img src="images/js.jpg" class="bj-border-radius gorgeous-home-img"/>
+                            <a
+                                href="{{ route('jobs.index', ['category' => $category->category]) }}"
+                                class="bj-category-card"
+                            >
+                                <div class="bj-category-image">
+                                    <img
+                                        src="{{ asset($image) }}"
+                                        alt="{{ $category->category }}"
+                                        loading="lazy"
+                                    >
                                 </div>
 
-                                <div class="gorgeous-r-w">
-                                    <h4 class="bj-text-three gorgeous-m">Find and apply to jobs</h4>
-                                    <div>
-                                        Candidates can filter, search and apply to jobs they love. Process is very simple
-                                        <ul>
-                                            <li>Search your desire job</li>
-                                            <li>Apply to that job</li>
-                                            <li>Complete the application process in just a few steps</li>
-                                            <li>Track your application status easily</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        </section>
+                                <div class="bj-category-info">
+                                    <h3>{{ $category->category }}</h3>
 
-                        <div class="bj-margin-32 gorgeous-display gorgeous-justify-between bj-items-center gorgeous-observe gorgeous-desc">
-                            <div class="gorgeous-img-w gorgeous-px">
-                                <img src="images/message.jpg" class="bj-border-radius gorgeous-home-img" />
-                            </div>
-
-                            <div class="gorgeous-r-w">
-                                <h4 class="bj-text-three gorgeous-m">Message recruiters</h4>
-                                <div>
-                                    Candidates can engage directly with recruiters through live chat to inquire about the status of their job applications. Benefits include:
-                                    <ul>
-                                        <li>Get instant feedback from recruiters in real-time.</li>
-                                        <li>Apply to that job</li>
-                                        <li>Fill the application</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="bj-margin-32 gorgeous-display gorgeous-justify-between bj-items-center gorgeous-observe gorgeous-desc">
-                            <div class="gorgeous-img-w gorgeous-px">
-                                <img src="images/feedback.jpg" class="bj-border-radius gorgeous-home-img" />
-                            </div>
-
-                            <div class="gorgeous-r-w">
-                                <h4 class="bj-text-three gorgeous-m">Review companies</h4>
-                                <div>
-                                    Candidates can leave feedback for the company they have worked.
-                                    <ul>
-                                        <li>Authentic and reliable with real experiences shared by employees</li>
-                                        <li>Transparent, allowing candidates to read other people's reviews and insights</li>
-                                        <li>Helpful for making informed decisions about future job opportunities</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="gorgeous-px-4">
-                    <div class="gorgeous-flex bj-content-evenly bj-align-center bj-text-secondary">
-                        <span class="bj-border-line "></span>
-                        <h4 class="gorgeous-border">Look for the following categories</h4>
-                        <span class="bj-border-line"></span>
-                    </div>
-                    <div class="bj-slider-container bj-text-secondary">
-
-                        <div class="slider-wrapper">
-                            <div class="bj-slider gorgeous-flex text-center slider-right">
-                                <div class="bj-align-center bj-justify-center bj-talent-container" data-idx="1">
-                                    <div class="bj-img-container">
-
-                                    </div>
-                                    <strong>Health</strong>
+                                    <p>
+                                        {{ $category->jobs_count }}
+                                        {{ $category->jobs_count == 1 ? 'job' : 'jobs' }}
+                                        available
+                                    </p>
                                 </div>
 
-                                <div class="bj-align-center bj-justify-center bj-talent-container" data-idx="2">
-                                    <div class="bj-img-container">
-
-                                    </div>
-                                    <strong>Marketing</strong>
-                                </div>
-
-                                <div class="bj-align-center bj-justify-center bj-talent-container" data-idx="3">
-                                    <div class="bj-img-container">
-
-                                    </div>
-                                    <strong>Accounting</strong>
-                                </div>
-
-                                <div class="bj-align-center bj-justify-center bj-talent-container " data-idx="4">
-                                    <div class="bj-img-container">
-
-                                    </div>
-                                    <strong>Human Resource</strong>
-                                </div>
-
-                                <div class="bj-align-center bj-justify-center bj-talent-container" data-idx="5">
-                                    <div class="bj-img-container">
-
-                                    </div>
-                                   <strong> Programming</strong>
-                                </div>
-
-                                <div class="bj-align-center bj-justify-center bj-talent-container" data-idx="6">
-                                    <div class="bj-img-container">
-
-                                    </div>
-                                   <strong> Project Management</strong>
-                                </div>
-
-                                <div class="bj-align-center bj-justify-center bj-talent-container" data-idx="7">
-                                    <div class="bj-img-container">
-
-                                    </div>
-                                   <strong> UX/UI Designers</strong>
-                                </div>
-
-                                <div class="gorgeous-flex bj-align-center bj-justify-center bj-talent-container" data-idx="8">
-                                    <div class="bj-img-container">
-
-                                    </div>
-                                    <strong>Data Science</strong>
-                                </div>
-
-                                <div class="bj-align-center bj-justify-center bj-talent-container" data-idx="9">
-                                    <div class="bj-img-container">
-
-                                    </div>
-                                   <strong> Many more</strong>
-                                </div>
-                            </div>
-                        </div>
-
-
-                        <div class="text-center bj-my-4">
-
-                            <span>
-                                <span>Prev</span>
-                                <button id="bj-prev-btn" class="bj-cursor bj-vertical-middle bj-bg-one">
-                                
-                                    <svg fill="#99902c" height="20" width="20" viewBox="0 0 24 24" id="previous" data-name="Line Color" xmlns="http://www.w3.org/2000/svg" class="icon line-color"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><path id="primary" d="M17,3V21L5,12Z" style="stroke: #99902c; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2;"></path></g></svg>
-
-
-                                </button>
-                            <span>
-
-
-                            <span>
-                                
-                                <button id="bj-next-btn" class="bj-cursor bj-vertical-middle bj-bg-one">
-                                    
-                                    <svg fill="#99902c" width="20" height="20" viewBox="0 0 24 24" id="next" data-name="Line Color" xmlns="http://www.w3.org/2000/svg" class="icon line-color" stroke="#99902c"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><path id="primary" d="M17,12,5,21V3Z" style="stroke: #99902c; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2;"></path></g></svg>
-                                </button>
-                                <span>Next</span>
-                            </span>
-                        </div>
-                    </div>
-                </section>
-
-                <section class=" bj-p-10 bj-gradient bj-footer position-relative w-100 bottom-0 bj-text-prime">
-                        
-                    <div class="gorgeous-flex bj-content-evenly bj-items-center">
-                        <div class=" ">
-                            <strong class="bj-font-logo bj-text-prime">Gorgeous</strong>
-                        </div>
-                        <a href="/about-us" class="text-decoration-none bj-text-prime">About</a>
-                        <a href="/contact-us" class="text-decoration-none bj-text-prime">Contact us </a>
-                        <a href="/faqs" class="text-decoration-none bj-text-prime">Faq's</a>
+                                <span class="bj-category-arrow">&#8594;</span>
+                            </a>
+                        @endforeach
                     </div>
 
-                    <div class="bj-text-prime text-center">
-                        ©2024 Gorgeous All Rights Reserved
+                    <button type="button" class="bj-category-nav bj-category-next" aria-label="Next categories">
+                        &#8594;
+                    </button>
+                </div>
+            </section>
+
+
+            <!-- Footer -->
+            <section class="bj-p-10 bj-gradient bj-footer position-relative w-100 bottom-0 bj-text-prime">
+                <div class="gorgeous-flex bj-content-evenly bj-items-center">
+                    <div>
+                        <strong class="bj-font-logo bj-text-prime">Gorgeous</strong>
                     </div>
-                    
-                </section>
 
-            </div>
-            
+                    <a href="/about-us" class="text-decoration-none bj-text-prime">About</a>
+                    <a href="/contact-us" class="text-decoration-none bj-text-prime">Contact us</a>
+                    <a href="/faqs" class="text-decoration-none bj-text-prime">Faq's</a>
+                </div>
 
-            <script>
+                <div class="bj-text-prime text-center">
+                    ©2024 Gorgeous All Rights Reserved
+                </div>
+            </section>
+        </div>
 
-                let count = 3;
+        <script>
+            let count = 3;
 
-                document.querySelectorAll('.bj-talent-container').forEach((element ) => {
-                    let attribute = element.getAttribute('data-idx')
-                    if(attribute > 3) {
-                        element.style.display = 'none'
-                    }
-                })
+            document.querySelectorAll('.bj-talent-container').forEach((element) => {
+                let attribute = element.getAttribute('data-idx');
 
-                const next = () => {
-
-
-                    if( count < 9 ) {
-                        // document.querySelector('.bj-talent-container').parentElement.classList.remove('bj-slider')
-                        count = count + 3
-
-                        
-                        document.querySelectorAll('.bj-talent-container').forEach((element ) => {
-                            element.style.display = 'none';
-
-                            let attribute = element.getAttribute('data-idx')
-                            if(attribute > (count - 3) && attribute < count + 1 ) {
-                                document.querySelector('#bj-prev-btn svg path').style.fill = 'white'
-                                element.style.display = 'block'
-                                element.classList.remove('gorgeous-scalex')
-                                element.classList.add('gorgeous-scaleX')
-                                document.querySelector('#bj-next-btn svg path').style.fill = '#99902c'
-                            }
-
-                        })
-                        return
-                    }
-
-                    document.querySelector('#bj-next-btn svg path').style.fill = '#99902c'
+                if (attribute > 3) {
+                    element.style.display = 'none';
                 }
+            });
 
-                const prev = () => {
+            const next = () => {
+                if (count < 9) {
+                    count = count + 3;
 
-                    if(count > 3) {
-                        count = count - 3;
-                        document.querySelectorAll('.bj-talent-container').forEach((element) => {
-                            element.style.display = 'none';
-                            let attribute = element.getAttribute('data-idx')
+                    document.querySelectorAll('.bj-talent-container').forEach((element) => {
+                        element.style.display = 'none';
 
-                            if(attribute >= (count - 2) && attribute <= count) {
-                                element.style.display = 'block';
-                                element.classList.remove('gorgeous-scaleX')
-                                element.classList.add('gorgeous-scalex')
-                                document.querySelector('#bj-next-btn svg path').style.fill = 'white'
+                        let attribute = element.getAttribute('data-idx');
 
-                            }
-                        })
-
-                        return
-                    }
-
-                    document.querySelector('#bj-prev-btn svg path').style.fill = '#99902c'
-                    
-                }
-
-                document.querySelector('#bj-next-btn')?.addEventListener('click', next)
-
-                document.querySelector('#bj-prev-btn')?.addEventListener('click', prev)
-
-                const animateElements = (entries, observer) => {
-                    entries.forEach((entry) => {
-                        if(entry.intersectionRatio > 0.75) {
-                            entry.target.classList.toggle('gorgeous-animate')
-                            observer.unobserve(entry.target)
+                        if (attribute > (count - 3) && attribute < count + 1) {
+                            document.querySelector('#bj-prev-btn svg path').style.fill = 'white';
+                            element.style.display = 'block';
+                            element.classList.remove('gorgeous-scalex');
+                            element.classList.add('gorgeous-scaleX');
+                            document.querySelector('#bj-next-btn svg path').style.fill = '#99902c';
                         }
-                    })
+                    });
+
+                    return;
                 }
 
-                const options = {
-                    rootMargin: "0px",
-                    threshold: 0.75
+                document.querySelector('#bj-next-btn svg path').style.fill = '#99902c';
+            };
+
+            const prev = () => {
+                if (count > 3) {
+                    count = count - 3;
+
+                    document.querySelectorAll('.bj-talent-container').forEach((element) => {
+                        element.style.display = 'none';
+
+                        let attribute = element.getAttribute('data-idx');
+
+                        if (attribute >= (count - 2) && attribute <= count) {
+                            element.style.display = 'block';
+                            element.classList.remove('gorgeous-scaleX');
+                            element.classList.add('gorgeous-scalex');
+                            document.querySelector('#bj-next-btn svg path').style.fill = 'white';
+                        }
+                    });
+
+                    return;
                 }
 
-                const observer = new IntersectionObserver(animateElements, options)
+                document.querySelector('#bj-prev-btn svg path').style.fill = '#99902c';
+            };
 
-                let elementsToObserve = document.querySelectorAll('.gorgeous-observe')
-                elementsToObserve.forEach((element) => {
-                    observer.observe(element)
-                })
+            document.querySelector('#bj-next-btn')?.addEventListener('click', next);
+            document.querySelector('#bj-prev-btn')?.addEventListener('click', prev);
 
-                const appendCompanies = async() => {
-                   
-                    let data = await fetch('/api/get-recent-companies')
-                    data = data.json()
-                    
+            const animateElements = (entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.intersectionRatio > 0.75) {
+                        entry.target.classList.toggle('gorgeous-animate');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            };
 
-                    data.then((response) => {
-                        console.log("RESPONSE")
-                        console.log(response.companies)
+            const options = {
+                rootMargin: "0px",
+                threshold: 0.75
+            };
 
-                        response.companies.forEach((company) => {
-                            let element = document.createElement('div')
-                            element.innerHTML = `
-                                <div class="">
-                                    
-                                    <div class="gorgeous-company-body">
-                                        <h4 class="bj-text-three gorgeous-m-0">${company.title}</h4>
-                                        <div class="gorgeous-company-title">
-                                            
-                                            <div class="gorgeous-company-desc">${company.description}</div>
-                                            <div class="gorgeous-company-logo"><img src=${'/uploads/images/' + company.logo} class="bj-w-100" /></div>
-                                        </div>
-                                        
-                                    </div>
-                                </div>
-                            `
+            const observer = new IntersectionObserver(animateElements, options);
 
-                            document.querySelector('.gorgeous-companies-container')?.append(element)
-                        })
-                        
+            let elementsToObserve = document.querySelectorAll('.gorgeous-observe');
 
-                    })
-                    
+            elementsToObserve.forEach((element) => {
+                observer.observe(element);
+            });
+
+            const appendCompanies = async () => {
+                const container = document.querySelector('.gorgeous-companies-container');
+
+                if (!container) return;
+
+                try {
+                    const response = await fetch('/api/get-recent-companies');
+
+                    if (!response.ok) {
+                        throw new Error('Failed to load companies');
+                    }
+
+                    const data = await response.json();
+
+                    container.innerHTML = '';
+
+                    if (!Array.isArray(data.companies) || data.companies.length === 0) {
+                        container.textContent = 'No companies available yet.';
+                        return;
+                    }
+
+
+                    data.companies.forEach((company) => {
+                        const card = document.createElement('a');
+                        card.className = 'bj-company-card';
+                        card.href = `/companies/show-company/${company.id}`;
+
+
+                        // Company logo
+                        const logoWrapper = document.createElement('div');
+                        logoWrapper.className = 'bj-company-logo';
+
+                        const fallback = document.createElement('div');
+                        fallback.className = 'bj-company-logo-fallback';
+                        fallback.textContent = (company.title || 'C').charAt(0).toUpperCase();
+
+                        logoWrapper.appendChild(fallback);
+
+                        if (company.logo) {
+                            const image = document.createElement('img');
+                            image.src = '/uploads/images/' + encodeURIComponent(company.logo);
+                            image.alt = (company.title || 'Company') + ' logo';
+                            image.loading = 'lazy';
+
+                            image.onerror = () => image.remove();
+
+                            logoWrapper.appendChild(image);
+                        }
+
+                        // Company content
+                        const content = document.createElement('div');
+                        content.className = 'bj-company-content';
+
+                        const title = document.createElement('h4');
+                        title.className = 'bj-company-title';
+                        title.textContent = company.title || 'Company';
+
+                        const description = document.createElement('p');
+                        description.className = 'bj-company-description';
+
+                        const plainDescription = (company.description || '')
+                            .replace(/<[^>]*>/g, ' ')
+                            .replace(/\s+/g, ' ')
+                            .trim();
+
+                        description.textContent = plainDescription
+                            ? plainDescription.substring(0, 120) +
+                                (plainDescription.length > 120 ? '...' : '')
+                            : 'Discover more about this company.';
+
+                        // Location
+                        const location = document.createElement('div');
+                        location.className = 'bj-company-meta';
+
+                        const locationIcon = document.createElement('span');
+                        locationIcon.className = 'bj-company-meta-icon';
+                        locationIcon.textContent = '⌖';
+
+                        const locationText = document.createElement('span');
+                        locationText.textContent = company.locations || 'Location not specified';
+
+                        location.append(locationIcon, locationText);
+
+                        // Industry
+                        const industry = document.createElement('div');
+                        industry.className = 'bj-company-meta';
+
+                        const industryIcon = document.createElement('span');
+                        industryIcon.className = 'bj-company-meta-icon';
+                        industryIcon.textContent = '◈';
+
+                        const industryText = document.createElement('span');
+                        industryText.textContent = company.industry || 'Industry not specified';
+
+                        industry.append(industryIcon, industryText);
+
+                        // Profile link
+                        const link = document.createElement('span');
+                        link.className = 'bj-company-link';
+                        link.textContent = 'View company →';
+
+                        content.append(
+                            title,
+                            description,
+                            location,
+                            industry
+                        );
+
+                        card.append(logoWrapper, content, link);
+                        container.appendChild(card);
+                    });
+
+
+                } catch (error) {
+                    console.error('Error loading companies:', error);
+                    container.textContent = 'Unable to load companies right now.';
                 }
+            };
 
-                appendCompanies()
-                /**
-
-                <section class="gorgeous-mt-24">
-
-                            <div class="gorgeous-section-divider gorgeous-company bj-margin-32 gorgeous-display bj-justify-evenly bj-items-center gorgeous-desc">
-                                <div class="gorgeous-img-w gorgeous-px">
-                                    &nbsp
-                                </div>
-                                <div class="gorgeous-r-w">
-                                    <h3 class="gorgeous-m-0">Recently registered companies</h3>
-                                </div>
-                            </div>
-
-                            <div class="gorgeous-companies-container">
-
-                            </div>
-                            
-                        </section>
-                        **/
-            </script>
-    </body>
+            appendCompanies();
+        </script>
+    </div>
+</body>
 </html>

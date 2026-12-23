@@ -9192,8 +9192,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _components_Register__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./components/Register */ "./resources/js/components/Register.js");
 /* harmony import */ var _components_ShowJobFixed__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./components/ShowJobFixed */ "./resources/js/components/ShowJobFixed.js");
 /* harmony import */ var _components_JobSearch__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./components/JobSearch */ "./resources/js/components/JobSearch.jsx");
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router-dom/dist/index.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
 __webpack_require__(/*! ./bootstrap */ "./resources/js/bootstrap.js");
+
 
 
 
@@ -9218,7 +9220,9 @@ if (container) {
     componentToRender = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_components_JobSearch__WEBPACK_IMPORTED_MODULE_7__["default"], {});
   }
   var root = (0,react_dom_client__WEBPACK_IMPORTED_MODULE_2__.createRoot)(container);
-  root.render(componentToRender);
+  root.render( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_9__.BrowserRouter, {
+    children: componentToRender
+  }));
 }
 
 /***/ }),
@@ -11769,10 +11773,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/index.js");
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router-dom/dist/index.js");
 /* harmony import */ var _hooks_useMenuToggle__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../hooks/useMenuToggle */ "./resources/js/hooks/useMenuToggle.js");
 /* harmony import */ var _Icons__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Icons */ "./resources/js/components/Icons.js");
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/index.js");
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router-dom/dist/index.js");
 /* harmony import */ var _ShowJob__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./ShowJob */ "./resources/js/components/ShowJob.js");
 /* harmony import */ var _AddJob__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./AddJob */ "./resources/js/components/AddJob.js");
 /* harmony import */ var _Apply__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./Apply */ "./resources/js/components/Apply.js");
@@ -11975,109 +11979,107 @@ function Example() {
   }, []);
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_contexts_BoardJobContext_js__WEBPACK_IMPORTED_MODULE_19__["default"].Provider, {
     value: boardJob,
-    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_contexts_MessageContext_js__WEBPACK_IMPORTED_MODULE_20__["default"].Provider, {
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsxs)(_contexts_MessageContext_js__WEBPACK_IMPORTED_MODULE_20__["default"].Provider, {
       value: messageContext,
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.BrowserRouter, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsxs)("div", {
+        className: "gorgeous-position d-flex bj-gradient-footer w-100 top-0 bj-px-16 mb-3 text-light menubar-links bj-space-between bj-align-items-center ".concat(isMenuOpen ? 'menu-open' : ''),
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)("a", {
+          href: "/home",
+          className: "bj-place-self-start",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)("strong", {
+            className: "bj-font-logo text-prime",
+            children: "Gorgeous"
+          })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsxs)("div", {
+          className: "bj-back-mb bj-text-align bj-d-responsive bj-menubar-selector d-md-flex flex-column",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)("span", {
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_Icons__WEBPACK_IMPORTED_MODULE_2__.HomeIcon, {})
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Link, {
+            className: "text-decoration-none text-light",
+            to: "/home",
+            children: "Home"
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsxs)("div", {
+          className: "bj-back-mb bj-text-align bj-d-responsive bj-menubar-selector d-md-flex flex-column",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)("span", {
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_Icons__WEBPACK_IMPORTED_MODULE_2__.CompaniesIcon, {})
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Link, {
+            className: "text-decoration-none text-light",
+            to: "/companies",
+            children: "Companies"
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsxs)("div", {
+          className: "bj-back-mb bj-text-align bj-d-responsive bj-menubar-selector d-md-flex flex-column",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)("span", {
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_Icons__WEBPACK_IMPORTED_MODULE_2__.ProfileIcon, {})
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Link, {
+            className: "text-decoration-none text-light",
+            to: "/user-profile",
+            children: "Profile"
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsxs)("div", {
+          className: "bj-back-mb bj-text-align  bj-d-responsive bj-menubar-selector d-md-flex flex-column",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)("span", {
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_Icons__WEBPACK_IMPORTED_MODULE_2__.YourJobsIcon, {})
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Link, {
+            className: "text-decoration-none text-light",
+            to: "/your-jobs",
+            children: "Your jobs"
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsxs)("div", {
+          className: "bj-back-mb bj-d-responsive bj-text-align bj-menubar-selector d-md-flex flex-column",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)("span", {
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_Icons__WEBPACK_IMPORTED_MODULE_2__.LogoutIcon, {})
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)("div", {
+            onClick: logout,
+            className: " text-light",
+            style: {
+              cursor: 'pointer'
+            },
+            children: "Logout"
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)("div", {
+          className: "bj-menubar-icon gorgeous-cursor-pointer",
+          onClick: showMenu,
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_Icons__WEBPACK_IMPORTED_MODULE_2__.MenuIcon, {})
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)("span", {
+          className: "gorgeous-cursor-pointer position-absolute ".concat(isMenuOpen ? '' : 'd-none'),
+          onClick: closeMenu,
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_Icons__WEBPACK_IMPORTED_MODULE_2__.CloseIcon, {})
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(AppRoutes, {
+        user: user,
+        updateMessageContext: updateMessageContext,
+        updateJobContext: updateJobContext,
+        closeMenu: closeMenu
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsxs)("section", {
+        className: "bj-gradient-footer gorgeous-footer bj-p-10 bj-footer position-relative w-100 bottom-0",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsxs)("div", {
-          className: "gorgeous-position d-flex bj-gradient-footer w-100 top-0 bj-px-16 mb-3 text-light menubar-links bj-space-between bj-align-items-center ".concat(isMenuOpen ? 'menu-open' : ''),
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)("a", {
-            href: "/home",
-            className: "bj-place-self-start",
+          className: "d-flex justify-content-evenly align-items-center",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)("div", {
+            className: " ",
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)("strong", {
               className: "bj-font-logo text-prime",
               children: "Gorgeous"
             })
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsxs)("div", {
-            className: "bj-back-mb bj-text-align bj-d-responsive bj-menubar-selector d-md-flex flex-column",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)("span", {
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_Icons__WEBPACK_IMPORTED_MODULE_2__.HomeIcon, {})
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Link, {
-              className: "text-decoration-none text-light",
-              to: "/home",
-              children: "Home"
-            })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsxs)("div", {
-            className: "bj-back-mb bj-text-align bj-d-responsive bj-menubar-selector d-md-flex flex-column",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)("span", {
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_Icons__WEBPACK_IMPORTED_MODULE_2__.CompaniesIcon, {})
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Link, {
-              className: "text-decoration-none text-light",
-              to: "/companies",
-              children: "Companies"
-            })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsxs)("div", {
-            className: "bj-back-mb bj-text-align bj-d-responsive bj-menubar-selector d-md-flex flex-column",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)("span", {
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_Icons__WEBPACK_IMPORTED_MODULE_2__.ProfileIcon, {})
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Link, {
-              className: "text-decoration-none text-light",
-              to: "/user-profile",
-              children: "Profile"
-            })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsxs)("div", {
-            className: "bj-back-mb bj-text-align  bj-d-responsive bj-menubar-selector d-md-flex flex-column",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)("span", {
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_Icons__WEBPACK_IMPORTED_MODULE_2__.YourJobsIcon, {})
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Link, {
-              className: "text-decoration-none text-light",
-              to: "/your-jobs",
-              children: "Your jobs"
-            })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsxs)("div", {
-            className: "bj-back-mb bj-d-responsive bj-text-align bj-menubar-selector d-md-flex flex-column",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)("span", {
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_Icons__WEBPACK_IMPORTED_MODULE_2__.LogoutIcon, {})
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)("div", {
-              onClick: logout,
-              className: " text-light",
-              style: {
-                cursor: 'pointer'
-              },
-              children: "Logout"
-            })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)("div", {
-            className: "bj-menubar-icon gorgeous-cursor-pointer",
-            onClick: showMenu,
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_Icons__WEBPACK_IMPORTED_MODULE_2__.MenuIcon, {})
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)("span", {
-            className: "gorgeous-cursor-pointer position-absolute ".concat(isMenuOpen ? '' : 'd-none'),
-            onClick: closeMenu,
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_Icons__WEBPACK_IMPORTED_MODULE_2__.CloseIcon, {})
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Link, {
+            className: "text-decoration-none text-light",
+            to: "/about-us",
+            children: "About"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Link, {
+            className: "text-decoration-none text-light",
+            to: "/contact-us",
+            children: "Contact us"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Link, {
+            className: "text-decoration-none text-light",
+            to: "/faqs",
+            children: "Faq's"
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(AppRoutes, {
-          user: user,
-          updateMessageContext: updateMessageContext,
-          updateJobContext: updateJobContext,
-          closeMenu: closeMenu
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsxs)("section", {
-          className: "bj-gradient-footer gorgeous-footer bj-p-10 bj-footer position-relative w-100 bottom-0",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsxs)("div", {
-            className: "d-flex justify-content-evenly align-items-center",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)("div", {
-              className: " ",
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)("strong", {
-                className: "bj-font-logo text-prime",
-                children: "Gorgeous"
-              })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Link, {
-              className: "text-decoration-none text-light",
-              to: "/about-us",
-              children: "About"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Link, {
-              className: "text-decoration-none text-light",
-              to: "/contact-us",
-              children: "Contact us"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Link, {
-              className: "text-decoration-none text-light",
-              to: "/faqs",
-              children: "Faq's"
-            })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)("div", {
-            className: "text-prime text-center",
-            children: "\xA92024 Gorgeous All Rights Reserved"
-          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)("div", {
+          className: "text-prime text-center",
+          children: "\xA92024 Gorgeous All Rights Reserved"
         })]
-      })
+      })]
     })
   });
 }
@@ -17938,59 +17940,98 @@ function RoleRow(_ref23) {
 /* ------------------------------------------------------------------- page */
 
 function SingleCompany() {
-  var _location$state$compa, _location$state, _location$state2;
+  var _location$state, _location$state2;
   var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_3__.useNavigate)();
   var _useParams = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_3__.useParams)(),
     id = _useParams.id;
   var location = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_3__.useLocation)();
 
-  // The company (and the signed-in user) are passed by the companies list through router
-  // state, so the page renders instantly. Opening the URL directly has no state.
-  var company = (_location$state$compa = (_location$state = location.state) === null || _location$state === void 0 ? void 0 : _location$state.company) !== null && _location$state$compa !== void 0 ? _location$state$compa : null;
-  var viewerName = typeof ((_location$state2 = location.state) === null || _location$state2 === void 0 || (_location$state2 = _location$state2.user) === null || _location$state2 === void 0 ? void 0 : _location$state2.name) === 'string' ? location.state.user.name : '';
-  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(function () {
-      return normalizeReviews(company === null || company === void 0 ? void 0 : company.feedback);
-    }),
+  // Use router state for instant navigation, provided it matches the URL.
+  var initialCompany = String((_location$state = location.state) === null || _location$state === void 0 || (_location$state = _location$state.company) === null || _location$state === void 0 ? void 0 : _location$state.id) === String(id) ? location.state.company : null;
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(initialCompany),
     _useState4 = _slicedToArray(_useState3, 2),
-    reviews = _useState4[0],
-    setReviews = _useState4[1];
-  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    company = _useState4[0],
+    setCompany = _useState4[1];
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(!initialCompany),
     _useState6 = _slicedToArray(_useState5, 2),
-    showForm = _useState6[0],
-    setShowForm = _useState6[1];
-  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
+    companyLoading = _useState6[0],
+    setCompanyLoading = _useState6[1];
+  var viewerName = typeof ((_location$state2 = location.state) === null || _location$state2 === void 0 || (_location$state2 = _location$state2.user) === null || _location$state2 === void 0 ? void 0 : _location$state2.name) === 'string' ? location.state.user.name : '';
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(function () {
+      return normalizeReviews(initialCompany === null || initialCompany === void 0 ? void 0 : initialCompany.feedback);
+    }),
     _useState8 = _slicedToArray(_useState7, 2),
-    myRating = _useState8[0],
-    setMyRating = _useState8[1];
-  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    reviews = _useState8[0],
+    setReviews = _useState8[1];
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState10 = _slicedToArray(_useState9, 2),
-    comment = _useState10[0],
-    setComment = _useState10[1];
-  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    showForm = _useState10[0],
+    setShowForm = _useState10[1];
+  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
     _useState12 = _slicedToArray(_useState11, 2),
-    formError = _useState12[0],
-    setFormError = _useState12[1];
-  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    myRating = _useState12[0],
+    setMyRating = _useState12[1];
+  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState14 = _slicedToArray(_useState13, 2),
-    submitting = _useState14[0],
-    setSubmitting = _useState14[1];
-  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    comment = _useState14[0],
+    setComment = _useState14[1];
+  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState16 = _slicedToArray(_useState15, 2),
-    toast = _useState16[0],
-    setToast = _useState16[1]; // { type: 'success' | 'error', text }
+    formError = _useState16[0],
+    setFormError = _useState16[1];
   var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState18 = _slicedToArray(_useState17, 2),
-    logoFailed = _useState18[0],
-    setLogoFailed = _useState18[1];
-  var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
+    submitting = _useState18[0],
+    setSubmitting = _useState18[1];
+  var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    _useState20 = _slicedToArray(_useState19, 2),
+    toast = _useState20[0],
+    setToast = _useState20[1];
+  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState22 = _slicedToArray(_useState21, 2),
+    logoFailed = _useState22[0],
+    setLogoFailed = _useState22[1];
+  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
       state: 'idle',
       items: []
     }),
-    _useState20 = _slicedToArray(_useState19, 2),
-    roles = _useState20[0],
-    setRoles = _useState20[1]; // idle | loading | ready | error
-
+    _useState24 = _slicedToArray(_useState23, 2),
+    roles = _useState24[0],
+    setRoles = _useState24[1];
   var companyId = company === null || company === void 0 ? void 0 : company.id;
+
+  // Load company details when opened directly or refreshed.
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    if (String(company === null || company === void 0 ? void 0 : company.id) === String(id)) {
+      setCompanyLoading(false);
+      return undefined;
+    }
+    var cancelled = false;
+    setCompany(null);
+    setCompanyLoading(true);
+    setReviews([]);
+    setRoles({
+      state: 'idle',
+      items: []
+    });
+    _services_apiClient__WEBPACK_IMPORTED_MODULE_1__["default"].get("".concat(API_ROOT, "/company/show-company/").concat(id)).then(function (response) {
+      if (cancelled) return;
+      var fetchedCompany = response.data.company;
+      setCompany(fetchedCompany);
+      setReviews(normalizeReviews(fetchedCompany === null || fetchedCompany === void 0 ? void 0 : fetchedCompany.feedback));
+      setLogoFailed(false);
+      setCompanyLoading(false);
+    })["catch"](function () {
+      if (cancelled) return;
+      setCompany(null);
+      setCompanyLoading(false);
+    });
+    return function () {
+      cancelled = true;
+    };
+  }, [id, company === null || company === void 0 ? void 0 : company.id]);
+
+  // Automatically dismiss notifications.
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
     if (!toast) return undefined;
     var timer = setTimeout(function () {
@@ -18001,7 +18042,7 @@ function SingleCompany() {
     };
   }, [toast]);
 
-  // Active job posts for this company. Best effort: the page works without them.
+  // Active job posts for this company. Best effort.
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
     if (!companyId) return undefined;
     var cancelled = false;
@@ -18015,15 +18056,19 @@ function SingleCompany() {
     }, function (body) {
       return body.jobs;
     }).then(function (items) {
-      if (!cancelled) setRoles({
-        state: 'ready',
-        items: items
-      });
+      if (!cancelled) {
+        setRoles({
+          state: 'ready',
+          items: items
+        });
+      }
     })["catch"](function () {
-      if (!cancelled) setRoles({
-        state: 'error',
-        items: []
-      });
+      if (!cancelled) {
+        setRoles({
+          state: 'error',
+          items: []
+        });
+      }
     });
     return function () {
       cancelled = true;
@@ -18035,6 +18080,19 @@ function SingleCompany() {
   var contact = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(function () {
     return contactDetails(company === null || company === void 0 ? void 0 : company.contact_information);
   }, [company]);
+  if (companyLoading) {
+    return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+      className: "scp-page",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("style", {
+        children: PAGE_CSS
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+        className: "scp-missing",
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+          children: "Loading company details..."
+        })
+      })]
+    });
+  }
   if (!company) {
     return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
       className: "scp-page",
@@ -18048,7 +18106,7 @@ function SingleCompany() {
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h1", {
           children: "We couldn\u2019t find that company"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
-          children: "This page is opened from the companies list, so a refresh or a direct link can\u2019t load the company on its own. Go back to the list and open the company again."
+          children: "This company may no longer exist or the link may be incorrect."
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_4__.Link, {
           to: "/companies",
           className: "scp-btn scp-btn-primary",
@@ -18216,7 +18274,7 @@ function SingleCompany() {
             size: 18
           }),
           label: "Location",
-          children: company.locations ? company.locations : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+          children: company.locations || /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
             className: "scp-muted",
             children: "Not specified"
           })
@@ -18225,7 +18283,7 @@ function SingleCompany() {
             size: 18
           }),
           label: "Industry",
-          children: industry ? industry : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+          children: industry || /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
             className: "scp-muted",
             children: "Not specified"
           })
@@ -18301,7 +18359,7 @@ function SingleCompany() {
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(CheckCircleIcon, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("span", {
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("strong", {
               children: ["Thanks, ", firstNameOf(viewerName), "!"]
-            }), " You\u2019ve already reviewed", ' ', company.title, ". Your review is in the Reviews panel."]
+            }), ' ', "You\u2019ve already reviewed ", company.title, ". Your review is in the Reviews panel."]
           })]
         }), canReview && !showForm && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
           className: "scp-prompt",
@@ -18372,7 +18430,7 @@ function SingleCompany() {
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
                   className: "scp-spinner",
                   "aria-hidden": "true"
-                }), " Posting\u2026"]
+                }), "Posting\u2026"]
               }) : 'Post review'
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
               type: "button",
