@@ -15297,6 +15297,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
 var DEFAULT_FILTERS = {
   search: '',
   job_type: '',
+  category: '',
   is_remote: false,
   experience: '',
   location: '',
@@ -15350,6 +15351,8 @@ var SORT_OPTIONS = [{
 }];
 var SearchFilters = function SearchFilters(_ref) {
   var filters = _ref.filters,
+    _ref$categories = _ref.categories,
+    categories = _ref$categories === void 0 ? [] : _ref$categories,
     onFiltersChange = _ref.onFiltersChange;
   var update = function update(key, value) {
     onFiltersChange(_objectSpread(_objectSpread({}, filters), {}, _defineProperty({}, key, value)));
@@ -15357,7 +15360,7 @@ var SearchFilters = function SearchFilters(_ref) {
   var clearFilters = function clearFilters() {
     onFiltersChange(_objectSpread(_objectSpread({}, filters), DEFAULT_FILTERS));
   };
-  var activeFilterCount = [filters.search, filters.job_type, filters.is_remote, filters.experience, filters.location, filters.min_salary, filters.max_salary, filters.company_id].filter(function (value) {
+  var activeFilterCount = [filters.search, filters.job_type, filters.category, filters.is_remote, filters.experience, filters.location, filters.min_salary, filters.max_salary, filters.company_id].filter(function (value) {
     return value !== '' && value !== null && value !== undefined && value !== false;
   }).length;
   var hasActiveFilters = activeFilterCount > 0;
@@ -15424,6 +15427,29 @@ var SearchFilters = function SearchFilters(_ref) {
               children: type.label
             }, type.value);
           })
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+        className: "mb-3",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("label", {
+          htmlFor: "filter-category",
+          className: "form-label",
+          children: "Category"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("select", {
+          id: "filter-category",
+          className: selectClass(Boolean(filters.category)),
+          value: filters.category,
+          onChange: function onChange(e) {
+            return update('category', e.target.value);
+          },
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+            value: "",
+            children: "All Categories"
+          }), categories.map(function (category) {
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+              value: category,
+              children: category
+            }, category);
+          })]
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
         className: "form-check mb-3 remote-filter ".concat(filters.is_remote ? 'filter-check-active' : ''),
@@ -16003,6 +16029,10 @@ function ShowJob(props) {
     _useState58 = _slicedToArray(_useState57, 2),
     submissions = _useState58[0],
     setSubmissions = _useState58[1];
+  var _useState59 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState60 = _slicedToArray(_useState59, 2),
+    categories = _useState60[0],
+    setCategories = _useState60[1];
   var msgContext = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_contexts_MessageContext__WEBPACK_IMPORTED_MODULE_4__["default"]);
   var messages = [];
   var value = "; ".concat(document.cookie);
@@ -16091,7 +16121,7 @@ function ShowJob(props) {
     });
   }
   function applyJobsResponse(data) {
-    var _data$startupCompanie, _data$jobs$data, _data$jobs, _data$jobs$last_page, _data$jobs2, _data$jobs$total, _data$jobs3, _data$jobs$per_page, _data$jobs4, _data$jobs$from, _data$jobs5, _data$jobs$to, _data$jobs6, _jobList$;
+    var _data$startupCompanie, _data$jobs$data, _data$jobs, _data$jobs$last_page, _data$jobs2, _data$jobs$total, _data$jobs3, _data$jobs$per_page, _data$jobs4, _data$jobs$from, _data$jobs5, _data$jobs$to, _data$jobs6, _jobList$, _data$categories;
     setRole(data.role);
     if ((data === null || data === void 0 || (_data$startupCompanie = data.startupCompanies) === null || _data$startupCompanie === void 0 ? void 0 : _data$startupCompanie.length) < 1) {
       return;
@@ -16113,6 +16143,7 @@ function ShowJob(props) {
     setAuthenticatedUser(data.authenticatedUser);
     setUserName(data.name);
     setSubmissions(data.submissions);
+    setCategories((_data$categories = data.categories) !== null && _data$categories !== void 0 ? _data$categories : []);
     if (data.role == 2) {
       // Companies the candidate has applied to (chat recipients)
       setCompanies(data.companies);
@@ -16346,6 +16377,7 @@ function ShowJob(props) {
           className: "col-12 col-lg-3 job-filter-column",
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_SearchFilters__WEBPACK_IMPORTED_MODULE_2__["default"], {
             filters: filters,
+            categories: categories,
             onFiltersChange: handleFiltersChange
           })
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {

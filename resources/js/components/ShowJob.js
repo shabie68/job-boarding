@@ -59,6 +59,7 @@ function ShowJob(props) {
     const [message, setMessage] = useState('')
     const [companies, setCompanies] = useState([])
     const [submissions, setSubmissions] = useState([])
+    const [categories, setCategories] = useState([])
 
     const msgContext = useContext(MessageContext)
 
@@ -161,6 +162,7 @@ function ShowJob(props) {
 
     function applyJobsResponse(data) {
         setRole(data.role);
+        setCategories(data.categories ?? []);
 
         if (data?.startupCompanies?.length < 1) {
             return;
@@ -379,6 +381,7 @@ function ShowJob(props) {
                   <div className="col-12 col-lg-3 job-filter-column">
                       <SearchFilters
                           filters={filters}
+                          categories={categories}
                           onFiltersChange={handleFiltersChange}
                       />
                   </div>

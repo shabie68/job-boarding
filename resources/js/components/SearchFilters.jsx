@@ -4,6 +4,7 @@ import React from 'react';
 export const DEFAULT_FILTERS = {
     search: '',
     job_type: '',
+    category: '',
     is_remote: false,
     experience: '',
     location: '',
@@ -36,7 +37,7 @@ const SORT_OPTIONS = [
     { value: 'min_experience', label: 'Experience' },
 ];
 
-const SearchFilters = ({ filters, onFiltersChange }) => {
+const SearchFilters = ({ filters, categories = [], onFiltersChange }) => {
     const update = (key, value) => {
         onFiltersChange({ ...filters, [key]: value });
     };
@@ -48,6 +49,7 @@ const SearchFilters = ({ filters, onFiltersChange }) => {
     const activeFilterCount = [
         filters.search,
         filters.job_type,
+        filters.category,
         filters.is_remote,
         filters.experience,
         filters.location,
@@ -120,6 +122,25 @@ const SearchFilters = ({ filters, onFiltersChange }) => {
                         {JOB_TYPES.map(type => (
                             <option key={type.value} value={type.value}>
                                 {type.label}
+                            </option>
+                        ))}
+                    </select>
+                </div>
+
+                <div className="mb-3">
+                    <label htmlFor="filter-category" className="form-label">
+                        Category
+                    </label>
+                    <select
+                        id="filter-category"
+                        className={selectClass(Boolean(filters.category))}
+                        value={filters.category}
+                        onChange={(e) => update('category', e.target.value)}
+                    >
+                        <option value="">All Categories</option>
+                        {categories.map(category => (
+                            <option key={category} value={category}>
+                                {category}
                             </option>
                         ))}
                     </select>

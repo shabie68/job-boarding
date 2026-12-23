@@ -78,7 +78,7 @@ class BoardJobController extends Controller
         // Shared with /api/jobs/search so both endpoints behave identically; "title" is
         // still accepted as the keyword for backwards compatibility.
         $jobsQuery->advancedFilter($request->only([
-            'search', 'title', 'job_type', 'is_remote', 'experience',
+            'search', 'title', 'job_type', 'category', 'is_remote', 'experience',
             'location', 'min_salary', 'max_salary', 'company_id',
         ]));
 
@@ -93,6 +93,14 @@ class BoardJobController extends Controller
             ->select(['id', 'name', 'email', 'role'])
             ->get();
 
+        $categories = BoardJob::where('status', 1)
+                        ->whereNotNull('category')
+                        ->where('category', '<>', '')
+                        ->distinct()
+                        ->orderBy('category')
+                        ->pluck('category')
+                        ->values();
+
         // Return optimized response
         return response()->json([
             "jobs" => $jobs,
@@ -103,6 +111,7 @@ class BoardJobController extends Controller
             "authenticatedUser" => auth()->user()->id,
             "companies" => $companies,
             "submissions" => $userSubmissions,
+            "categories" => $categories
         ]);
     }  
 

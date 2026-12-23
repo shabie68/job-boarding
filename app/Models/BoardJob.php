@@ -54,6 +54,10 @@ class BoardJob extends Model
             $query->where('job_type', $filters['job_type']);
         }
 
+        if (! empty($filters['category'])) {
+            $query->where('category', $filters['category']);
+        }
+
         // Only applied when explicitly sent. Normalise "true"/"false"/"1"/"0" – MySQL
         // would otherwise cast the strings "true" and "false" to 0 and turn a
         // remote-only search into an on-site one.
