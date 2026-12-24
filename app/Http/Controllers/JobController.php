@@ -77,7 +77,7 @@ class JobController extends Controller
      */
     public function show(string $id)
     {
-        $job = BoardJob::with('company', 'skills')->findOrFail($id);
+        $job = BoardJob::with('company')->findOrFail($id);
         return view('jobs.show', compact('job'));
     }
 

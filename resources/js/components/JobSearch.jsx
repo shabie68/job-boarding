@@ -25,12 +25,30 @@ const JobSearch = () => {
     const [filters, setFilters] = useState(filtersFromUrl);
     const [debouncedFilters, setDebouncedFilters] = useState(filters);
     const [page, setPage] = useState(1);
+    const [categories, setCategories] = useState([]);
 
     // Debounce so typing in the keyword/location fields does not fire a request per keystroke.
     useEffect(() => {
         const timer = setTimeout(() => setDebouncedFilters(filters), 400);
         return () => clearTimeout(timer);
     }, [filters]);
+
+    useEffect(() => {
+        const fetchCategories = async () => {
+            try {
+                const response = await fetch('/api/jobs/search?per_page=1');
+                const data = await response.json();
+
+                if (data.success && data.filters?.categories) {
+                    setCategories(data.filters.categories);
+                }
+            } catch (error) {
+                console.error('Unable to load job categories:', error);
+            }
+        };
+
+        fetchCategories();
+    }, []);
 
     const handleFiltersChange = (nextFilters) => {
         setFilters(nextFilters);
@@ -47,7 +65,11 @@ const JobSearch = () => {
             <div className="row g-4 pb-5">
                 <div className="col-lg-4">
                     <div className="job-search-filters">
-                        <SearchFilters filters={filters} onFiltersChange={handleFiltersChange} />
+                        <SearchFilters
+                            filters={filters}
+                            categories={categories}
+                            onFiltersChange={handleFiltersChange}
+                        />
                     </div>
                 </div>
                 <div className="col-lg-8">

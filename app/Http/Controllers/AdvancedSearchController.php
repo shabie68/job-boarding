@@ -23,7 +23,7 @@ class AdvancedSearchController extends Controller
             // Keyword / job type / remote / experience / location / salary / company filters.
             // Implemented once on the BoardJob model and shared with /api/show-jobs.
             $query->advancedFilter($request->only([
-                'search', 'title', 'job_type', 'is_remote', 'experience',
+                'search', 'title', 'job_type', 'category', 'is_remote', 'experience',
                 'location', 'min_salary', 'max_salary', 'company_id',
             ]));
 
@@ -34,6 +34,15 @@ class AdvancedSearchController extends Controller
             $perPage = $request->get('per_page', 12);
             $jobs = $query->paginate($perPage);
 
+            $categories = BoardJob::where('status', 1)
+                            ->whereNull('deleted_at')
+                            ->whereNotNull('category')
+                            ->where('category', '<>', '')
+                            ->distinct()
+                            ->orderBy('category')
+                            ->pluck('category')
+                            ->values();
+
             return response()->json([
                 'success' => true,
                 'jobs' => $jobs,
@@ -42,7 +51,8 @@ class AdvancedSearchController extends Controller
                     'experience_levels' => $this->getExperienceLevels(),
                     'locations' => $this->getLocations(),
                     'companies' => $this->getCompanies(),
-                    'salary_range' => $this->getSalaryRange()
+                    'salary_range' => $this->getSalaryRange(),
+                    'categories' => $categories
                 ]
             ]);
 

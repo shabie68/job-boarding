@@ -31,7 +31,13 @@ Route::get('/', function () {
         ->orderBy('category')
         ->get();
 
-    return view('welcome', compact('categories'));
+    $recentJobs = BoardJob::with('company')
+        ->where('status', 1)
+        ->latest()
+        ->take(6)
+        ->get();
+
+    return view('welcome', compact('categories', 'recentJobs'));
 });
 
 

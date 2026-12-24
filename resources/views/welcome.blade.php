@@ -490,7 +490,6 @@
 
             .gorgeous-border {
                 width: 75%;
-                text-align: center;
             }
 
             .gorgeous-px-4 {
@@ -1010,46 +1009,46 @@
 
         .bj-companies-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 250px));
-            justify-content: center;
-            gap: 24px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 22px;
+            width: 100%;
         }
 
         .bj-company-card {
-            width: 100%;
-            min-height: 280px;
+            min-width: 0;
+            min-height: 300px;
             box-sizing: border-box;
             display: flex;
             flex-direction: column;
             align-items: flex-start;
             gap: 14px;
-            padding: 24px;
+            padding: 22px;
             background: #ffffff;
             border: 1px solid #E5EBE8;
             border-radius: 16px;
-            transition: all 0.25s ease;
-            min-width: 0;
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.035);
             text-decoration: none;
             color: inherit;
+            transition: transform 0.25s ease, box-shadow 0.25s ease,
+                        border-color 0.25s ease;
         }
 
         .bj-company-card:hover {
-        transform: translateY(-5px);
-        border-color: #008F91;
-        box-shadow: 0 12px 28px rgba(0, 143, 145, 0.12);
+            transform: translateY(-5px);
+            border-color: #008F91;
+            box-shadow: 0 12px 28px rgba(0, 143, 145, 0.12);
         }
 
         .bj-company-logo {
-            width: 64px;
-            height: 64px;
-            min-width: 64px;
+            width: 68px;
+            height: 68px;
+            min-width: 68px;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: #f7fffe;
+            background: #F7FFFE;
             border: 1px solid #E5EBE8;
-            border-radius: 12px;
+            border-radius: 14px;
             overflow: hidden;
         }
 
@@ -1058,8 +1057,8 @@
             height: 100%;
             object-fit: contain;
             padding: 8px;
+            box-sizing: border-box;
         }
-
 
         .bj-company-logo-fallback {
             font-size: 28px;
@@ -1073,15 +1072,16 @@
         }
 
         .bj-company-title {
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 700;
+            line-height: 1.4;
             color: #333333;
             margin: 0 0 8px;
             overflow-wrap: anywhere;
         }
 
         .bj-company-description {
-            font-size: 14px;
+            font-size: 13px;
             line-height: 1.6;
             color: #666666;
             margin: 0 0 14px;
@@ -1094,11 +1094,17 @@
 
         .bj-company-meta {
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             gap: 8px;
             margin-top: 9px;
-            font-size: 13px;
+            font-size: 12px;
+            line-height: 1.5;
             color: #666666;
+            min-width: 0;
+        }
+
+        .bj-company-meta > span:last-child {
+            min-width: 0;
             overflow-wrap: anywhere;
         }
 
@@ -1117,33 +1123,24 @@
             font-size: 13px;
             font-weight: 700;
             color: #008F91;
+            transition: gap 0.2s ease;
         }
 
         .bj-company-card:hover .bj-company-link {
             gap: 11px;
         }
 
-        .bj-company-link {
-            transition: gap 0.2s ease;
-        }
-
-        .bj-companies-loading {
-            color: #777;
-            font-size: 14px;
-            padding: 20px 0;
-        }
-
         @media (max-width: 991px) {
             .bj-companies-grid {
-                grid-template-columns: repeat(2, minmax(0, 250px));
-                gap: 24px;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 20px;
             }
         }
 
         @media (max-width: 575px) {
             .bj-companies-grid {
-                grid-template-columns: repeat(1, minmax(0, 250px));
-                gap: 20px;
+                grid-template-columns: minmax(0, 1fr);
+                gap: 18px;
             }
 
             .bj-company-card {
@@ -1163,60 +1160,35 @@
         }
 
         /* Homepage Features */
-
         .bj-features-section {
             max-width: 1200px;
-            margin: 50px auto;
+            margin: 65px auto;
             padding: 0 24px;
-        }
-
-
-        .bj-features-heading {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 22px;
-            margin-bottom: 32px;
-            color: #4f4a47;
-        }
-
-        .bj-features-heading span {
-            flex: 1;
-            max-width: 240px;
-            height: 2px;
-            background: #238a85;
-        }
-
-        .bj-features-heading h2 {
-            margin: 0;
-            font-size: 28px;
-            font-weight: 800;
-            text-align: center;
         }
 
         .bj-feature-list {
             display: flex;
             flex-direction: column;
-            gap: 32px;
+            gap: 28px;
         }
 
         .bj-feature-row {
             display: flex;
             align-items: center;
-            gap: 40px;
+            gap: 48px;
             padding: 32px;
-            background: #FFFFFF;
+            background: #ffffff;
             border: 1px solid #E5EBE8;
-            border-radius: 18px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.035);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-            margin-bottom: 32px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.035);
+            transition: transform 0.25s ease, box-shadow 0.25s ease,
+                        border-color 0.25s ease;
         }
 
-
         .bj-feature-row:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 12px 28px rgba(0, 143, 145, 0.12);
+            transform: translateY(-4px);
+            border-color: #B8DEDA;
+            box-shadow: 0 14px 32px rgba(0, 143, 145, 0.10);
         }
 
         .bj-feature-row-reverse .bj-feature-image {
@@ -1234,11 +1206,12 @@
         }
 
         .bj-feature-image {
-            flex: 0 0 280px;
-            width: 280px;
-            height: 205px;
+            flex: 0 0 32%;
+            width: 32%;
+            height: 175px;
             overflow: hidden;
             border-radius: 14px;
+            background: #F1F7F4;
         }
 
         .bj-feature-image img {
@@ -1246,8 +1219,12 @@
             height: 100%;
             object-fit: cover;
             display: block;
+            transition: transform 0.4s ease;
         }
 
+        .bj-feature-row:hover .bj-feature-image img {
+            transform: scale(1.04);
+        }
 
         .bj-feature-content {
             min-width: 0;
@@ -1255,25 +1232,26 @@
 
         .bj-feature-number {
             display: inline-block;
-            margin-bottom: 9px;
+            margin-bottom: 12px;
             color: #238a85;
             font-size: 11px;
             font-weight: 800;
-            letter-spacing: 1.2px;
+            letter-spacing: 1.3px;
         }
 
         .bj-feature-content h3 {
-            margin: 0 0 12px;
-            color: #4f4a47;
-            font-size: 22px;
+            margin: 0 0 14px;
+            color: #333333;
+            font-size: 24px;
             font-weight: 800;
+            line-height: 1.35;
         }
 
         .bj-feature-content p {
-            margin: 0 0 14px;
+            margin: 0 0 16px;
             color: #6e716f;
             font-size: 15px;
-            line-height: 1.7;
+            line-height: 1.75;
         }
 
         .bj-feature-content ul {
@@ -1282,15 +1260,16 @@
         }
 
         .bj-feature-content li {
-            margin-bottom: 6px;
-            color: #555;
-            font-size: 13px;
+            margin-bottom: 8px;
+            padding-left: 3px;
+            color: #555555;
+            font-size: 14px;
             line-height: 1.6;
         }
 
         @media (max-width: 767px) {
             .bj-features-section {
-                margin: 40px auto;
+                margin: 45px auto;
                 padding: 0 18px;
             }
 
@@ -1300,19 +1279,19 @@
             }
 
             .bj-features-heading h2 {
-                font-size: 22px;
-                white-space: normal;
+                font-size: 23px;
             }
 
             .bj-feature-list {
-                gap: 24px;
+                gap: 22px;
             }
 
             .bj-feature-row {
                 flex-direction: column;
+                align-items: stretch;
                 padding: 20px;
-                gap: 24px;
-                border-radius: 14px;
+                gap: 22px;
+                border-radius: 16px;
             }
 
             .bj-feature-row-reverse .bj-feature-image,
@@ -1321,15 +1300,19 @@
             }
 
             .bj-feature-image {
-                height: 180px;
+                flex: none;
                 width: 100%;
+                height: 150px;
             }
 
             .bj-feature-content h3 {
-                font-size: 20px;
+                font-size: 21px;
+            }
+
+            .bj-feature-content p {
+                font-size: 14px;
             }
         }
-
 
 
 
@@ -1390,7 +1373,7 @@
             scroll-snap-type: x mandatory;
             scrollbar-width: none;
             padding: 10px 3px 20px;
-            justify-content: center;
+            justify-content: flex-start;
             flex: 1;
             width: auto;
         }
@@ -1533,12 +1516,9 @@
         }
 
         .bj-section-description {
-            max-width: 700px;
-            margin: 16px auto 40px;
             color: #666666;
             font-size: 16px;
             line-height: 1.7;
-            text-align: center;
             font-weight: 400;
         }
 
@@ -1549,6 +1529,179 @@
                 line-height: 1.6;
                 margin: 12px auto 28px;
                 padding: 0 10px;
+            }
+        }
+
+        .bj-recent-jobs-section {
+            width: 100%;
+            padding: 65px 24px;
+        }
+
+        .bj-recent-jobs-container {
+            max-width: 1220px;
+            margin: 0 auto;
+        }
+
+        .bj-recent-jobs-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .bj-section-eyebrow {
+            display: inline-block;
+            margin-bottom: 10px;
+            color: #238a85;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .bj-recent-jobs-heading h2 {
+            margin: 0 0 9px;
+            color: #4f4a47;
+            font-size: clamp(25px, 3vw, 34px);
+            font-weight: 800;
+        }
+
+        .bj-recent-jobs-heading p {
+            margin: 0;
+            color: #777;
+            font-size: 15px;
+        }
+
+        .bj-view-all-jobs {
+            flex-shrink: 0;
+            color: #238a85;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .bj-view-all-jobs:hover {
+            color: #176c68;
+        }
+
+        .bj-recent-jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .bj-recent-job-card {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            min-height: 205px;
+            padding: 23px;
+            background: #fff;
+            border: 1px solid #e9eeec;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(45, 70, 65, .045);
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .bj-recent-job-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(45, 70, 65, .09);
+        }
+
+        .bj-recent-job-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .bj-recent-job-top h3 {
+            margin: 0 0 7px;
+            color: #4f4a47;
+            font-size: 17px;
+            font-weight: 750;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+        }
+
+        .bj-recent-job-company {
+            margin: 0;
+            color: #777;
+            font-size: 13px;
+        }
+
+        .bj-recent-job-badge {
+            flex-shrink: 0;
+            padding: 5px 9px;
+            color: #176c68;
+            background: #e7f4f1;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .bj-recent-job-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 9px 15px;
+            margin: 22px 0;
+            color: #777;
+            font-size: 12px;
+        }
+
+        .bj-recent-job-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px solid #edf0ef;
+        }
+
+        .bj-recent-job-footer small {
+            color: #999;
+            font-size: 11px;
+        }
+
+        .bj-recent-job-footer a {
+            color: #238a85;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .bj-no-recent-jobs {
+            padding: 30px;
+            color: #777;
+            text-align: center;
+            background: #fff;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 991px) {
+            .bj-recent-jobs-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 575px) {
+            .bj-recent-jobs-section {
+                padding: 45px 18px;
+            }
+
+            .bj-recent-jobs-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .bj-recent-jobs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bj-recent-job-card {
+                min-height: 180px;
             }
         }
 
@@ -1607,6 +1760,7 @@
                         with employers, and take the next step in your career.
                     </p>
 
+
                     <div class="bj-hero-actions">
                         <a href="/search-new" class="bj-hero-primary">
                             Explore Jobs <span>→</span>
@@ -1654,14 +1808,73 @@
         <div>
             <section class="text-start gorgeous-px-4 bj-text-secondary">
                 <div>
+                    <section class="bj-recent-jobs-section">
+                        <div class="bj-recent-jobs-container">
+                            <div class="bj-recent-jobs-heading">
+                                <div>
+                                    <span class="bj-section-eyebrow">FRESH OPPORTUNITIES</span>
+                                    <h2>Recently Posted Jobs</h2>
+                                    <p>Explore the latest opportunities from companies on BoardJob.</p>
+                                </div>
 
+                                <a href="/search-new" class="bj-view-all-jobs">
+                                    View All Jobs <span>→</span>
+                                </a>
+                            </div>
+
+                            @if($recentJobs->isNotEmpty())
+                                <div class="bj-recent-jobs-grid">
+                                    @foreach($recentJobs as $job)
+                                        <article class="bj-recent-job-card">
+                                            <div class="bj-recent-job-top">
+                                                <div>
+                                                    <h3>{{ $job->title }}</h3>
+
+                                                    @if($job->company)
+                                                        <p class="bj-recent-job-company">
+                                                            {{ $job->company->title }}
+                                                        </p>
+                                                    @endif
+                                                </div>
+
+                                                @if($job->is_remote)
+                                                    <span class="bj-recent-job-badge">Remote</span>
+                                                @endif
+                                            </div>
+
+                                            <div class="bj-recent-job-meta">
+                                                @if($job->location && strtolower(trim($job->location)) !== 'remote')
+                                                    <span>📍 {{ $job->location }}</span>
+                                                @endif
+
+                                                @if($job->job_type)
+                                                    <span>{{ ucfirst(str_replace('-', ' ', $job->job_type)) }}</span>
+                                                @endif
+                                            </div>
+
+                                            <div class="bj-recent-job-footer">
+                                                <small>{{ $job->created_at->diffForHumans() }}</small>
+
+                                                <a href="{{ url('/jobs/' . $job->id) }}">
+                                                    View Details →
+                                                </a>
+                                            </div>
+                                        </article>
+                                    @endforeach
+                                </div>
+                            @else
+                                <p class="bj-no-recent-jobs">
+                                    No active jobs have been posted yet. Please check back soon.
+                                </p>
+                            @endif
+                        </div>
+                    </section>
                     <!-- Recently Registered Companies -->
                     <section class="gorgeous-mt-32 bj-companies-section ">
-                        <div class="gorgeous-flex bj-content-evenly bj-align-center bj-text-secondary">
-                            <span class="bj-border-line"></span>
+                        <div class=" bj-text-secondary">
+
                             <h2 class="gorgeous-border">Recently registered companies</h2>
 
-                            <span class="bj-border-line"></span>
                         </div>
 
                         <p class="bj-section-description">
@@ -1678,11 +1891,8 @@
 
                     <!-- Features -->
                     <section class="bj-features-section gorgeous-mb-32">
-                        <div class="bj-features-heading">
-                            <span></span>
-                            <h2>Features that we offer</h2>
-                            <span></span>
-                        </div>
+
+                        <h2>Features that we offer</h2>
 
                         <p class="bj-section-description">
                             Everything you need to discover opportunities, connect with recruiters,
@@ -1710,6 +1920,8 @@
                                         Discover opportunities that match your skills
                                         and take the next step in your career.
                                     </p>
+
+
 
                                     <ul>
                                         <li>Search and filter relevant job opportunities</li>
@@ -1986,17 +2198,19 @@
                         fallback.className = 'bj-company-logo-fallback';
                         fallback.textContent = (company.title || 'C').charAt(0).toUpperCase();
 
-                        logoWrapper.appendChild(fallback);
-
                         if (company.logo) {
                             const image = document.createElement('img');
                             image.src = '/uploads/images/' + encodeURIComponent(company.logo);
                             image.alt = (company.title || 'Company') + ' logo';
                             image.loading = 'lazy';
 
+                            image.onload = () => fallback.remove();
+
                             image.onerror = () => image.remove();
 
-                            logoWrapper.appendChild(image);
+                            logoWrapper.append(image, fallback);
+                        } else {
+                            logoWrapper.appendChild(fallback);
                         }
 
                         // Company content
@@ -2072,5 +2286,37 @@
             appendCompanies();
         </script>
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const track = document.getElementById('bj-category-track');
+            const prevBtn = document.querySelector('.bj-category-prev');
+            const nextBtn = document.querySelector('.bj-category-next');
+
+            if (!track || !prevBtn || !nextBtn) return;
+
+            function getScrollAmount() {
+                const card = track.querySelector('.bj-category-card');
+                if (!card) return 270;
+
+                const gap = parseFloat(getComputedStyle(track).gap) || 0;
+                return card.getBoundingClientRect().width + gap;
+            }
+
+            prevBtn.addEventListener('click', function () {
+                track.scrollBy({
+                    left: -getScrollAmount(),
+                    behavior: 'smooth'
+                });
+            });
+
+            nextBtn.addEventListener('click', function () {
+                track.scrollBy({
+                    left: getScrollAmount(),
+                    behavior: 'smooth'
+                });
+            });
+        });
+        </script>
 </body>
 </html>

@@ -16,6 +16,10 @@ const validate = values => {
     errors.location = 'Location field is required';
   }
 
+  if (!values.category) {
+    errors.category = 'Job category is required';
+  }
+
   if (!values.salary) {
      errors.salary = 'Salary field is required';
   } else if (!/^\d+$/.test(values.salary)) { // Ensure totalEmployees is a number
@@ -88,6 +92,7 @@ function AddJob() {
     initialValues: {
       title: '',
       location: '',
+      category: '',
       type: 'remote',
       salary: 40000,
       additionalDetails: 'description',
@@ -104,6 +109,7 @@ function AddJob() {
         type: values.type,
         responsibilities: values.responsibilities,
         requirements: values.requirements,
+        category: values.category,
         salary: values.salary
       };
 
@@ -186,9 +192,43 @@ function AddJob() {
                   ) : null}
                 </div>
 
+                <div style={{ margin: '8px 0' }}>
+                  <strong>
+                    <label htmlFor="category">Job Category</label>
+                  </strong>
+
+                  <select
+                    id="category"
+                    name="category"
+                    className="bj-input bg-one"
+                    onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
+                    value={formik.values.category}
+                  >
+                    <option value="">Select a category</option>
+                    <option value="Programming">Programming</option>
+                    <option value="IT">IT & Software</option>
+                    <option value="Design">Design & Creative</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="Sales">Sales</option>
+                    <option value="Finance">Finance & Accounting</option>
+                    <option value="Human Resources">Human Resources</option>
+                    <option value="Customer Support">Customer Support</option>
+                    <option value="Engineering">Engineering</option>
+                    <option value="Education">Education</option>
+                    <option value="Healthcare">Healthcare</option>
+                    <option value="Other">Other</option>
+
+                  </select>
+
+                  {formik.touched.category && formik.errors.category ? (
+                    <div className="text-danger">{formik.errors.category}</div>
+                  ) : null}
+                </div>
+
                 <div>
                     <strong><label htmlFor="type" className="col-form-label"><b>Choose type</b></label></strong>
-                    <select 
+                    <select
                         name="type"
                         className="bj-input bg-one"
                         onChange={formik.handleChange}
@@ -208,42 +248,42 @@ function AddJob() {
                   <div className="d-grid bj-col-3 justify-content-between">
                     <div className="d-flex bj-gap-4">
 
-                      <input 
+                      <input
                         type="radio"
                         name="additionalDetails"
                         onChange={formik.handleChange}
                         value="description"
-                        checked={formik.values.additionalDetails === 'description'} 
+                        checked={formik.values.additionalDetails === 'description'}
                         />
                         <label>Description</label>
                     </div>
 
                     <div className="d-flex bj-gap-4">
-                      <input 
+                      <input
                         type="radio"
                         name="additionalDetails"
                         onChange={formik.handleChange}
                         value="responsibilities"
-                        checked={formik.values.additionalDetails === 'responsibilities'} 
+                        checked={formik.values.additionalDetails === 'responsibilities'}
                         />
                         <label>Responsibilities</label>
                     </div>
 
 
                     <div className="d-flex bj-gap-4">
-                      <input 
+                      <input
                         type="radio"
                         name="additionalDetails"
                         onChange={formik.handleChange}
                         value="requirements"
-                        checked={formik.values.additionalDetails === 'requirements'} 
+                        checked={formik.values.additionalDetails === 'requirements'}
                         />
 
                         <label>Requirements</label>
                     </div>
                   </div>
 
-                 
+
                   <small className="bj-text-secondary">Change the option to responsibilities or requirements to set them up</small>
 
 

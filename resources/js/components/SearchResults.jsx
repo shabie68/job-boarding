@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import JobCard from './JobCard';
 
 const PER_PAGE = 12;
-const TEXT_FILTERS = ['search', 'job_type', 'experience', 'location', 'min_salary', 'max_salary', 'company_id'];
+const TEXT_FILTERS = ['search', 'job_type', 'category', 'experience', 'location', 'min_salary', 'max_salary', 'company_id'];
 
 const PageItem = ({ label, disabled, onClick }) => (
     <li className={`page-item ${disabled ? 'disabled' : ''}`}>

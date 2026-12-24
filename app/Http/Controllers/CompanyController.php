@@ -100,7 +100,7 @@ class CompanyController extends Controller
     {
         $companies = Company::query()
             ->latest()
-            ->limit(3)
+            ->limit(4)
             ->get([
                 'id',
                 'title',
